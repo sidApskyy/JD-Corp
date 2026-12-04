@@ -2,7 +2,8 @@
 
 import { useRef, useState } from "react";
 import Image from "next/image";
-import { motion, useScroll, useTransform, useSpring, useReducedMotion } from "motion/react";
+import { motion, useScroll, useTransform, useSpring } from "motion/react";
+import { useReducedMotion } from "@/components/motion-ui";
 
 export function ScrollStory() {
   const containerRef = useRef<HTMLDivElement>(null);

@@ -71,3 +71,15 @@ The `office-*.jpg` files are locally generated crops and grades from the client-
 - The site model and the globe are drawn in code with three.js; they use no image or model files.
 - `src/data/land-dots.ts` holds land sample points derived from the NASA-based `earth_specular_2048.jpg` texture in the three.js examples (MIT repository, public-domain source imagery).
 - The globe lanes and points are illustrative and are labelled as such on the page. They are not JD CORP locations or routes.
+
+## Chintamani Ashray site photographs (added December 2026)
+
+Client-supplied on-site photographs of the Chintamani Ashray plotted development (1024×768 phone photos; replace with higher-resolution originals if available). The sales hoarding names Akruti Properties as the project developer, so confirm JD CORP's role before publishing claims about it.
+
+| Local file | Source | Intended use | Alt text guidance |
+| --- | --- | --- | --- |
+| `chintamani-ashray-internal-roads.jpg` | Client-supplied | Land Development card and hero; Chintamani Ashray project card and hero | Concrete internal roads lined with palms, streetlights and marked plots |
+| `chintamani-ashray-plots.jpg` | Client-supplied | Chintamani Ashray project detail image | Plots marked with red-capped boundary posts behind a wire fence, with a hill on the horizon |
+| `chintamani-ashray-landscaped-road.jpg` | Client-supplied | Responsibility page wide image; project site gallery | Concrete road edged with planting beside marked plots |
+| `chintamani-ashray-plot-markers.jpg` | Client-supplied | Project site gallery | Numbered plot signboards showing plot numbers and areas |
+| `chintamani-ashray-sales-office.jpg` | Client-supplied | Marketing Services card and hero; project site gallery | Branded red sales-office hoarding for Chintamani Ashray |

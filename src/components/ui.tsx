@@ -1,10 +1,10 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
-import { Reveal } from "@/components/motion-ui";
+import { Reveal, MaskTitle, CountUp } from "@/components/motion-ui";
 
 export function SectionIntro({ number, label, title, description, light = false }: { number: string; label: string; title: React.ReactNode; description?: string; light?: boolean }) {
-  return <Reveal className={`section-intro ${light ? "section-intro-light" : ""}`}><div className="section-kicker"><span>{number} / {label}</span><span className="section-kicker-line" /></div><div className="section-intro-content"><h2>{title}</h2>{description && <p>{description}</p>}</div></Reveal>;
+  return <Reveal className={`section-intro ${light ? "section-intro-light" : ""}`}><div className="section-kicker"><span>{number} / {label}</span><span className="section-kicker-line" /></div><div className="section-intro-content"><MaskTitle>{title}</MaskTitle>{description && <p>{description}</p>}</div></Reveal>;
 }
 
 export function TextLink({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
@@ -25,7 +25,7 @@ export function PageHero({ index, eyebrow, title, intro, image, imageAlt, visual
 }
 
 export function Facts({ items }: { items: { value: string; label: string }[] }) {
-  return <dl className="facts">{items.map((item, i) => <Reveal key={item.label} delay={i * 0.1} className="fact"><dt>{item.value}</dt><dd>{item.label}</dd></Reveal>)}</dl>;
+  return <dl className="facts">{items.map((item, i) => <Reveal key={item.label} delay={i * 0.1} className="fact"><dt><CountUp value={item.value} /></dt><dd>{item.label}</dd></Reveal>)}</dl>;
 }
 
 export function Principles({ items, dark = false }: { items: { tag: string; title: string; text: string }[]; dark?: boolean }) {
@@ -33,5 +33,5 @@ export function Principles({ items, dark = false }: { items: { tag: string; titl
 }
 
 export function CtaBand({ eyebrow, title, text, href, label }: { eyebrow: string; title: React.ReactNode; text: string; href: string; label: string }) {
-  return <section className="cta-band"><div className="container cta-band-inner"><Reveal><span className="eyebrow">{eyebrow}</span><h2>{title}</h2></Reveal><Reveal delay={0.15} className="cta-band-side"><p>{text}</p><Link href={href} className="button-dark">{label} <ArrowUpRight size={17} /></Link></Reveal></div></section>;
+  return <section className="cta-band"><div className="container cta-band-inner"><Reveal><span className="eyebrow">{eyebrow}</span><MaskTitle>{title}</MaskTitle></Reveal><Reveal delay={0.15} className="cta-band-side"><p>{text}</p><Link href={href} className="button-dark">{label} <ArrowUpRight size={17} /></Link></Reveal></div></section>;
 }

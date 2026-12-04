@@ -1,13 +1,14 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { site } from "@/data/site";
+import { MaskTitle } from "@/components/motion-ui";
 
 export function Footer() {
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-top"><span className="eyebrow">BEFORE THE FIRST DRAWING</span><span className="footer-cross" aria-hidden="true">+</span></div>
-        <div className="footer-invite"><h2>Every landmark began as<br /><em>a conversation.</em></h2><Link href="/contact" className="footer-cta" aria-label="Let's talk — contact JD CORP"><ArrowUpRight size={42} strokeWidth={1} /><span>LET&apos;S TALK</span></Link></div>
+        <div className="footer-invite"><MaskTitle>Every landmark began as<br /><em>a conversation.</em></MaskTitle><Link href="/contact" className="footer-cta" aria-label="Let's talk — contact JD CORP"><ArrowUpRight size={42} strokeWidth={1} /><span>LET&apos;S TALK</span></Link></div>
         <div className="footer-grid">
           <div><Link href="/" className="footer-logo" aria-label="JD CORP home"><img src="/images/logo.png" alt="JD CORP" className="footer-logo-img" /></Link><p>Business beyond boundaries.<br />Seven businesses, one group.</p></div>
           <div><span className="footer-label">DISCOVER</span><Link href="/about">About</Link><Link href="/businesses">Businesses</Link><Link href="/services">How we engage</Link><Link href="/projects">Projects</Link></div>

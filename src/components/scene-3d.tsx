@@ -12,6 +12,7 @@ const scenes = {
   plinth: () => import("@/components/three/scenes/plinth"),
   door: () => import("@/components/three/scenes/door"),
   office: () => import("@/components/three/scenes/office"),
+  blueprint: () => import("@/components/three/scenes/blueprint"),
 };
 
 export type SceneKind = keyof typeof scenes;

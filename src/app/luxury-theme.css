@@ -357,6 +357,15 @@ a.star-border.header-contact:hover { background: rgba(73,44,24,.8); color: var(-
   box-shadow: 0 0 35px rgba(231, 201, 138, 0.55);
 }
 
+/* Cinematic open: a dark veil lifts to reveal the walnut wall, then copy follows. */
+.hero-veil {
+  position: absolute; inset: 0; z-index: 2; pointer-events: none;
+  background: radial-gradient(ellipse at 50% 55%, rgba(18,12,8,.72), rgba(10,6,4,.96));
+  animation: hero-veil-lift 1.5s cubic-bezier(.4,0,.2,1) .15s both;
+}
+@keyframes hero-veil-lift { from { opacity: 1; } to { opacity: 0; } }
+.hero-static-image { animation: hero-settle 2.4s cubic-bezier(.16,1,.3,1) both; }
+@keyframes hero-settle { from { transform: scale(1.07); } to { transform: scale(1); } }
 /* Neutral contrast behind copy without recoloring the feature-wall photo. */
 .hero-static::after {
   background: linear-gradient(0deg, rgba(0,0,0,.78), rgba(0,0,0,.35) 32%, transparent 64%);
@@ -409,25 +418,25 @@ a.star-border.header-contact:hover { background: rgba(73,44,24,.8); color: var(-
 }
 .hero-eyebrow-reveal {
   animation: hero-line-reveal 0.85s cubic-bezier(.16, 1, .3, 1) both;
-  animation-delay: 0.15s;
+  animation-delay: 0.55s;
 }
 .hero-title-reveal .hero-line-inner {
   display: block;
   animation: hero-line-reveal 1s cubic-bezier(.16, 1, .3, 1) both;
 }
 .hero-title-reveal .hero-line-inner:nth-child(1) {
-  animation-delay: 0.3s;
+  animation-delay: 0.7s;
 }
 .hero-title-reveal .hero-line-inner:nth-child(2) {
-  animation-delay: 0.45s;
+  animation-delay: 0.85s;
 }
 .hero-desc-reveal {
   animation: hero-line-reveal 0.95s cubic-bezier(.16, 1, .3, 1) both;
-  animation-delay: 0.6s;
+  animation-delay: 1s;
 }
 .hero-actions-reveal {
   animation: hero-line-reveal 0.9s cubic-bezier(.16, 1, .3, 1) both;
-  animation-delay: 0.75s;
+  animation-delay: 1.15s;
 }
 .hero-static .hero-actions { align-items: center; flex-wrap: nowrap; gap: 16px; margin-top: 24px; }
 .hero-btn-gold {
@@ -1152,6 +1161,34 @@ body::after {
   filter: drop-shadow(0 2px 18px rgba(215, 181, 116, 0.28));
 }
 
+/* The office gallery: a curated strip of material studies that drifts with the scroll. */
+.gallery-strip { position: relative; color: var(--ivory); --line: var(--metal-line); --muted: #c0b2a1; --accent-ink: #e7c98a; background: linear-gradient(112deg, #0e0805, #1a100a 55%, #120b07); border-top: 1px solid var(--metal-line); }
+.gallery-strip .section-intro h2 { color: var(--ivory); }
+.gallery-strip .section-intro p { color: var(--text-body); }
+.gallery-strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(18px, 2.4vw, 40px); align-items: start; margin-top: 60px; }
+.study { margin: 0; }
+.study:nth-child(2), .study:nth-child(4) { margin-top: clamp(30px, 4vw, 70px); }
+.study-frame { position: relative; overflow: hidden; }
+.study-img { transition: transform 1.2s cubic-bezier(.16,1,.3,1), filter 1.2s; }
+.study:hover .study-img { transform: scale(1.05); filter: brightness(1.07); }
+.study figcaption { display: flex; flex-direction: column; gap: 3px; padding-top: 14px; font-size: 12px; letter-spacing: .05em; color: var(--text-muted); }
+.study figcaption span { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--gold-light); }
+
+/* Route transition: a short, soft rise on every page change. */
+.page-transition { animation: page-in .55s cubic-bezier(.16,1,.3,1) both; }
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .page-transition, .hero-veil, .hero-static-image { animation: none; }
+}
+@media (max-width: 980px) {
+  .gallery-strip-grid { grid-template-columns: repeat(2, 1fr); }
+  .study:nth-child(4) { margin-top: 0; }
+}
+@media (max-width: 600px) {
+  .gallery-strip-grid { grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 40px; }
+  .study:nth-child(2), .study:nth-child(4) { margin-top: 26px; }
+}
+
 /* ============ INNER-PAGE EXPERIENCES ============ */
 
 /* The niche: a 3D piece that lives on the page surface — no frame, no edges.
@@ -1211,7 +1248,13 @@ body::after {
 .page-hero-visual { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .95fr); }
 .page-hero-visual .page-hero-main { min-height: clamp(540px, 56vw, 680px); padding-right: clamp(20px, 3vw, 60px); }
 .page-hero-stage { position: relative; display: flex; }
-.page-hero-stage .niche { flex: 1; min-height: 0; background: radial-gradient(ellipse at 50% 78%, rgba(231,201,138,.12), transparent 62%); }
+.page-hero-stage .niche { flex: 1; min-height: 0; background: none; }
+/* The hero scene sits on the page's own walnut — no surface of its own, deeper edge fade. */
+.page-hero-stage .scene-host {
+  -webkit-mask-image: radial-gradient(ellipse 118% 104% at 52% 46%, #000 50%, transparent 90%);
+  mask-image: radial-gradient(ellipse 118% 104% at 52% 46%, #000 50%, transparent 90%);
+}
+.page-hero-stage .niche-caption, .page-hero-stage .niche-hint, .page-hero-stage .niche-credit { text-shadow: 0 1px 10px rgba(10,5,3,.8); }
 .page-hero-rise { animation: hero-rise .9s cubic-bezier(.16,1,.3,1) both; }
 .page-hero-main > .page-hero-rise:nth-child(2) { animation-delay: .12s; }
 .page-hero-main > .page-hero-rise:nth-child(3) { animation-delay: .24s; }
@@ -1344,3 +1387,43 @@ body::after {
 .vignette-layout .notes-list span { color: var(--gold-light); }
 .vignette-layout .notes-list p { color: var(--text-body); }
 @media (max-width: 980px) { .vignette-layout { grid-template-columns: 1fr; } .vignette-layout .niche { aspect-ratio: 1.15; } }
+
+/* About: group structure in the brief side column. */
+.split-side { display: flex; flex-direction: column; gap: 34px; padding-top: 10px; }
+.split-side .eyebrow { color: var(--accent-ink); }
+.split-groups { border-top: 1px solid var(--line); }
+.split-group { display: flex; flex-direction: column; gap: 7px; padding: 18px 0; border-bottom: 1px solid var(--line); }
+.split-group-name { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--ink); }
+.split-group-list { font-family: var(--font-serif), Georgia, serif; font-style: italic; font-size: 16px; line-height: 1.5; color: var(--accent-ink); }
+
+/* About: the chain as full-width editorial rows. */
+.sequence-dark li { display: grid; grid-template-columns: minmax(170px, .8fr) minmax(260px, 1.1fr) minmax(220px, 1fr); gap: 10px 48px; align-items: baseline; padding: 30px 0; border-top: 1px solid rgba(215,181,116,.14); }
+.sequence-dark li:last-child { padding-bottom: 30px; border-bottom: 1px solid rgba(215,181,116,.14); }
+.sequence-dark .sequence-node { top: 40px; }
+.sequence-dark .sequence-label { font-size: 11px; letter-spacing: .14em; }
+.sequence-dark h3 { margin: 0; }
+.sequence-dark p { max-width: none; font-size: 14px; }
+@media (max-width: 980px) {
+  .sequence-dark li { grid-template-columns: 1fr; gap: 8px; padding: 26px 0; }
+  .sequence-dark .sequence-node { top: 34px; }
+  .sequence-dark h3 { margin-top: 4px; }
+  .sequence-dark p { max-width: 460px; }
+}
+
+/* About: the seven-business directory index. */
+.dir-section { padding-bottom: 110px; }
+.dir-list { margin-top: 60px; border-top: 1px solid var(--line); }
+.dir-row { display: grid; grid-template-columns: 52px minmax(190px, .9fr) 1.4fr 36px; gap: 12px 32px; align-items: baseline; padding: 26px 0; border-bottom: 1px solid var(--line); color: inherit; text-decoration: none; transition: padding-left .4s cubic-bezier(.22,1,.36,1); }
+.dir-row:hover { padding-left: 16px; }
+.dir-idx { font-size: 11px; font-weight: 800; letter-spacing: .14em; color: var(--accent-ink); }
+.dir-name { font-size: clamp(20px, 2vw, 28px); font-weight: 500; letter-spacing: -.045em; line-height: 1.15; color: var(--ink); transition: color .3s; }
+.dir-head { font-size: 14px; line-height: 1.6; color: var(--graphite); }
+.dir-arrow { justify-self: end; color: var(--accent-ink); transition: transform .4s cubic-bezier(.22,1,.36,1); }
+.dir-row:hover .dir-name { color: var(--accent-ink); }
+.dir-row:hover .dir-arrow { transform: translate(4px, -4px); }
+.dir-row:focus-visible { outline: 2px solid var(--accent-ink); outline-offset: 4px; }
+@media (max-width: 700px) {
+  .dir-row { grid-template-columns: 36px 1fr 28px; padding: 22px 0; }
+  .dir-head { grid-row: 2; grid-column: 2 / -1; }
+  .dir-arrow { grid-row: 1; grid-column: 3; align-self: start; padding-top: 4px; }
+}

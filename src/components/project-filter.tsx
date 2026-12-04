@@ -1,7 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
+import { AnimatePresence, motion } from "motion/react";
+import { useReducedMotion } from "@/components/motion-ui";
 import { Search, X } from "lucide-react";
 import { ProjectCard } from "@/components/project-card";
 import type { Project } from "@/data/content";

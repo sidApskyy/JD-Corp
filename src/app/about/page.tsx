@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { PageHero, SectionIntro, Facts, Principles, CtaBand } from "@/components/ui";
-import { SceneNiche } from "@/components/scene-showcase";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { PageHero, SectionIntro, Facts, Principles } from "@/components/ui";
+import { Reveal } from "@/components/motion-ui";
 import { Timeline } from "@/components/sequence";
 import { businesses } from "@/data/content";
 
@@ -12,10 +14,22 @@ const chain = businesses.map(b => ({ label: `${b.index} / ${b.name.toUpperCase()
 export const metadata: Metadata = { title: "About JD CORP", description: `JD CORP is one group with seven businesses, working across ${businesses.length} fields: ${fieldList}.`, alternates: { canonical: "/about" } };
 export default function AboutPage() {
   return <>
-    <PageHero eyebrow="ABOUT US" title={<>One group.<br /><em>Seven working parts.</em></>} intro="JD CORP runs on a simple idea: the businesses that create a place should sit at the same table." visual={<SceneNiche kind="office" caption="The JD CORP office, in miniature." hint="DRAG TO LOOK AROUND" credit="INSPIRED BY THE JD CORP OFFICE" />} />
+    <PageHero eyebrow="ABOUT US" title={<>One group.<br /><em>Seven working parts.</em></>} intro="JD CORP runs on a simple idea: the businesses that create a place should sit at the same table." image="/images/office-hero.jpg" imageAlt="The JD CORP office — walnut shelving, brass objects and a backlit world map" />
     <section className="content-section section-pad container">
       <div className="content-split">
-        <span className="eyebrow">THE GROUP / IN BRIEF</span>
+        <div className="split-side">
+          <span className="eyebrow">THE GROUP / IN BRIEF</span>
+          <Reveal delay={0.15}>
+            <div className="split-groups">
+              {["Built environment", "Trade & services"].map(g => (
+                <div key={g} className="split-group">
+                  <span className="split-group-name">{g.toUpperCase()}</span>
+                  <span className="split-group-list">{businesses.filter(b => b.group === g).map(b => b.name).join(" · ")}</span>
+                </div>
+              ))}
+            </div>
+          </Reveal>
+        </div>
         <div>
           <h2>Built to<br /><em>join things up.</em></h2>
           <p>JD CORP is a corporate group working across {businesses.length} fields: {fieldList}. Each is a business in its own right. Together they cover the whole life of a place, from the first survey to the guest at the door.</p>
@@ -53,6 +67,20 @@ export default function AboutPage() {
         { tag: "LONG HOLD", title: "Build what we would keep.", text: "If we would not want to own it in twenty years, we should not be building it today." },
       ]} />
     </section>
-    <CtaBand eyebrow="NEXT" title={<>See how the seven<br /><em>fit together.</em></>} text="The directory shows what each business does and where your enquiry should begin." href="/businesses" label="EXPLORE THE BUSINESSES" />
+    <section className="section-pad container dir-section">
+      <SectionIntro number="05" label="THE DIRECTORY" title={<>Seven businesses.<br /><em>One address.</em></>} description="Each entry opens what that business does, what it covers and where your enquiry should begin." />
+      <div className="dir-list">
+        {businesses.map((b, i) => (
+          <Reveal key={b.slug} delay={i * 0.05}>
+            <Link href={`/businesses/${b.slug}`} className="dir-row">
+              <span className="dir-idx">{b.index}</span>
+              <span className="dir-name">{b.name}</span>
+              <span className="dir-head">{b.headline}</span>
+              <ArrowUpRight className="dir-arrow" size={18} strokeWidth={1.5} />
+            </Link>
+          </Reveal>
+        ))}
+      </div>
+    </section>
   </>;
 }

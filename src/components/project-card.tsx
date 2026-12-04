@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import { motion, useReducedMotion } from "motion/react";
+import { motion } from "motion/react";
+import { useReducedMotion } from "@/components/motion-ui";
 import { isPreview, type Project } from "@/data/content";
 
 export function ProjectCard({ project, index }: { project: Project; index: number }) {
