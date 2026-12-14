@@ -167,7 +167,7 @@ h2.display { margin: 0; font-size: clamp(2.8rem, 6.6vw, 6.4rem); }
 .hx-statement .sw { display: inline-block; overflow: hidden; vertical-align: bottom; }
 .hx-statement .sw > span { display: inline-block; }
 .hx-body { margin-top: 1.8rem; max-width: 52ch; color: var(--cream-2); font-size: clamp(0.95rem, 1.2vw, 1.1rem); line-height: 1.75; }
-.hx-title { position: absolute; inset: 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; margin: 0; padding-bottom: 13vh; text-align: center; font-size: clamp(2.6rem, 6.5vw, 5.6rem); line-height: 0.98; letter-spacing: -0.03em; pointer-events: none; text-shadow: 0 4px 40px rgba(11, 8, 6, 0.7); background: radial-gradient(60% 34% at 50% 82%, rgba(11, 8, 6, 0.55), transparent 100%); }
+.hx-title { position: absolute; inset: 0; z-index: 3; opacity: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; margin: 0; padding-bottom: 13vh; text-align: center; font-size: clamp(2.6rem, 6.5vw, 5.6rem); line-height: 0.98; letter-spacing: -0.03em; pointer-events: none; text-shadow: 0 4px 40px rgba(11, 8, 6, 0.7); background: radial-gradient(60% 34% at 50% 82%, rgba(11, 8, 6, 0.55), transparent 100%); }
 .hx-title .hl { display: block; }
 .hx-hint { position: absolute; z-index: 3; left: 0; right: 0; bottom: 1.6rem; display: grid; justify-items: center; gap: 0.7rem; margin: 0; color: rgba(28, 20, 14, 0.55); font-size: 0.68rem; letter-spacing: 0.24em; pointer-events: none; }
 .hx-hint i { width: 1px; height: 44px; background: rgba(28, 20, 14, 0.16); overflow: hidden; position: relative; display: block; }
