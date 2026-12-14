@@ -2,12 +2,6 @@ import { boot, gsap, ScrollTrigger, $, $$, clamp, reduced, isMobile, finePointer
 import { home, businesses, img, vid } from "../content.js";
 
 const render = () => `
-  <div class="loader" aria-hidden="true">
-    <img class="loader-logo" src="/logo.png" alt="" />
-    <p class="loader-line mono">Opening the office</p>
-    <div class="loader-bar"><i></i></div>
-    <p class="loader-count display">000</p>
-  </div>
 
   <section class="hero hx" id="top">
     <div class="hx-stage">
@@ -188,25 +182,6 @@ async function loadWalkthrough() {
   video.src = src;
   video.load();
 
-  const counter = { v: 0 };
-  const ready = new Promise((r) => {
-    if (video.readyState >= 2) return r();
-    video.addEventListener("loadeddata", r, { once: true });
-    setTimeout(r, 4500);
-  });
-  await Promise.all([
-    gsap.to(counter, {
-      v: 100,
-      duration: reduced ? 0.1 : 2.2,
-      ease: "power2.inOut",
-      onUpdate: () => {
-        $(".loader-count").textContent = String(Math.round(counter.v)).padStart(3, "0");
-        gsap.set(".loader-bar i", { scaleX: counter.v / 100 });
-      }
-    }),
-    ready
-  ]);
-
   fetch(src)
     .then((r) => (r.ok ? r.blob() : Promise.reject()))
     .then((blob) => {
@@ -216,17 +191,6 @@ async function loadWalkthrough() {
     })
     .catch(() => {});
   return { video, meta };
-}
-
-function hideLoader() {
-  return new Promise((resolve) => {
-    if (reduced) return $(".loader").remove(), resolve();
-    gsap
-      .timeline({ onComplete: () => ($(".loader").remove(), resolve()) })
-      .to(".loader-line, .loader-bar, .loader-count", { opacity: 0, y: -20, duration: 0.5, ease: "power2.in", stagger: 0.05 })
-      .to(".loader-logo", { scale: 0.9, opacity: 0, duration: 0.6, ease: "power2.in" }, "<")
-      .to(".loader", { opacity: 0, duration: 0.4 });
-  });
 }
 
 let walkState = null;
@@ -442,7 +406,7 @@ boot({
     walkData = await loadWalkthrough();
   },
   intro: hxIntro,
-  reveal: hideLoader,
+  reveal: () => {},
   setup: () => {
     setupHeroExpand();
     setupWalk(walkData);

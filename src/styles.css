@@ -68,21 +68,11 @@ h2.display { margin: 0; font-size: clamp(2.8rem, 6.6vw, 6.4rem); }
 .progress { position: fixed; inset: 0 0 auto; height: 2px; z-index: 410; pointer-events: none; }
 .progress i { display: block; height: 100%; background: linear-gradient(90deg, var(--brass), var(--ember)); transform: scaleX(0); transform-origin: left; }
 
-/* Curtain & loader */
+/* Curtain */
 .curtain { position: fixed; inset: 0; z-index: 500; pointer-events: none; display: grid; place-items: center; }
 .curtain-panel { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #2a1a10, var(--ink) 70%); }
 .curtain-panel::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--brass), transparent); }
 .curtain-logo { position: relative; width: clamp(180px, 22vw, 280px); filter: drop-shadow(0 10px 40px rgba(201, 164, 106, 0.35)); }
-.loader {
-  position: fixed; inset: 0; z-index: 520; display: grid; place-content: center; justify-items: center; gap: 1.4rem;
-  background: radial-gradient(circle at 50% 42%, #f4ecdc, #e6d8bd 68%);
-}
-.loader-logo { width: clamp(230px, 30vw, 360px); animation: logoIn 1.6s var(--ease) both; filter: drop-shadow(0 16px 50px rgba(201, 164, 106, 0.35)); }
-@keyframes logoIn { from { opacity: 0; transform: scale(0.85) translateY(20px); filter: blur(10px); } }
-.loader-line { margin: 0; color: rgba(28, 20, 14, 0.55); }
-.loader-bar { width: min(260px, 60vw); height: 1px; background: rgba(28, 20, 14, 0.16); }
-.loader-bar i { display: block; height: 100%; background: var(--brass); transform: scaleX(0); transform-origin: left; }
-.loader-count { position: absolute; right: var(--pad); bottom: var(--pad); margin: 0; font-size: clamp(3rem, 8vw, 6rem); color: rgba(28, 20, 14, 0.4); -webkit-text-stroke: 0; }
 
 /* Cursor */
 
