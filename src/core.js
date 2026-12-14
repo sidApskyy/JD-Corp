@@ -37,7 +37,7 @@ export function pageHero({ eyebrow: eb, title, accent, lede, media, index }) {
       <h1 class="display phero-title"><span class="hl">${splitChars(title)}</span><span class="hl"><em>${splitChars(accent)}</em></span></h1>
       ${lede ? `<p class="phero-lede">${lede}</p>` : ""}
     </div>
-    <div class="phero-scroll mono"><i></i>Scroll</div>
+    <div class="phero-scroll mono" aria-hidden="true"><i></i>Scroll</div>
   </section>`;
 }
 
@@ -106,6 +106,7 @@ export function formMarkup() {
     <label class="field"><input name="email" type="email" required autocomplete="email" placeholder=" " /><span>Email address *</span></label>
     <label class="field"><input name="org" autocomplete="organization" placeholder=" " /><span>Organisation (optional)</span></label>
     <label class="field"><textarea name="message" rows="4" required placeholder=" "></textarea><span>Your message *</span></label>
+    <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
     <button class="btn btn-solid" type="submit" data-magnetic><span>Send enquiry</span></button>
     <p class="form-status mono" role="status" aria-live="polite"></p>
   </form>`;
@@ -135,7 +136,8 @@ function shell(page, main) {
       </a>`
     )
     .join("");
-  const menuImgs = site.pages.map((p, i) => `<div class="menu-img" data-menu-img="${i}">${picture(p.image, "", "", false, "45vw")}</div>`).join("");
+  const homeMenuIdx = site.pages.length;
+  const menuImgs = site.pages.map((p, i) => `<div class="menu-img" data-menu-img="${i}">${picture(p.image, "", "", false, "45vw")}</div>`).join("") + `<div class="menu-img" data-menu-img="${homeMenuIdx}">${picture("jd-wall", "", "", false, "45vw")}</div>`;
   const footerBiz = businesses.map((b) => `<a href="/businesses/${b.id}.html">${b.name}</a>`).join("");
 
   return `
@@ -163,7 +165,7 @@ function shell(page, main) {
   <div class="menu" aria-hidden="true">
     <div class="menu-imgs">${menuImgs}<div class="menu-imgs-shade"></div></div>
     <div class="menu-body">
-      <nav class="menu-nav" aria-label="Site">${`<a href="/" class="menu-link ${page === "home" ? "is-current" : ""}" data-menu-img="0"><span class="mono">00</span><span class="menu-label">Home</span><em>Land to landmark</em></a>`}${menuLinks}</nav>
+      <nav class="menu-nav" aria-label="Site">${`<a href="/" class="menu-link ${page === "home" ? "is-current" : ""}" data-menu-img="${homeMenuIdx}"><span class="mono">00</span><span class="menu-label">Home</span><em>Land to landmark</em></a>`}${menuLinks}</nav>
       <div class="menu-foot">
         <div><p class="mono kicker">The seven businesses</p><div class="menu-biz">${footerBiz}</div></div>
         <div><p class="mono kicker">Connect</p><a href="mailto:${site.email}">${site.email}</a></div>
@@ -296,12 +298,13 @@ function setupNav() {
 
   const imgs = $$(".menu-img");
   const setImg = (i) => imgs.forEach((m, j) => m.classList.toggle("is-active", j === i));
-  setImg(0);
+  setImg($$(".menu-img").length - 1);
   $$(".menu-link").forEach((l) => l.addEventListener("mouseenter", () => setImg(Number(l.dataset.menuImg))));
 }
 
 function openMenu() {
   document.body.classList.add("menu-open");
+  setTimeout(() => $(".menu-link")?.focus(), reduced ? 50 : 650);
   $(".nav-menu").setAttribute("aria-expanded", "true");
   $(".menu").setAttribute("aria-hidden", "false");
   lenis?.stop();
@@ -317,6 +320,7 @@ function closeMenu() {
   $(".nav-menu")?.setAttribute("aria-expanded", "false");
   $(".menu")?.setAttribute("aria-hidden", "true");
   lenis?.start();
+  if ($(".menu")?.contains(document.activeElement)) $(".nav-menu")?.focus();
 }
 
 export function setupAmbientVideos(root = document) {
@@ -344,6 +348,9 @@ export function heroIntro(scope = ".phero") {
     .from(el.querySelectorAll(".hl .c"), { yPercent: 120, rotate: 5, duration: 1.4, stagger: 0.03 }, 0.1)
     .from(el.querySelectorAll(".phero-eyebrow, .phero-lede, .phero-scroll, .hero-eyebrow, .hero-lede, .hero-actions > *, .hero-meta > div, .hero-scroll"), { y: 30, opacity: 0, duration: 1.1, stagger: 0.07 }, 0.55)
     .from(".nav > *", { y: -20, opacity: 0, duration: 1, stagger: 0.06 }, 0.4);
+  const rule = el.querySelector(".hero-rule");
+  if (rule) tl.fromTo(rule, { scaleX: 0 }, { scaleX: 1, duration: 1.6, ease: "expo.inOut" }, 1.15);
+  if (scope === ".hero") gsap.fromTo(".hero-shade", { "--sheen": "-70%" }, { "--sheen": "170%", duration: 2.6, ease: "power2.inOut", delay: 1 });
 
   gsap.to(el.querySelector(`${scope}-media, .hero-media`), { yPercent: 16, scale: 1.08, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "bottom top", scrub: true } });
   gsap.to(el.querySelector(`${scope}-inner, .hero-inner`), { yPercent: -18, opacity: 0, ease: "none", scrollTrigger: { trigger: el, start: "top top", end: "85% top", scrub: true } });
@@ -355,14 +362,14 @@ function setupReveals() {
     if (h.closest("[data-no-reveal], .phero, .hero")) return;
     const parts = h.querySelectorAll(".ln > *");
     if (!parts.length) return;
-    gsap.from(parts, { yPercent: 115, duration: 1.3, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: h, start: "top 87%" } });
+    gsap.from(parts, { yPercent: 115, duration: 1.3, ease: "expo.out", stagger: 0.1, scrollTrigger: { trigger: h, start: "top 87%", once: true } });
   });
   $$("[data-reveal]").forEach((el, i) =>
-    gsap.from(el, { y: 70, opacity: 0, duration: 1.2, ease: "expo.out", delay: (i % 3) * 0.08, scrollTrigger: { trigger: el, start: "top 90%" } })
+    gsap.from(el, { y: 70, opacity: 0, duration: 1.2, ease: "expo.out", delay: (i % 3) * 0.08, scrollTrigger: { trigger: el, start: "top 90%", once: true } })
   );
   $$("main .eyebrow, main .lede").forEach((el) => {
     if (el.closest("[data-no-reveal], .phero, .hero")) return;
-    gsap.from(el, { y: 24, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 92%" } });
+    gsap.from(el, { y: 24, opacity: 0, duration: 1, ease: "expo.out", scrollTrigger: { trigger: el, start: "top 92%", once: true } });
   });
   $$("[data-clip]").forEach((el) => {
     const inner = el.querySelector("img, video");
@@ -377,7 +384,7 @@ function setupReveals() {
     gsap.fromTo(el.querySelectorAll(".sw > span"), { opacity: 0.12, yPercent: 30 }, { opacity: 1, yPercent: 0, stagger: 0.08, ease: "none", scrollTrigger: { trigger: el, start: "top 80%", end: "bottom 50%", scrub: true } })
   );
   const fw = $(".footer-word");
-  if (fw) gsap.from(fw.querySelectorAll(".c"), { yPercent: 100, stagger: 0.05, ease: "expo.out", duration: 1.4, scrollTrigger: { trigger: fw, start: "top 95%" } });
+  if (fw) gsap.from(fw.querySelectorAll(".c"), { yPercent: 100, stagger: 0.05, ease: "expo.out", duration: 1.4, scrollTrigger: { trigger: fw, start: "top 95%", once: true } });
 }
 
 export function setupChain() {
@@ -558,11 +565,33 @@ export function setupForm() {
     const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(data.get("email") || ""));
     $$(".field", form).forEach((f) => {
       const input = f.querySelector("input,textarea");
-      f.classList.toggle("is-error", missing.includes(input.name) || (input.name === "email" && !emailOk));
+      const bad = missing.includes(input.name) || (input.name === "email" && !emailOk);
+      f.classList.toggle("is-error", bad);
+      input.setAttribute("aria-invalid", String(bad));
     });
     if (missing.length || !emailOk) {
       status.textContent = "Please complete the required fields with a valid email address.";
       status.className = "form-status mono is-error";
+      return;
+    }
+    const btn = form.querySelector('button[type="submit"]');
+    if (site.formEndpoint) {
+      btn.disabled = true;
+      btn.classList.add("is-sending");
+      status.textContent = "Sending…";
+      status.className = "form-status mono";
+      fetch(site.formEndpoint, { method: "POST", body: data, headers: { Accept: "application/json" } })
+        .then((r) => {
+          if (!r.ok) throw new Error();
+          form.reset();
+          status.textContent = "Received. We reply personally within two working days.";
+          status.className = "form-status mono is-ok";
+        })
+        .catch(() => {
+          status.textContent = `Sending failed — please email ${site.email} directly.`;
+          status.className = "form-status mono is-error";
+        })
+        .finally(() => { btn.disabled = false; btn.classList.remove("is-sending"); });
       return;
     }
     const subject = `${data.get("topic")} — ${data.get("name")}${data.get("org") ? ` (${data.get("org")})` : ""}`;

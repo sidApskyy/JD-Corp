@@ -1,14 +1,6 @@
 /* ================= HOME ================= */
 
 /* Threshold: the JD wall opens like a doorway */
-.threshold { position: relative; height: 320vh; background: var(--ink); }
-.threshold-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; display: grid; align-items: end; }
-.threshold-media { position: absolute; inset: 0; clip-path: inset(26% 34% 26% 34% round 240px 240px 0 0); }
-.threshold-media img { width: 100%; height: 100%; object-fit: cover; }
-.threshold-shade { position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 8, 6, 0.95) 0%, rgba(11, 8, 6, 0.8) 50%, rgba(11, 8, 6, 0.45) 100%), linear-gradient(90deg, rgba(11, 8, 6, 0.7), transparent 70%); opacity: 0; }
-.threshold-copy { position: relative; z-index: 2; padding-bottom: clamp(3rem, 8vh, 6rem); }
-.threshold-statement { margin: 0; max-width: 17ch; font-size: clamp(2.6rem, 6vw, 6rem); line-height: 1.02; }
-.threshold-body { margin: 2rem 0 0; max-width: 56ch; color: var(--cream-2); font-size: 1.08rem; line-height: 1.75; }
 
 /* Home doors: horizontal gallery */
 .hdoors { position: relative; background: var(--ink); }
@@ -399,14 +391,15 @@ li.is-on .rc-check path { stroke-dashoffset: 0; }
 .kfields { padding: 0 0 clamp(6rem, 12vw, 10rem); }
 .kf-list { list-style: none; margin: 2.4rem 0 0; padding: 0; border-top: 1px solid var(--line); }
 .kf-list li { overflow: hidden; border-bottom: 1px solid var(--line); }
-.kf-list li span { display: block; padding: 0.9rem 0; font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.15; transition: transform 0.6s var(--ease), color 0.4s; }
-.kf-list li:hover span { transform: translateX(1.2rem); color: var(--brass-2); }
+.kf-list li span { display: block; padding: 0.9rem 0; font-size: clamp(1.7rem, 3.6vw, 3rem); line-height: 1.15; transition: padding-left 0.6s var(--ease), color 0.4s; }
+.kf-list li:hover span { padding-left: 1.2rem; color: var(--brass-2); }
 
 /* ================= 404 ================= */
 .nf { position: relative; min-height: 100vh; min-height: 100svh; display: flex; align-items: center; overflow: hidden; }
 .nf-glow { position: absolute; inset: -20%; background: radial-gradient(closest-side at 30% 40%, rgba(201, 164, 106, 0.14), transparent 70%); pointer-events: none; }
 .nf-inner { position: relative; }
 .nf-title { font-size: clamp(4rem, 12vw, 11rem); line-height: 0.95; }
+.nf-title .hl { display: block; }
 .nf .lede { margin-top: 1.8rem; }
 .nf-links { display: flex; flex-wrap: wrap; gap: 0.8rem; margin-top: 2.6rem; }
 
@@ -451,17 +444,19 @@ li.is-on .rc-check path { stroke-dashoffset: 0; }
   .kw:last-child { border-bottom: 0; }
 }
 @media (max-width: 640px) {
-  .threshold-statement { font-size: clamp(2.2rem, 9vw, 3rem); }
-  .threshold-body { font-size: 0.98rem; }
   .shelf-cards { min-height: 220px; }
   .pcard { inset: 6% 6%; }
   .brief-groups div { grid-template-columns: 1fr; gap: 0.3rem; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .threshold, .shelf, .seq { height: auto; }
-  .threshold-stage, .shelf-stage, .seq-stage { position: relative; height: auto; min-height: 100vh; }
-  .threshold-media { clip-path: none; }
-  .threshold-shade { opacity: 1; }
+  .hx, .shelf, .seq { height: auto; }
+  .hx-stage, .shelf-stage, .seq-stage { position: relative; height: auto; min-height: 100vh; min-height: 100svh; }
+  .hx-frame { clip-path: none; }
+  .hx-frame img { transform: none; }
+  .hx-scrim { opacity: 0.55; }
+  .hx-overlay, .hx-overlay .eyebrow, .hx-body { opacity: 1 !important; transform: none !important; }
+  .hx-statement .sw > span { opacity: 1 !important; transform: none !important; }
+  .hx-title, .hx-hint { display: none; }
   .habit, .sstage { position: relative; opacity: 1; visibility: visible; margin-bottom: 1rem; }
   .seq-build { clip-path: none; }
 }

@@ -5,7 +5,7 @@ import path from "node:path";
 
 const require = createRequire(import.meta.url);
 const ffmpeg = require("ffmpeg-static");
-const SRC = path.resolve("public/images");
+const SRC = path.resolve("images");
 const OUT = path.resolve("public/media/img");
 fs.mkdirSync(OUT, { recursive: true });
 

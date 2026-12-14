@@ -30,7 +30,7 @@ const render = () => `
 
 function setupFields() {
   if (reduced) return;
-  gsap.from(".kf-list li span", { yPercent: 100, opacity: 0, stagger: 0.06, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".kf-list", start: "top 80%" } });
+  gsap.from(".kf-list li span", { y: 90, opacity: 0, stagger: 0.06, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: ".kf-list", start: "top 80%", once: true } });
 }
 
 boot({ page: "careers", render, setup: setupFields });

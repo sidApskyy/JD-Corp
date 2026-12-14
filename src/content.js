@@ -7,6 +7,7 @@ export const site = {
   legal: "Joseph Dsouza Corp",
   tagline: "Business beyond boundaries",
   email: "connect@jdcorp.com",
+  formEndpoint: "",
   pages: [
     { id: "about", label: "About", href: "/about.html", note: "One group, seven working parts", image: "exec-office", nav: true },
     { id: "businesses", label: "Businesses", href: "/businesses.html", note: "From the first plot to the final guest", image: "bronze-wave", nav: true },
@@ -102,8 +103,8 @@ export const rules = [
 export const home = {
   hero: {
     eyebrow: "Joseph Dsouza Corp — Business beyond boundaries",
-    lineA: "Land to",
-    lineB: "landmark.",
+    lineA: "Business beyond",
+    lineB: "boundaries.",
     lede: "Land, real estate, construction, investment, trade, hospitality and marketing, all run from one house. The ground we secure becomes the place people arrive at.",
     meta: [{ k: "Businesses", v: "07" }, { k: "Groups", v: "02" }, { k: "Table", v: "01" }]
   },

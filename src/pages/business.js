@@ -114,6 +114,7 @@ function setupServices() {
     el.addEventListener("mouseenter", () => open(el));
     el.addEventListener("focus", () => open(el));
     el.addEventListener("click", () => open(el));
+    el.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); open(el); } });
   });
 }
 
@@ -134,7 +135,7 @@ function setupSteps() {
 function setupNext() {
   if (reduced) return;
   gsap.fromTo(".bnext-media img", { scale: 1.3 }, { scale: 1, ease: "none", scrollTrigger: { trigger: ".bnext", start: "top bottom", end: "bottom top", scrub: true } });
-  gsap.from(".bnext-title .c", { yPercent: 110, stagger: 0.025, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".bnext", start: "top 70%" } });
+  gsap.from(".bnext-title .c", { y: 60, opacity: 0, stagger: 0.025, duration: 1.2, ease: "expo.out", scrollTrigger: { trigger: ".bnext", start: "top 70%", once: true } });
 }
 
 boot({

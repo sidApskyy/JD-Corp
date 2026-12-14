@@ -99,7 +99,7 @@ function setupChapters() {
     gsap.fromTo(im, { clipPath: sec.classList.contains("biz-flip") ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0%)", ease: "none", scrollTrigger: { trigger: sec, start: "top 85%", end: "top 25%", scrub: true } });
     gsap.fromTo(im.querySelector("img"), { scale: 1.35 }, { scale: 1, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
     gsap.fromTo(sec.querySelector(".biz-num"), { yPercent: 40 }, { yPercent: -40, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.from(sec.querySelectorAll(".biz-line, .biz-copy, .biz-scope li, .biz-bring, .biz-body .btn, .biz-body .kicker"), { y: 40, opacity: 0, stagger: 0.06, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: sec.querySelector(".biz-body"), start: "top 75%" } });
+    gsap.from(sec.querySelectorAll(".biz-line, .biz-copy, .biz-scope li, .biz-bring, .biz-body .btn, .biz-body .kicker"), { y: 40, opacity: 0, stagger: 0.06, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: sec.querySelector(".biz-body"), start: "top 75%", once: true } });
   });
   ScrollTrigger.create({
     trigger: ".biz-chapters",

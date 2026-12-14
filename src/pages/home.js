@@ -1,4 +1,4 @@
-import { boot, heroIntro, gsap, ScrollTrigger, $, $$, clamp, reduced, isMobile, finePointer, splitChars, splitWords, heading, eyebrow, picture, ctaBand, setupTilt } from "../core.js";
+import { boot, gsap, ScrollTrigger, $, $$, clamp, reduced, isMobile, finePointer, splitChars, splitWords, heading, eyebrow, picture, ctaBand, setupTilt } from "../core.js";
 import { home, businesses, img, vid } from "../content.js";
 
 const render = () => `
@@ -9,36 +9,24 @@ const render = () => `
     <p class="loader-count display">000</p>
   </div>
 
-  <section class="hero" id="top">
-    <div class="hero-media"><video class="hero-video" src="${vid("hero-boardroom")}" poster="${vid("hero-boardroom", "jpg")}" muted loop playsinline autoplay preload="auto"></video></div>
-    <div class="hero-shade"></div>
-    <div class="hero-inner">
-      <p class="eyebrow mono hero-eyebrow">${home.hero.eyebrow}</p>
-      <h1 class="hero-title display">
+  <section class="hero hx" id="top">
+    <div class="hx-stage">
+      <div class="hero-bg" aria-hidden="true">${picture("walnut-ribbed", "", "", true)}</div>
+      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hx-frame">
+        ${picture("jd-wall", "The JD Corporation feature wall in walnut with polished stone floor", "hx-media", true)}
+        <div class="hx-scrim" aria-hidden="true"></div>
+        <div class="hx-overlay">
+          ${eyebrow(home.threshold.eyebrow)}
+          <p class="hx-statement display">${splitWords(home.threshold.statement)}</p>
+          <p class="hx-body">${home.threshold.body}</p>
+        </div>
+      </div>
+      <h1 class="hx-title display">
         <span class="hl">${splitChars(home.hero.lineA)}</span>
         <span class="hl"><em>${splitChars(home.hero.lineB)}</em></span>
       </h1>
-      <div class="hero-foot">
-        <p class="hero-lede">${home.hero.lede}</p>
-        <div class="hero-actions">
-          <a href="#walk" class="btn btn-solid" data-magnetic><span>Step inside</span></a>
-          <a href="/businesses.html" class="btn btn-line" data-magnetic><span>The seven businesses</span></a>
-        </div>
-      </div>
-    </div>
-    <dl class="hero-meta">${home.hero.meta.map((m) => `<div><dt class="mono">${m.k}</dt><dd class="display">${m.v}</dd></div>`).join("")}</dl>
-    <div class="hero-scroll mono"><span>Scroll</span><i></i></div>
-  </section>
-
-  <section class="threshold">
-    <div class="threshold-stage">
-      <div class="threshold-media">${picture("jd-wall", "The JD Corporation feature wall in walnut with polished stone floor", "", true)}</div>
-      <div class="threshold-shade"></div>
-      <div class="threshold-copy wrap" data-no-reveal>
-        ${eyebrow(home.threshold.eyebrow)}
-        <p class="threshold-statement display">${splitWords(home.threshold.statement)}</p>
-        <p class="threshold-body">${home.threshold.body}</p>
-      </div>
+      <p class="hx-hint mono" aria-hidden="true"><span>Scroll to enter</span><i></i></p>
     </div>
   </section>
 
@@ -242,17 +230,24 @@ function hideLoader() {
 
 let walkState = null;
 
-function setupThreshold() {
+function setupHeroExpand() {
   if (reduced) return;
+  const ix = isMobile ? 14 : 29;
+  const iy = isMobile ? 24 : 21;
   gsap
-    .timeline({ scrollTrigger: { trigger: ".threshold", start: "top top", end: "bottom bottom", scrub: true } })
-    .fromTo(".threshold-media", { clipPath: "inset(26% 34% 26% 34% round 240px 240px 0 0)" }, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0 0)", ease: "power2.inOut", duration: 1 }, 0)
-    .fromTo(".threshold-media img", { scale: 1.35, filter: "brightness(1)" }, { scale: 1, ease: "none", duration: 1.6 }, 0)
-    .to(".threshold-media img", { filter: "brightness(0.6) blur(2px)", duration: 0.5 }, 0.65)
-    .fromTo(".threshold-shade", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6)
-    .fromTo(".threshold-copy .eyebrow", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 0.75)
-    .fromTo(".threshold-statement .sw > span", { opacity: 0, yPercent: 60 }, { opacity: 1, yPercent: 0, stagger: 0.03, duration: 0.3 }, 0.8)
-    .fromTo(".threshold-body", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 1.25)
+    .timeline({ scrollTrigger: { trigger: ".hx", start: "top top", end: "bottom bottom", scrub: true } })
+    .fromTo(".hx-frame", { clipPath: `inset(${iy}% ${ix}% ${iy}% ${ix}% round 26px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power1.inOut" }, 0)
+    .fromTo(".hx-frame img", { scale: 1.35 }, { scale: 1, duration: 1, ease: "power1.inOut" }, 0)
+    .fromTo(".hx-scrim", { opacity: 0.62 }, { opacity: 0.05, duration: 0.5, ease: "none" }, 0.05)
+    .to(".hx-scrim", { opacity: 0.92, duration: 0.28, ease: "none" }, 0.62)
+    .fromTo(".hx-frame img", { filter: "brightness(1) blur(0px)" }, { filter: "brightness(0.6) blur(3px)", duration: 0.28, ease: "none" }, 0.64)
+    .to(".hx-title", { opacity: 0, y: -40, scale: 1.05, duration: 0.42, ease: "power1.in" }, 0.3)
+    .to(".hx-hint", { opacity: 0, y: 8, duration: 0.12, ease: "none" }, 0)
+    .fromTo(".hero-bg", { opacity: 0.18 }, { opacity: 0, duration: 0.6, ease: "none" }, 0.2)
+    .fromTo(".hx-overlay", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.25, ease: "none" }, 0.82)
+    .fromTo(".hx-overlay .eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.18 }, 0.86)
+    .fromTo(".hx-statement .sw > span", { opacity: 0, yPercent: 50 }, { opacity: 1, yPercent: 0, stagger: 0.02, duration: 0.28 }, 0.88)
+    .fromTo(".hx-body", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.26 }, 1.05)
     .to({}, { duration: 0.3 });
 }
 
@@ -343,8 +338,8 @@ function setupInterior() {
   $$(".ifig").forEach((f) => {
     const s = Number(f.dataset.speed);
     gsap.fromTo(f, { yPercent: s * 100 }, { yPercent: -s * 100, ease: "none", scrollTrigger: { trigger: ".interior-grid", start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.fromTo(f.querySelector(".ifig-media"), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: f, start: "top 88%" } });
-    gsap.fromTo(f.querySelector("img"), { scale: 1.4 }, { scale: 1, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: f, start: "top 88%" } });
+    gsap.fromTo(f.querySelector(".ifig-media"), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: f, start: "top 88%", once: true } });
+    gsap.fromTo(f.querySelector("img"), { scale: 1.4 }, { scale: 1, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: f, start: "top 88%", once: true } });
   });
 }
 
@@ -406,13 +401,22 @@ function setupPerspective() {
   gsap.fromTo(".perspective-marquee", { xPercent: 0 }, { xPercent: -50, ease: "none", scrollTrigger: { trigger: ".perspective", start: "top bottom", end: "bottom top", scrub: true } });
 }
 
+function hxIntro() {
+  if (reduced) return;
+  const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
+  tl.from(".hx-frame", { opacity: 0, scale: 0.94, duration: 2 }, 0)
+    .from(".hx-title .hl .c", { yPercent: 120, rotate: 4, duration: 1.4, stagger: 0.03 }, 0.5)
+    .from(".hx-hint", { opacity: 0, duration: 1 }, 1.3)
+    .from(".nav > *", { y: -20, opacity: 0, duration: 1, stagger: 0.06 }, 0.8);
+}
+
 function setupHeroPointer() {
   if (!finePointer || reduced) return;
-  const mx = gsap.quickTo(".hero-video", "x", { duration: 1.2, ease: "power3" });
-  const my = gsap.quickTo(".hero-video", "y", { duration: 1.2, ease: "power3" });
-  $(".hero").addEventListener("mousemove", (e) => {
-    mx((e.clientX / innerWidth - 0.5) * -28);
-    my((e.clientY / innerHeight - 0.5) * -18);
+  const mx = gsap.quickTo(".hx-frame img", "x", { duration: 1.4, ease: "power3" });
+  const my = gsap.quickTo(".hx-frame img", "y", { duration: 1.4, ease: "power3" });
+  $(".hx").addEventListener("mousemove", (e) => {
+    mx((e.clientX / innerWidth - 0.5) * -16);
+    my((e.clientY / innerHeight - 0.5) * -10);
   });
 }
 
@@ -424,11 +428,11 @@ boot({
     gsap.set(".curtain", { visibility: "hidden" });
     walkData = await loadWalkthrough();
   },
-  intro: () => heroIntro(".hero"),
+  intro: hxIntro,
   reveal: hideLoader,
   setup: () => {
     setupHeroPointer();
-    setupThreshold();
+    setupHeroExpand();
     setupWalk(walkData);
     setupDoors();
     setupInterior();
