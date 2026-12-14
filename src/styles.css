@@ -150,6 +150,19 @@ h2.display { margin: 0; font-size: clamp(2.8rem, 6.6vw, 6.4rem); }
 .hx-media, .hx-finale { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); will-change: transform; }
 .hx-finale { opacity: 0; object-position: center 38%; }
 .hx-plate { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: radial-gradient(115% 85% at 50% 42%, transparent 55%, rgba(122, 92, 54, 0.14) 100%), radial-gradient(130% 95% at 50% 36%, #f4ecdc 0%, #e9dcc2 52%, #dccba8 100%); }
+/* Hero ambience — drifting light, sheen and dust over the beige card */
+.hx-ambience { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.amb-glow { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; filter: blur(60px); will-change: transform; }
+.amb-glow-a { left: -12%; top: -18%; background: radial-gradient(circle, rgba(255, 246, 220, 0.95), rgba(255, 246, 220, 0) 62%); animation: ambDriftA 24s ease-in-out infinite alternate; }
+.amb-glow-b { right: -15%; bottom: -22%; background: radial-gradient(circle, rgba(148, 108, 52, 0.4), rgba(148, 108, 52, 0) 60%); animation: ambDriftB 30s ease-in-out infinite alternate; }
+@keyframes ambDriftA { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(20vw, 14vh, 0) scale(1.18); } }
+@keyframes ambDriftB { from { transform: translate3d(0, 0, 0) scale(1.1); } to { transform: translate3d(-22vw, -14vh, 0) scale(0.92); } }
+.amb-sheen { position: absolute; top: -30%; bottom: -30%; left: -40%; width: 42%; transform: rotate(14deg) translateX(-120%); background: linear-gradient(90deg, transparent, rgba(255, 252, 240, 0.55) 45%, rgba(255, 252, 240, 0.75) 50%, rgba(255, 252, 240, 0.55) 55%, transparent); animation: ambSheen 9s ease-in-out infinite; will-change: transform; }
+@keyframes ambSheen { 0%, 55% { transform: rotate(14deg) translateX(-130%); opacity: 0; } 62% { opacity: 1; } 86% { opacity: 1; } 94%, 100% { transform: rotate(14deg) translateX(480%); opacity: 0; } }
+.amb-dust { position: absolute; inset: 0; }
+.amb-dust i { position: absolute; bottom: -4vh; border-radius: 50%; background: radial-gradient(circle, rgba(154, 112, 46, 0.95) 0%, rgba(201, 164, 106, 0.55) 45%, transparent 75%); animation: ambRise linear infinite; opacity: 0; will-change: transform, opacity; }
+@keyframes ambRise { 0% { transform: translate3d(0, 0, 0); opacity: 0; } 12% { opacity: var(--o, 0.5); } 78% { opacity: var(--o, 0.5); } 100% { transform: translate3d(var(--dx, 40px), -108vh, 0); opacity: 0; } }
+
 .hx-plate .hx-plate-logo { width: clamp(170px, 27vw, 400px); height: auto; object-fit: contain; filter: drop-shadow(0 10px 34px rgba(120, 88, 40, 0.35)); }
 .hx-scrim { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: linear-gradient(180deg, rgba(11, 8, 6, 0.22) 0%, rgba(11, 8, 6, 0.08) 34%, rgba(11, 8, 6, 0.62) 66%, rgba(11, 8, 6, 0.94) 100%); }
 .hx-overlay { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; text-align: center; padding: 6% var(--pad) clamp(2rem, 5.5vh, 4rem); opacity: 0; }
@@ -164,7 +177,7 @@ h2.display { margin: 0; font-size: clamp(2.8rem, 6.6vw, 6.4rem); }
 .hx-hint i { width: 1px; height: 44px; background: rgba(28, 20, 14, 0.16); overflow: hidden; position: relative; display: block; }
 .hx-hint i::after { content: ""; position: absolute; inset: 0; background: var(--brass); animation: drip 2s var(--ease) infinite; }
 @keyframes drip { from { transform: translateY(-100%); } to { transform: translateY(100%); } }
-@media (prefers-reduced-motion: reduce) { .hx-hint i::after { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .hx-hint i::after { animation: none; } .amb-glow, .amb-sheen, .amb-dust { display: none; } }
 
 /* hero light phase (beige opening) */
 body.hx-light:not(.menu-open) .nav:not(.is-solid) .nav-links a { color: rgba(28, 20, 14, 0.72); }

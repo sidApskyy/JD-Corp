@@ -17,6 +17,12 @@ const render = () => `
         </div>
         <div class="hx-plate" aria-hidden="true"><img class="hx-plate-logo" src="/logo.png" alt="" /></div>
       </div>
+      <div class="hx-ambience" aria-hidden="true">
+        <i class="amb-glow amb-glow-a"></i>
+        <i class="amb-glow amb-glow-b"></i>
+        <i class="amb-sheen"></i>
+        <span class="amb-dust"></span>
+      </div>
       <h1 class="hx-title display">
         <span class="hl">${splitChars(home.hero.lineA)}</span>
         <span class="hl"><em>${splitChars(home.hero.lineB)}</em></span>
@@ -202,6 +208,16 @@ function setupHeroExpand() {
 
   gsap.set(".hx-title", { opacity: 0 });
   gsap.set(".hx-title .c", { yPercent: 112 });
+  const dust = $(".amb-dust");
+  if (dust) {
+    const n = isMobile ? 12 : 20;
+    for (let i = 0; i < n; i++) {
+      const m = document.createElement("i");
+      const size = 2.5 + Math.random() * 3.5;
+      m.style.cssText = `left:${Math.random() * 100}%;width:${size}px;height:${size}px;animation-duration:${14 + Math.random() * 16}s;animation-delay:-${Math.random() * 24}s;--dx:${(Math.random() - 0.5) * 120}px;--o:${0.45 + Math.random() * 0.45}`;
+      dust.appendChild(m);
+    }
+  }
   document.body.classList.add("hx-light");
   ScrollTrigger.create({
     trigger: ".hx",
@@ -220,7 +236,7 @@ function setupHeroExpand() {
     .to(".hx-plate-logo", { opacity: 0, scale: 0.92, duration: 0.2, ease: "power1.in" }, 0.08)
     .to(".hx-plate", { opacity: 0, duration: 0.32, ease: "none" }, 0.26)
     // the beige surround disappears as the frame reaches full bleed
-    .to(".hero-bg", { opacity: 0, duration: 0.4, ease: "none" }, 0.55)
+    .to(".hero-bg, .hx-ambience", { opacity: 0, duration: 0.4, ease: "none" }, 0.55)
     // the tagline arrives over the crisp wall
     .to(".hx-title", { opacity: 1, duration: 0.12, ease: "none" }, 0.46)
     .fromTo(".hx-title .c", { yPercent: 112 }, { yPercent: 0, duration: 0.3, ease: "expo.out", stagger: 0.014 }, 0.58)
