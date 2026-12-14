@@ -11,8 +11,7 @@ const render = () => `
 
   <section class="hero hx" id="top">
     <div class="hx-stage">
-      <div class="hero-bg" aria-hidden="true">${picture("walnut-ribbed", "", "", true)}</div>
-      <div class="hero-vignette" aria-hidden="true"></div>
+      <div class="hero-bg" aria-hidden="true"></div>
       <div class="hx-frame">
         ${picture("jd-wall", "The JD Corporation feature wall in walnut with polished stone floor", "hx-media", true)}
         <div class="hx-scrim" aria-hidden="true"></div>
@@ -21,6 +20,7 @@ const render = () => `
           <p class="hx-statement display">${splitWords(home.threshold.statement)}</p>
           <p class="hx-body">${home.threshold.body}</p>
         </div>
+        <div class="hx-plate" aria-hidden="true"><img class="hx-plate-logo" src="/logo.png" alt="" /></div>
       </div>
       <h1 class="hx-title display">
         <span class="hl">${splitChars(home.hero.lineA)}</span>
@@ -234,20 +234,40 @@ function setupHeroExpand() {
   if (reduced) return;
   const ix = isMobile ? 14 : 29;
   const iy = isMobile ? 24 : 21;
+
+  gsap.set(".hx-title", { opacity: 0 });
+  gsap.set(".hx-title .c", { yPercent: 112 });
+  document.body.classList.add("hx-light");
+  ScrollTrigger.create({
+    trigger: ".hx",
+    start: "top top",
+    end: "bottom bottom",
+    onUpdate: (self) => document.body.classList.toggle("hx-light", self.progress < 0.3),
+    onLeaveBack: () => document.body.classList.add("hx-light")
+  });
+
   gsap
     .timeline({ scrollTrigger: { trigger: ".hx", start: "top top", end: "bottom bottom", scrub: true } })
+    // the doorway opens
     .fromTo(".hx-frame", { clipPath: `inset(${iy}% ${ix}% ${iy}% ${ix}% round 26px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power1.inOut" }, 0)
     .fromTo(".hx-frame img", { scale: 1.35 }, { scale: 1, duration: 1, ease: "power1.inOut" }, 0)
-    .fromTo(".hx-scrim", { opacity: 0.62 }, { opacity: 0.05, duration: 0.5, ease: "none" }, 0.05)
-    .to(".hx-scrim", { opacity: 0.96, duration: 0.28, ease: "none" }, 0.62)
-    .fromTo(".hx-frame img", { filter: "brightness(1)" }, { filter: "brightness(0.9)", duration: 0.28, ease: "none" }, 0.64)
-    .to(".hx-title", { opacity: 0, y: -40, scale: 1.05, duration: 0.42, ease: "power1.in" }, 0.3)
+    // the brand plate gives way to the walnut wall
+    .to(".hx-plate-logo", { opacity: 0, scale: 0.92, duration: 0.2, ease: "power1.in" }, 0.08)
+    .to(".hx-plate", { opacity: 0, duration: 0.32, ease: "none" }, 0.26)
+    // the beige surround disappears as the frame reaches full bleed
+    .to(".hero-bg", { opacity: 0, duration: 0.4, ease: "none" }, 0.55)
+    // the tagline arrives over the crisp wall
+    .to(".hx-title", { opacity: 1, duration: 0.12, ease: "none" }, 0.46)
+    .fromTo(".hx-title .c", { yPercent: 112 }, { yPercent: 0, duration: 0.3, ease: "expo.out", stagger: 0.014 }, 0.58)
+    // hold crisp, then the tagline lifts away for the manifesto
+    .to(".hx-title", { opacity: 0, y: -40, scale: 1.04, duration: 0.24, ease: "power1.in" }, 1.14)
+    .to(".hx-scrim", { opacity: 0.96, duration: 0.3, ease: "none" }, 1.14)
+    .fromTo(".hx-frame img", { filter: "brightness(1)" }, { filter: "brightness(0.9)", duration: 0.3, ease: "none" }, 1.16)
     .to(".hx-hint", { opacity: 0, y: 8, duration: 0.12, ease: "none" }, 0)
-    .fromTo(".hero-bg", { opacity: 0.18 }, { opacity: 0, duration: 0.6, ease: "none" }, 0.2)
-    .fromTo(".hx-overlay", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.25, ease: "none" }, 0.82)
-    .fromTo(".hx-overlay .eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.18 }, 0.86)
-    .fromTo(".hx-statement .sw > span", { opacity: 0, yPercent: 50 }, { opacity: 1, yPercent: 0, stagger: 0.02, duration: 0.28 }, 0.88)
-    .fromTo(".hx-body", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.26 }, 1.05)
+    .fromTo(".hx-overlay", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "none" }, 1.42)
+    .fromTo(".hx-overlay .eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.16 }, 1.48)
+    .fromTo(".hx-statement .sw > span", { opacity: 0, yPercent: 50 }, { opacity: 1, yPercent: 0, stagger: 0.018, duration: 0.24 }, 1.54)
+    .fromTo(".hx-body", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.22 }, 1.68)
     .to({}, { duration: 0.3 });
 }
 
@@ -405,8 +425,8 @@ function hxIntro() {
   if (reduced) return;
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
   tl.from(".hx-frame", { opacity: 0, scale: 0.94, duration: 2 }, 0)
-    .from(".hx-title .hl .c", { yPercent: 120, rotate: 4, duration: 1.4, stagger: 0.03 }, 0.5)
-    .from(".hx-hint", { opacity: 0, duration: 1 }, 1.3)
+    .from(".hx-plate-logo", { opacity: 0, scale: 0.86, y: 18, duration: 1.6 }, 0.35)
+    .from(".hx-hint", { opacity: 0, y: 10, duration: 1 }, 1.2)
     .from(".nav > *", { y: -20, opacity: 0, duration: 1, stagger: 0.06 }, 0.8);
 }
 
