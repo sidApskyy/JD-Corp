@@ -10,7 +10,8 @@
     "stabilize": "node scripts/stabilize-video.mjs",
     "build:media": "node scripts/build-media.mjs",
     "build:images": "node scripts/build-images.mjs",
-    "gen:pages": "node scripts/gen-pages.mjs"
+    "gen:pages": "node scripts/gen-pages.mjs",
+    "start": "node scripts/serve.mjs"
   },
   "dependencies": {
     "gsap": "3.12.7",

@@ -11,4 +11,5 @@
 - `npm run build:media` stabilises/grades raw footage from `videos/web/` into `public/media/` (cache in `.media-work/`). Chapter timings land in `public/media/walkthrough.json`; keep `content.js` walk chapters in sync with clip order.
 - `npm run build:images` optimises source images from `images/` into `public/media/img/` at 640/1280/1920 WebP + jpg fallback (edit the map in `scripts/build-images.mjs` to add images). Raw originals live in `images/` (outside `public/` so they don't ship to dist).
 - Animation gotcha: never put a CSS `transition` on `transform`/`opacity` for elements GSAP also animates — the transition fights per-tick writes and elements freeze at their start state.
+- `npm run start` serves `dist/` in production (Node static server with byte-range support for video — needed because Render Web Services run a server; Static Sites do not).
 - `npm run dev` / `npm run build`. Verify with `npm run build` plus a browser pass over all pages (desktop + ~390px mobile). Headless capture scripts live in `.verification/` (`pages.mjs`, env: `W`, `H`, `TAG`, `ONLY`).
