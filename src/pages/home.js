@@ -410,16 +410,6 @@ function hxIntro() {
     .from(".nav > *", { y: -20, opacity: 0, duration: 1, stagger: 0.06 }, 0.8);
 }
 
-function setupHeroPointer() {
-  if (!finePointer || reduced) return;
-  const mx = gsap.quickTo(".hx-frame img", "x", { duration: 1.4, ease: "power3" });
-  const my = gsap.quickTo(".hx-frame img", "y", { duration: 1.4, ease: "power3" });
-  $(".hx").addEventListener("mousemove", (e) => {
-    mx((e.clientX / innerWidth - 0.5) * -16);
-    my((e.clientY / innerHeight - 0.5) * -10);
-  });
-}
-
 let walkData;
 boot({
   page: "home",
@@ -431,7 +421,6 @@ boot({
   intro: hxIntro,
   reveal: hideLoader,
   setup: () => {
-    setupHeroPointer();
     setupHeroExpand();
     setupWalk(walkData);
     setupDoors();
