@@ -67,7 +67,7 @@ const render = () => `
           .map(
             (b) => `
           <a class="hdoor" href="/businesses/${b.id}.html">
-            <div class="hdoor-media">${picture(b.homeImg, b.alt, "", false, "(max-width: 900px) 100vw, 32vw")}</div>
+            <div class="hdoor-media">${picture(b.homeImg, b.alt, "", false, "(max-width: 900px) 100vw, 38vw")}</div>
             <div class="hdoor-body">
               <p class="mono"><span>${b.n}</span>${b.group}</p>
               <h3>${b.name}</h3>
@@ -97,7 +97,7 @@ const render = () => `
           .map(
             (it, i) => `
           <figure class="ifig ifig-${i}" data-speed="${[0.1, -0.08, 0.16, -0.12, 0.06][i]}">
-            <div class="ifig-media">${picture(it.img, it.alt, "", false, "(max-width: 900px) 50vw, 45vw")}</div>
+            <div class="ifig-media">${picture(it.img, it.alt, "", false, "(max-width: 900px) 100vw, 48vw")}</div>
             <figcaption><span class="mono">0${i + 1} / ${it.cap}</span><em>${it.note}</em></figcaption>
           </figure>`
           )
@@ -239,8 +239,8 @@ function setupHeroExpand() {
     .fromTo(".hx-frame", { clipPath: `inset(${iy}% ${ix}% ${iy}% ${ix}% round 26px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power1.inOut" }, 0)
     .fromTo(".hx-frame img", { scale: 1.35 }, { scale: 1, duration: 1, ease: "power1.inOut" }, 0)
     .fromTo(".hx-scrim", { opacity: 0.62 }, { opacity: 0.05, duration: 0.5, ease: "none" }, 0.05)
-    .to(".hx-scrim", { opacity: 0.92, duration: 0.28, ease: "none" }, 0.62)
-    .fromTo(".hx-frame img", { filter: "brightness(1) blur(0px)" }, { filter: "brightness(0.6) blur(3px)", duration: 0.28, ease: "none" }, 0.64)
+    .to(".hx-scrim", { opacity: 0.96, duration: 0.28, ease: "none" }, 0.62)
+    .fromTo(".hx-frame img", { filter: "brightness(1)" }, { filter: "brightness(0.9)", duration: 0.28, ease: "none" }, 0.64)
     .to(".hx-title", { opacity: 0, y: -40, scale: 1.05, duration: 0.42, ease: "power1.in" }, 0.3)
     .to(".hx-hint", { opacity: 0, y: 8, duration: 0.12, ease: "none" }, 0)
     .fromTo(".hero-bg", { opacity: 0.18 }, { opacity: 0, duration: 0.6, ease: "none" }, 0.2)
