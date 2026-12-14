@@ -14,6 +14,7 @@ const render = () => `
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hx-frame">
         ${picture("jd-wall", "The JD Corporation feature wall in walnut with polished stone floor", "hx-media", true)}
+        ${picture("exec-office", "The chairman's office at JD CORP, walnut shelves and a world map in brass", "hx-finale", false)}
         <div class="hx-scrim" aria-hidden="true"></div>
         <div class="hx-overlay">
           ${eyebrow(home.threshold.eyebrow)}
@@ -262,6 +263,8 @@ function setupHeroExpand() {
     // hold crisp, then the tagline lifts away for the manifesto
     .to(".hx-title", { opacity: 0, y: -40, scale: 1.04, duration: 0.24, ease: "power1.in" }, 1.14)
     .to(".hx-scrim", { opacity: 0.96, duration: 0.3, ease: "none" }, 1.14)
+    // the wall gives way to the house itself for the manifesto
+    .to(".hx-finale", { opacity: 1, duration: 0.42, ease: "none" }, 1.18)
     .fromTo(".hx-frame img", { filter: "brightness(1)" }, { filter: "brightness(0.9)", duration: 0.3, ease: "none" }, 1.16)
     .to(".hx-hint", { opacity: 0, y: 8, duration: 0.12, ease: "none" }, 0)
     .fromTo(".hx-overlay", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "none" }, 1.42)
