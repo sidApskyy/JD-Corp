@@ -72,7 +72,7 @@ export function rulesMarkup() {
   return `<div class="rules-grid">${rulesData
     .map(
       (r, i) => `
-      <article class="rule" data-spot data-reveal>
+      <article class="rule" data-reveal>
         <span class="rule-n display">0${i + 1}</span>
         <p class="mono kicker">${r.tag}</p>
         <h3>${r.title}</h3>
@@ -482,16 +482,6 @@ function setupMagnetic() {
   });
 }
 
-function setupSpotlight() {
-  $$("[data-spot]").forEach((el) =>
-    el.addEventListener("mousemove", (e) => {
-      const r = el.getBoundingClientRect();
-      el.style.setProperty("--mx", `${e.clientX - r.left}px`);
-      el.style.setProperty("--my", `${e.clientY - r.top}px`);
-    })
-  );
-}
-
 export function setupTilt(selector, max = 6) {
   if (!finePointer || reduced) return;
   $$(selector).forEach((el) => {
@@ -595,7 +585,6 @@ export async function boot({ page, render, beforeReveal, intro, reveal, setup })
   setup?.();
   setupReveals();
   setupMagnetic();
-  setupSpotlight();
   setupFaq();
   setupForm();
   ScrollTrigger.refresh();

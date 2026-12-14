@@ -25,6 +25,12 @@
 .hdoor-all .display { font-size: clamp(2.8rem, 4vw, 4rem); }
 .hdoor-all .mono { color: var(--brass); }
 
+@media (min-width: 901px) {
+  .hdoors-pin { height: 100vh; height: 100svh; min-height: 0; gap: clamp(1.4rem, 3.5vh, 3rem); padding: clamp(4.5rem, 11vh, 7rem) 0 clamp(1.2rem, 3vh, 3rem); }
+  .hdoors-track { flex: 1; min-height: 0; align-items: center; }
+  .hdoor { height: 100%; max-height: 620px; }
+}
+
 /* Interior collage */
 .interior { padding: clamp(7rem, 14vw, 12rem) 0 clamp(9rem, 18vw, 16rem); background: linear-gradient(180deg, var(--ink), var(--ink-3)); overflow: hidden; }
 .interior-grid { position: relative; display: grid; grid-template-columns: repeat(12, 1fr); grid-auto-rows: clamp(60px, 7vw, 100px); gap: 1rem; }
@@ -383,7 +389,7 @@ li.is-on .rc-check path { stroke-dashoffset: 0; }
 /* ================= CAREERS ================= */
 .kwhy { padding: clamp(6rem, 12vw, 10rem) 0; }
 .kwhy-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
-.kw { position: relative; padding: clamp(2rem, 3.4vw, 3rem); border-right: 1px solid var(--line); background: radial-gradient(380px circle at var(--mx, -500px) var(--my, -500px), rgba(201, 164, 106, 0.12), transparent 60%); }
+.kw { position: relative; padding: clamp(2rem, 3.4vw, 3rem); border-right: 1px solid var(--line); }
 .kw:last-child { border-right: 0; }
 .kw .mono { color: var(--brass); }
 .kw h3 { margin: 1.4rem 0 0.9rem; font-weight: 400; font-size: clamp(1.5rem, 2.2vw, 2rem); line-height: 1.15; }

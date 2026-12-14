@@ -11,7 +11,7 @@ const render = () => `
         <p class="lede">A single project here can need a surveyor, an engineer, an analyst, a trader, a host and a storyteller. You will meet all of them.</p>
       </div>
       <div class="kwhy-grid">
-        ${K.why.map((w, k) => `<article class="kw" data-spot data-reveal><span class="mono">0${k + 1}</span><h3 class="display">${w.t}</h3><p>${w.d}</p></article>`).join("")}
+        ${K.why.map((w, k) => `<article class="kw" data-reveal><span class="mono">0${k + 1}</span><h3 class="display">${w.t}</h3><p>${w.d}</p></article>`).join("")}
       </div>
     </div>
   </section>
