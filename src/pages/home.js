@@ -1,0 +1,440 @@
+import { boot, heroIntro, gsap, ScrollTrigger, $, $$, clamp, reduced, isMobile, finePointer, splitChars, splitWords, heading, eyebrow, picture, ctaBand, setupTilt } from "../core.js";
+import { home, businesses, img, vid } from "../content.js";
+
+const render = () => `
+  <div class="loader" aria-hidden="true">
+    <img class="loader-logo" src="/media/img/logo-mark.png" alt="" />
+    <p class="loader-line mono">Opening the office</p>
+    <div class="loader-bar"><i></i></div>
+    <p class="loader-count display">000</p>
+  </div>
+
+  <section class="hero" id="top">
+    <div class="hero-media"><video class="hero-video" src="${vid("hero-boardroom")}" poster="${vid("hero-boardroom", "jpg")}" muted loop playsinline autoplay preload="auto"></video></div>
+    <div class="hero-shade"></div>
+    <div class="hero-inner">
+      <p class="eyebrow mono hero-eyebrow">${home.hero.eyebrow}</p>
+      <h1 class="hero-title display">
+        <span class="hl">${splitChars(home.hero.lineA)}</span>
+        <span class="hl"><em>${splitChars(home.hero.lineB)}</em></span>
+      </h1>
+      <div class="hero-foot">
+        <p class="hero-lede">${home.hero.lede}</p>
+        <div class="hero-actions">
+          <a href="#walk" class="btn btn-solid" data-magnetic><span>Step inside</span></a>
+          <a href="/businesses.html" class="btn btn-line" data-magnetic><span>The seven businesses</span></a>
+        </div>
+      </div>
+    </div>
+    <dl class="hero-meta">${home.hero.meta.map((m) => `<div><dt class="mono">${m.k}</dt><dd class="display">${m.v}</dd></div>`).join("")}</dl>
+    <div class="hero-scroll mono"><span>Scroll</span><i></i></div>
+  </section>
+
+  <section class="threshold">
+    <div class="threshold-stage">
+      <div class="threshold-media">${picture("jd-wall", "The JD Corporation feature wall in walnut with polished stone floor", "", true)}</div>
+      <div class="threshold-shade"></div>
+      <div class="threshold-copy wrap" data-no-reveal>
+        ${eyebrow(home.threshold.eyebrow)}
+        <p class="threshold-statement display">${splitWords(home.threshold.statement)}</p>
+        <p class="threshold-body">${home.threshold.body}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="walk" id="walk" aria-label="A walk through the JD CORP office">
+    <div class="walk-stage">
+      <div class="walk-media"><video class="walk-video" muted playsinline preload="auto" poster="${vid("walkthrough", "jpg")}"></video></div>
+      <div class="walk-shade"></div>
+      <div class="walk-doors" aria-hidden="true"><span class="wd wd-l"><b>J</b></span><span class="wd wd-r"><b>D</b></span></div>
+      <div class="letterbox lb-top"></div><div class="letterbox lb-bot"></div>
+      <div class="walk-hud" aria-hidden="true">
+        <span class="corner c-tl"></span><span class="corner c-tr"></span><span class="corner c-bl"></span><span class="corner c-br"></span>
+        <p class="hud-tl mono"><span class="rec"></span>Step inside / The office, in motion</p>
+        <p class="hud-tr mono"><span class="hud-time">00:00:00</span></p>
+        <div class="hud-ticks">${home.walk.map(() => `<span class="tick"><i></i></span>`).join("")}</div>
+        <p class="hud-br mono">Scroll to walk · <span class="hud-pct">0%</span></p>
+      </div>
+      <div class="chapters" data-no-reveal>${home.walk
+        .map(
+          (ch) => `
+        <article class="chapter">
+          <p class="kicker mono">${ch.kicker}</p>
+          <h3 class="display"><span class="ln"><span>${ch.title}</span></span><span class="ln"><em>${ch.accent}</em></span></h3>
+          <p class="chapter-copy">${ch.copy}</p>
+        </article>`
+        )
+        .join("")}</div>
+    </div>
+  </section>
+
+  <section class="hdoors">
+    <div class="hdoors-pin">
+      <div class="hdoors-head wrap">
+        <div>${eyebrow("The seven doors")}${heading("What we do.", "All of it, under one roof.")}</div>
+        <p class="lede">Each door is a complete business. Open any one of them.</p>
+      </div>
+      <div class="hdoors-track">
+        ${businesses
+          .map(
+            (b) => `
+          <a class="hdoor" href="/businesses/${b.id}.html" data-cursor="open">
+            <div class="hdoor-media">${picture(b.homeImg, b.alt, "", false, "(max-width: 900px) 100vw, 32vw")}</div>
+            <div class="hdoor-body">
+              <p class="mono"><span>${b.n}</span>${b.group}</p>
+              <h3>${b.name}</h3>
+              <p class="hdoor-line"><em>${b.line}</em></p>
+              <p class="hdoor-short">${b.short}</p>
+              <span class="hdoor-cta mono">Open the door →</span>
+            </div>
+          </a>`
+          )
+          .join("")}
+        <a class="hdoor hdoor-all" href="/businesses.html" data-cursor="open">
+          <span class="mono">Every business, in detail</span>
+          <span class="display">View all<br /><em>seven.</em></span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="interior">
+    <div class="wrap">
+      <div class="split-head">
+        <div>${eyebrow(home.interior.eyebrow)}${heading(home.interior.title, home.interior.accent)}</div>
+        <p class="lede">${home.interior.copy}</p>
+      </div>
+      <div class="interior-grid">
+        ${home.interior.items
+          .map(
+            (it, i) => `
+          <figure class="ifig ifig-${i}" data-speed="${[0.1, -0.08, 0.16, -0.12, 0.06][i]}">
+            <div class="ifig-media">${picture(it.img, it.alt, "", false, "(max-width: 900px) 50vw, 45vw")}</div>
+            <figcaption><span class="mono">0${i + 1} / ${it.cap}</span><em>${it.note}</em></figcaption>
+          </figure>`
+          )
+          .join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="shelf">
+    <div class="shelf-stage">
+      <div class="shelf-frame">
+        <div class="shelf-cam">${picture("office-shelf", "Lit walnut shelving with a brass compass, a globe and an hourglass")}
+          ${home.shelf.items.map((s, i) => `<button class="hotspot" style="left:${s.x}%;top:${s.y}%" data-hot="${i}" aria-label="${s.object}"><i></i></button>`).join("")}
+        </div>
+      </div>
+      <div class="shelf-shade"></div>
+      <div class="shelf-ui wrap">
+        <div class="shelf-head">
+          ${eyebrow(home.shelf.eyebrow)}
+          ${heading(home.shelf.title, home.shelf.accent)}
+          <p class="lede">${home.shelf.copy}</p>
+        </div>
+        <div class="shelf-cards" data-no-reveal>
+          ${home.shelf.items
+            .map(
+              (s, i) => `
+            <article class="habit" data-habit="${i}">
+              <p class="mono kicker">${s.n} / ${s.object}</p>
+              <h3>${s.title}</h3>
+              <p>${s.copy}</p>
+            </article>`
+            )
+            .join("")}
+          <div class="habit-dots">${home.shelf.items.map((_, i) => `<span data-dot="${i}"></span>`).join("")}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="maproom">
+    <div class="maproom-media">${picture("office-map", "Illuminated brass world map on the office wall", "", false)}
+      <span class="pin" style="left:63%;top:47%"></span><span class="pin" style="left:49%;top:30%"></span><span class="pin" style="left:57%;top:42%"></span><span class="pin" style="left:76%;top:55%"></span>
+    </div>
+    <div class="maproom-shade"></div>
+    <div class="maproom-inner wrap">
+      ${eyebrow(home.map.eyebrow)}
+      ${heading(home.map.title, home.map.accent)}
+      <p class="lede">${home.map.copy}</p>
+      <ul class="maproom-points">${home.map.points.map((p) => `<li data-reveal><span class="mono">${p.k}</span>${p.v}</li>`).join("")}</ul>
+      <a href="/businesses/import-export.html" class="link-arrow mono">Explore Import & Export →</a>
+    </div>
+  </section>
+
+  <section class="hproject">
+    <div class="wrap hproject-grid">
+      <div class="hproject-copy">
+        ${eyebrow("From the site / Chintamani Ashray")}
+        ${heading("Plots, roads, planting.", "Photographed on site.")}
+        <p class="lede">A plotted development with internal roads, planted edges, and plots measured, numbered and made ready.</p>
+        <a href="/projects.html" class="btn btn-line" data-magnetic><span>Open the project</span></a>
+      </div>
+      <div class="hproject-stack" data-cursor="explore">
+        ${[["ca-plots", "Marked plots, hill views"], ["ca-markers", "Numbered, measured plots"], ["ca-landscaped", "Planted road edges"]]
+          .map(([im, cap], i) => `<figure class="pcard pcard-${i}">${picture(im, cap, "", false, "(max-width: 900px) 90vw, 45vw")}<figcaption class="mono">0${i + 1} — ${cap}</figcaption></figure>`)
+          .join("")}
+      </div>
+    </div>
+  </section>
+
+  <section class="perspective">
+    <div class="perspective-media">${picture("skyline-gold", "Gold architectural drawing of a waterfront skyline", "", false)}</div>
+    <div class="perspective-shade"></div>
+    <div class="perspective-inner">
+      <p class="perspective-quote display" data-words>${splitWords(home.perspective.quote)}<br /><em>${splitWords(home.perspective.accent)}</em></p>
+      <p class="mono perspective-note">${home.perspective.note}</p>
+    </div>
+    <div class="perspective-marquee display" aria-hidden="true"><span>Land · Real Estate · Construction · Investment · Trade · Hospitality · Marketing · </span><span>Land · Real Estate · Construction · Investment · Trade · Hospitality · Marketing · </span></div>
+  </section>
+
+  ${ctaBand({ ...home.epilogue, image: "city-walnut" })}
+`;
+
+async function loadWalkthrough() {
+  const video = $(".walk-video");
+  const src = vid(isMobile ? "walkthrough-mobile" : "walkthrough");
+  const meta = await fetch(vid("walkthrough", "json")).then((r) => r.json()).catch(() => ({ duration: 0, chapters: [] }));
+  video.src = src;
+  video.load();
+
+  const counter = { v: 0 };
+  const ready = new Promise((r) => {
+    if (video.readyState >= 2) return r();
+    video.addEventListener("loadeddata", r, { once: true });
+    setTimeout(r, 4500);
+  });
+  await Promise.all([
+    gsap.to(counter, {
+      v: 100,
+      duration: reduced ? 0.1 : 2.2,
+      ease: "power2.inOut",
+      onUpdate: () => {
+        $(".loader-count").textContent = String(Math.round(counter.v)).padStart(3, "0");
+        gsap.set(".loader-bar i", { scaleX: counter.v / 100 });
+      }
+    }),
+    ready
+  ]);
+
+  fetch(src)
+    .then((r) => (r.ok ? r.blob() : Promise.reject()))
+    .then((blob) => {
+      const t = video.currentTime;
+      video.src = URL.createObjectURL(blob);
+      video.addEventListener("loadeddata", () => (video.currentTime = t), { once: true });
+    })
+    .catch(() => {});
+  return { video, meta };
+}
+
+function hideLoader() {
+  return new Promise((resolve) => {
+    if (reduced) return $(".loader").remove(), resolve();
+    gsap
+      .timeline({ onComplete: () => ($(".loader").remove(), resolve()) })
+      .to(".loader-line, .loader-bar, .loader-count", { opacity: 0, y: -20, duration: 0.5, ease: "power2.in", stagger: 0.05 })
+      .to(".loader-logo", { scale: 0.9, opacity: 0, duration: 0.6, ease: "power2.in" }, "<")
+      .to(".loader", { opacity: 0, duration: 0.4 });
+  });
+}
+
+let walkState = null;
+
+function setupThreshold() {
+  if (reduced) return;
+  gsap
+    .timeline({ scrollTrigger: { trigger: ".threshold", start: "top top", end: "bottom bottom", scrub: true } })
+    .fromTo(".threshold-media", { clipPath: "inset(26% 34% 26% 34% round 240px 240px 0 0)" }, { clipPath: "inset(0% 0% 0% 0% round 0px 0px 0 0)", ease: "power2.inOut", duration: 1 }, 0)
+    .fromTo(".threshold-media img", { scale: 1.35, filter: "brightness(1)" }, { scale: 1, ease: "none", duration: 1.6 }, 0)
+    .to(".threshold-media img", { filter: "brightness(0.6) blur(2px)", duration: 0.5 }, 0.65)
+    .fromTo(".threshold-shade", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.6)
+    .fromTo(".threshold-copy .eyebrow", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.2 }, 0.75)
+    .fromTo(".threshold-statement .sw > span", { opacity: 0, yPercent: 60 }, { opacity: 1, yPercent: 0, stagger: 0.03, duration: 0.3 }, 0.8)
+    .fromTo(".threshold-body", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3 }, 1.25)
+    .to({}, { duration: 0.3 });
+}
+
+function setupWalk({ video, meta }) {
+  const chapters = $$(".chapter");
+  const ticks = $$(".tick");
+  const starts = meta.chapters?.length ? meta.chapters : chapters.map((_, i) => i * 5);
+  let duration = meta.duration || 0;
+  let target = 0;
+  let shown = 0;
+  let active = -1;
+  video.addEventListener("loadedmetadata", () => (duration = video.duration || duration));
+  video.pause();
+  if (reduced) {
+    video.controls = true;
+    return;
+  }
+
+  const showChapter = (i) => {
+    if (i === active) return;
+    const prev = chapters[active];
+    active = i;
+    if (prev) gsap.to(prev.querySelectorAll(".ln > *, .kicker, .chapter-copy"), { yPercent: -110, opacity: 0, duration: 0.5, ease: "power3.in", stagger: 0.03, overwrite: true });
+    const next = chapters[i];
+    if (next) gsap.fromTo(next.querySelectorAll(".kicker, .ln > *, .chapter-copy"), { yPercent: 110, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.07, delay: prev ? 0.3 : 0, overwrite: true });
+  };
+  const fmt = (t) => `00:${String(Math.floor(t)).padStart(2, "0")}:${String(Math.floor((t % 1) * 30)).padStart(2, "0")}`;
+
+  const intro = gsap
+    .timeline({ paused: true })
+    .to(".wd-l", { xPercent: -101, ease: "power2.inOut", duration: 1 }, 0)
+    .to(".wd-r", { xPercent: 101, ease: "power2.inOut", duration: 1 }, 0)
+    .fromTo(".walk-media", { scale: 1.18 }, { scale: 1, ease: "power2.out", duration: 1 }, 0)
+    .fromTo(".letterbox", { scaleY: 0 }, { scaleY: 1, ease: "power2.out", duration: 0.8 }, 0.2)
+    .fromTo(".chapters", { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.4 }, 0.6);
+  const outro = gsap.timeline({ paused: true }).to(".letterbox", { scaleY: 0, duration: 1 }, 0).to(".walk-shade", { opacity: 1, duration: 1 }, 0);
+  const DOOR = 0.05;
+  ScrollTrigger.create({
+    trigger: ".walk",
+    start: "top top",
+    end: "bottom bottom",
+    onToggle: (self) => (walkState.live = self.isActive),
+    onUpdate: (self) => {
+      const p = self.progress;
+      intro.progress(clamp(p / DOOR, 0, 1));
+      outro.progress(clamp((p - 0.95) / 0.05, 0, 1));
+      target = clamp((p - DOOR) / (0.97 - DOOR), 0, 1) * Math.max(0, duration - 0.05);
+      $(".hud-pct").textContent = `${Math.round(p * 100)}%`;
+      $(".walk-hud").classList.toggle("is-live", p > DOOR * 0.6);
+    }
+  });
+  walkState = { live: false };
+  gsap.ticker.add(() => {
+    if (!duration) return;
+    shown += (target - shown) * 0.12;
+    if (Math.abs(target - shown) < 0.002) shown = target;
+    if (video.readyState >= 2 && !video.seeking && Math.abs(video.currentTime - shown) > 0.012) video.currentTime = shown;
+    let idx = 0;
+    for (let i = 0; i < starts.length; i++) if (shown >= starts[i] - 0.15) idx = i;
+    showChapter(Math.min(idx, chapters.length - 1));
+    ticks.forEach((t, i) => t.style.setProperty("--fill", clamp((shown - starts[i]) / ((starts[i + 1] ?? duration) - starts[i]), 0, 1)));
+    $(".hud-time").textContent = fmt(shown);
+  });
+  showChapter(0);
+}
+
+function setupDoors() {
+  if (reduced) return;
+  const mm = gsap.matchMedia();
+  mm.add("(min-width: 901px)", () => {
+    const track = $(".hdoors-track");
+    const dist = () => track.scrollWidth - innerWidth + 64;
+    const tween = gsap.to(track, {
+      x: () => -dist(),
+      ease: "none",
+      scrollTrigger: { trigger: ".hdoors", start: "top top", end: () => `+=${dist()}`, scrub: 1, pin: ".hdoors-pin", invalidateOnRefresh: true, anticipatePin: 1 }
+    });
+    $$(".hdoor-media img").forEach((im) =>
+      gsap.fromTo(im, { xPercent: -8 }, { xPercent: 8, ease: "none", scrollTrigger: { trigger: im.closest(".hdoor"), containerAnimation: tween, start: "left right", end: "right left", scrub: true } })
+    );
+    return () => tween.scrollTrigger?.kill();
+  });
+  setupTilt(".hdoor", 4);
+}
+
+function setupInterior() {
+  if (reduced) return;
+  $$(".ifig").forEach((f) => {
+    const s = Number(f.dataset.speed);
+    gsap.fromTo(f, { yPercent: s * 100 }, { yPercent: -s * 100, ease: "none", scrollTrigger: { trigger: ".interior-grid", start: "top bottom", end: "bottom top", scrub: true } });
+    gsap.fromTo(f.querySelector(".ifig-media"), { clipPath: "inset(100% 0 0 0)" }, { clipPath: "inset(0% 0 0 0)", duration: 1.4, ease: "expo.inOut", scrollTrigger: { trigger: f, start: "top 88%" } });
+    gsap.fromTo(f.querySelector("img"), { scale: 1.4 }, { scale: 1, duration: 1.8, ease: "expo.out", scrollTrigger: { trigger: f, start: "top 88%" } });
+  });
+}
+
+function setupShelf() {
+  const items = home.shelf.items;
+  const habits = $$(".habit");
+  const dots = $$("[data-dot]");
+  const hots = $$(".hotspot");
+  const cam = $(".shelf-cam");
+  let active = -1;
+  let manual = null;
+  const focus = (i) => {
+    if (i === active) return;
+    active = i;
+    habits.forEach((h, j) => h.classList.toggle("is-active", j === i));
+    dots.forEach((d, j) => d.classList.toggle("is-active", j === i));
+    hots.forEach((h, j) => h.classList.toggle("is-active", j === i));
+    if (i < 0) return gsap.to(cam, { scale: 1, xPercent: 0, yPercent: 0, duration: 1.6, ease: "expo.inOut" });
+    const { x, y } = items[i];
+    const s = isMobile ? 1.9 : 2.1;
+    gsap.to(cam, { scale: s, xPercent: (50 - x) * s * 0.9, yPercent: (50 - y) * s * 0.9, duration: 1.6, ease: "expo.inOut", overwrite: true });
+    if (!reduced) gsap.fromTo(habits[i].querySelectorAll("h3, p"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.06, ease: "expo.out", overwrite: true });
+  };
+  ScrollTrigger.create({
+    trigger: ".shelf",
+    start: "top top",
+    end: "bottom bottom",
+    onUpdate: (self) => {
+      if (manual !== null) return;
+      const p = self.progress;
+      focus(p < 0.12 ? -1 : clamp(Math.floor(((p - 0.12) / 0.8) * items.length), 0, items.length - 1));
+    },
+    onLeave: () => (manual = null),
+    onLeaveBack: () => (manual = null, focus(-1))
+  });
+  hots.forEach((h, i) => {
+    h.addEventListener("mouseenter", () => finePointer && (manual = i, focus(i)));
+    h.addEventListener("click", () => (manual = i, focus(i)));
+    h.addEventListener("mouseleave", () => (manual = null));
+  });
+}
+
+function setupMaproom() {
+  if (reduced) return;
+  gsap.fromTo(".maproom-media", { scale: 1.25 }, { scale: 1.02, ease: "none", scrollTrigger: { trigger: ".maproom", start: "top bottom", end: "bottom top", scrub: true } });
+}
+
+function setupProjectStack() {
+  if (reduced) return;
+  const tl = gsap.timeline({ scrollTrigger: { trigger: ".hproject", start: "top 75%", end: "center 40%", scrub: 1 } });
+  tl.fromTo(".pcard-0", { rotate: 0, x: 0, y: 0 }, { rotate: -8, xPercent: -18, yPercent: 6 }, 0)
+    .fromTo(".pcard-1", { rotate: 0 }, { rotate: 3, xPercent: 4, yPercent: -4 }, 0)
+    .fromTo(".pcard-2", { rotate: 0, x: 0 }, { rotate: 10, xPercent: 22, yPercent: 10 }, 0);
+}
+
+function setupPerspective() {
+  if (reduced) return;
+  gsap.fromTo(".perspective-media img", { scale: 1.3, yPercent: -6 }, { scale: 1, yPercent: 6, ease: "none", scrollTrigger: { trigger: ".perspective", start: "top bottom", end: "bottom top", scrub: true } });
+  gsap.fromTo(".perspective-marquee", { xPercent: 0 }, { xPercent: -50, ease: "none", scrollTrigger: { trigger: ".perspective", start: "top bottom", end: "bottom top", scrub: true } });
+}
+
+function setupHeroPointer() {
+  if (!finePointer || reduced) return;
+  const mx = gsap.quickTo(".hero-video", "x", { duration: 1.2, ease: "power3" });
+  const my = gsap.quickTo(".hero-video", "y", { duration: 1.2, ease: "power3" });
+  $(".hero").addEventListener("mousemove", (e) => {
+    mx((e.clientX / innerWidth - 0.5) * -28);
+    my((e.clientY / innerHeight - 0.5) * -18);
+  });
+}
+
+let walkData;
+boot({
+  page: "home",
+  render,
+  beforeReveal: async () => {
+    gsap.set(".curtain", { visibility: "hidden" });
+    walkData = await loadWalkthrough();
+  },
+  intro: () => heroIntro(".hero"),
+  reveal: hideLoader,
+  setup: () => {
+    setupHeroPointer();
+    setupThreshold();
+    setupWalk(walkData);
+    setupDoors();
+    setupInterior();
+    setupShelf();
+    setupMaproom();
+    setupProjectStack();
+    setupPerspective();
+  }
+});

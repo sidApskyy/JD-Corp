@@ -1,0 +1,22 @@
+{
+  "name": "jd-corp-cinematic-site",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "stabilize": "node scripts/stabilize-video.mjs",
+    "build:media": "node scripts/build-media.mjs",
+    "build:images": "node scripts/build-images.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.12.7",
+    "lenis": "1.1.19"
+  },
+  "devDependencies": {
+    "ffmpeg-static": "5.2.0",
+    "vite": "^6.4.6"
+  }
+}

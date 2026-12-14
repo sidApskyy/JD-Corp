@@ -1,0 +1,23 @@
+{
+  "duration": 38.39,
+  "chapters": [
+    0,
+    4.75,
+    9.85,
+    16.45,
+    20.55,
+    25.25,
+    29.75,
+    34.25
+  ],
+  "clips": [
+    "scene-corridor",
+    "about-wall",
+    "hero-boardroom",
+    "scene-shelves",
+    "scene-desk",
+    "scene-lounge",
+    "contact-corridor",
+    "night-city"
+  ]
+}
