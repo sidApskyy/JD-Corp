@@ -143,7 +143,7 @@ function shell(page, main) {
   return `
   <div class="curtain" aria-hidden="true">
     <div class="curtain-panel"></div>
-    <img class="curtain-logo" src="/media/img/logo-mark.png" alt="" />
+    <img class="curtain-logo" src="/logo.png" alt="" />
   </div>
   <a class="skip" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
@@ -152,8 +152,7 @@ function shell(page, main) {
 
   <header class="nav">
     <a href="/" class="logo" aria-label="JD CORP home">
-      <img class="logo-img" src="/media/img/logo-mark.png" alt="" width="52" height="37" />
-      <span class="logo-text"><b>JD CORP</b><small class="mono">${site.tagline}</small></span>
+      <img class="logo-img" src="/logo.png" alt="" width="768" height="512" />
     </a>
     <nav class="nav-links" aria-label="Primary">${links}</nav>
     <div class="nav-right">
@@ -178,7 +177,7 @@ function shell(page, main) {
   <footer class="footer">
     <div class="wrap footer-top">
       <div class="footer-brand">
-        <img src="/media/img/logo-full.png" alt="Joseph Dsouza Corp — Business beyond boundaries" loading="lazy" />
+        <img src="/logo.png" alt="Joseph Dsouza Corp — Business beyond boundaries" loading="lazy" />
         <p>Seven businesses. One group.<br />A plot, a project or a partnership? Tell us about it.</p>
         <a href="/contact.html" class="btn btn-line" data-magnetic><span>Get in touch</span></a>
       </div>

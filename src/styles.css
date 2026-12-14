@@ -73,12 +73,12 @@ h2.display { margin: 0; font-size: clamp(2.8rem, 6.6vw, 6.4rem); }
 .curtain { position: fixed; inset: 0; z-index: 500; pointer-events: none; display: grid; place-items: center; }
 .curtain-panel { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #2a1a10, var(--ink) 70%); }
 .curtain-panel::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, var(--brass), transparent); }
-.curtain-logo { position: relative; width: clamp(110px, 12vw, 170px); filter: drop-shadow(0 10px 40px rgba(201, 164, 106, 0.35)); }
+.curtain-logo { position: relative; width: clamp(180px, 22vw, 280px); filter: drop-shadow(0 10px 40px rgba(201, 164, 106, 0.35)); }
 .loader {
   position: fixed; inset: 0; z-index: 520; display: grid; place-content: center; justify-items: center; gap: 1.4rem;
   background: radial-gradient(circle at 50% 42%, #2a1a10, var(--ink) 68%);
 }
-.loader-logo { width: clamp(150px, 18vw, 230px); animation: logoIn 1.6s var(--ease) both; filter: drop-shadow(0 16px 50px rgba(201, 164, 106, 0.35)); }
+.loader-logo { width: clamp(230px, 30vw, 360px); animation: logoIn 1.6s var(--ease) both; filter: drop-shadow(0 16px 50px rgba(201, 164, 106, 0.35)); }
 @keyframes logoIn { from { opacity: 0; transform: scale(0.85) translateY(20px); filter: blur(10px); } }
 .loader-line { margin: 0; color: var(--cream-3); }
 .loader-bar { width: min(260px, 60vw); height: 1px; background: var(--line); }
@@ -108,11 +108,8 @@ h2.display { margin: 0; font-size: clamp(2.8rem, 6.6vw, 6.4rem); }
 .nav.is-hidden { transform: translateY(-110%); }
 .menu-open .nav { background: transparent; border-color: transparent; backdrop-filter: none; transform: none; }
 .logo { display: inline-flex; align-items: center; gap: 0.8rem; }
-.logo-img { width: 52px; height: auto; filter: drop-shadow(0 4px 14px rgba(201, 164, 106, 0.3)); transition: transform 0.8s var(--ease); }
-.logo:hover .logo-img { transform: rotate(-6deg) scale(1.06); }
-.logo-text { display: grid; line-height: 1.1; }
-.logo-text b { font-weight: 600; letter-spacing: 0.3em; font-size: 0.82rem; }
-.logo-text small { font-size: 0.55rem; color: var(--cream-3); margin-top: 0.25rem; letter-spacing: 0.18em; }
+.logo-img { height: 54px; width: auto; filter: drop-shadow(0 4px 14px rgba(201, 164, 106, 0.3)); transition: transform 0.8s var(--ease); }
+.logo:hover .logo-img { transform: scale(1.05); }
 .nav-links { display: flex; justify-content: center; gap: clamp(1rem, 2.2vw, 2.4rem); }
 .nav-links a { position: relative; font-size: 0.84rem; color: var(--cream-2); transition: color 0.3s; padding: 0.4rem 0; }
 .nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--brass); transform: scaleX(0); transform-origin: right; transition: transform 0.6s var(--ease); }
@@ -342,7 +339,7 @@ h2.display { margin: 0; font-size: clamp(2.8rem, 6.6vw, 6.4rem); }
 .footer-top a:not(.btn) { color: var(--cream-2); font-size: 0.92rem; transition: color 0.3s, transform 0.5s var(--ease); width: fit-content; }
 .footer-top a:not(.btn):hover { color: var(--brass-2); transform: translateX(6px); }
 .footer-top .kicker { margin-bottom: 0.5rem; }
-.footer-brand img { width: 220px; }
+.footer-brand img { width: 250px; }
 .footer-brand p { margin: 0.6rem 0 0.8rem; color: var(--cream-3); line-height: 1.7; max-width: 36ch; }
 .footer-brand .btn { justify-self: start; }
 .footer-word { margin: clamp(3rem, 7vw, 6rem) 0 1rem; text-align: center; font-size: clamp(5rem, 21vw, 22rem); line-height: 0.8; letter-spacing: -0.04em; color: transparent; -webkit-text-stroke: 1px rgba(201, 164, 106, 0.4); white-space: nowrap; }
@@ -370,7 +367,7 @@ h2.display { margin: 0; font-size: clamp(2.8rem, 6.6vw, 6.4rem); }
 }
 @media (max-width: 640px) {
   .logo-text small, .nav-cta { display: none; }
-  .logo-img { width: 44px; }
+  .logo-img { height: 44px; }
   .hero-title .hl:last-child, .phero-title .hl:last-child { padding-left: 0; }
   .hero-actions, .hero-actions .btn { width: 100%; }
   .walk { height: 900vh; }

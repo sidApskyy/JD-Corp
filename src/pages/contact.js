@@ -15,7 +15,7 @@ const render = () => `
         ${heading("The first step", "is a simple one.")}
         <p class="lede">Use the form to share your enquiry. It opens in your email app, ready to send, so you keep a copy of exactly what you wrote.</p>
         <div class="emblem" aria-hidden="true">
-          <img src="/media/img/logo-mark.png" alt="" />
+          <img src="/logo.png" alt="" />
           <span class="emblem-shine"></span>
         </div>
         <dl class="cdetails">

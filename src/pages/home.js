@@ -3,7 +3,7 @@ import { home, businesses, img, vid } from "../content.js";
 
 const render = () => `
   <div class="loader" aria-hidden="true">
-    <img class="loader-logo" src="/media/img/logo-mark.png" alt="" />
+    <img class="loader-logo" src="/logo.png" alt="" />
     <p class="loader-line mono">Opening the office</p>
     <div class="loader-bar"><i></i></div>
     <p class="loader-count display">000</p>

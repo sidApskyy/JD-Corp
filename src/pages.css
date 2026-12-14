@@ -279,9 +279,9 @@
 .cmain { padding: clamp(7rem, 14vw, 12rem) 0; }
 .cmain-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: clamp(2rem, 6vw, 6rem); align-items: start; }
 .cmain-left .lede { margin-top: 1.6rem; }
-.emblem { position: relative; width: clamp(200px, 22vw, 300px); margin: 3rem 0; transform-style: preserve-3d; }
+.emblem { position: relative; width: clamp(240px, 27vw, 360px); margin: 3rem 0; transform-style: preserve-3d; }
 .emblem img { width: 100%; filter: drop-shadow(0 20px 60px rgba(201, 164, 106, 0.35)); }
-.emblem-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 244, 214, 0.55) 50%, transparent 65%); background-size: 250% 100%; background-position: var(--sx, 50%) 0; mix-blend-mode: overlay; -webkit-mask: url(/media/img/logo-mark.png) center / contain no-repeat; mask: url(/media/img/logo-mark.png) center / contain no-repeat; }
+.emblem-shine { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(105deg, transparent 35%, rgba(255, 244, 214, 0.55) 50%, transparent 65%); background-size: 250% 100%; background-position: var(--sx, 50%) 0; mix-blend-mode: overlay; -webkit-mask: url(/logo.png) center / contain no-repeat; mask: url(/logo.png) center / contain no-repeat; }
 .cdetails { margin: 0; display: grid; border-top: 1px solid var(--line); }
 .cdetails div { padding: 1.1rem 0; border-bottom: 1px solid var(--line); }
 .cdetails dt { color: var(--brass); }

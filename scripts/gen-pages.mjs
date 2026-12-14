@@ -1,7 +1,10 @@
 import fs from "node:fs";
+import { copyFileSync } from "node:fs";
 import path from "node:path";
 import { pages, SITE_URL } from "../pages.config.js";
 
+// brand asset: always ship the original logo verbatim
+if (fs.existsSync("images/logo.png")) copyFileSync("images/logo.png", "public/logo.png");
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 const org = {
   "@context": "https://schema.org",
@@ -10,7 +13,7 @@ const org = {
   legalName: "Joseph Dsouza Corp",
   slogan: "Business beyond boundaries",
   url: SITE_URL,
-  logo: `${SITE_URL}/media/img/logo-full.png`,
+  logo: `${SITE_URL}/logo.png`,
   description: "One group of seven businesses: Land Development, Real Estate, Construction, Investment, Import & Export, Hotels & Resorts and Marketing Services."
 };
 

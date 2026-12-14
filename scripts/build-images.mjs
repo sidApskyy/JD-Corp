@@ -68,6 +68,4 @@ for (const [name, [file, width]] of Object.entries(map)) {
   }
 }
 
-spawnSync(ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-i", path.join(SRC, "logo.png"), "-vf", "crop=iw*0.70:ih*0.62:iw*0.16:ih*0.03,colorkey=0x000000:0.22:0.18,scale=360:-2:flags=lanczos,format=rgba", path.join(OUT, "logo-mark.png")]);
-spawnSync(ffmpeg, ["-hide_banner", "-loglevel", "error", "-y", "-i", path.join(SRC, "logo.png"), "-vf", "colorkey=0x000000:0.22:0.18,scale=600:-2:flags=lanczos,format=rgba", path.join(OUT, "logo-full.png")]);
 console.log(`Images written to ${OUT}`);
