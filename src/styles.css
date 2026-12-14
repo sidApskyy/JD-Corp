@@ -157,7 +157,7 @@ h2.display { margin: 0; font-size: clamp(2.8rem, 6.6vw, 6.4rem); }
 .hero-bg { position: absolute; inset: 0; background: radial-gradient(115% 85% at 50% 42%, transparent 55%, rgba(122, 92, 54, 0.14) 100%), radial-gradient(130% 95% at 50% 36%, #f4ecdc 0%, #e9dcc2 52%, #dccba8 100%); }
 .hx-frame { position: absolute; inset: 0; clip-path: inset(21% 29% 21% 29% round 26px); will-change: clip-path; }
 .hx-frame picture { display: block; position: absolute; inset: 0; }
-.hx-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); will-change: transform; }
+.hx-media, .hx-finale { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.35); will-change: transform; }
 .hx-finale { opacity: 0; object-position: center 38%; }
 .hx-plate { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: radial-gradient(115% 85% at 50% 42%, transparent 55%, rgba(122, 92, 54, 0.14) 100%), radial-gradient(130% 95% at 50% 36%, #f4ecdc 0%, #e9dcc2 52%, #dccba8 100%); }
 .hx-plate .hx-plate-logo { width: clamp(170px, 27vw, 400px); height: auto; object-fit: contain; filter: drop-shadow(0 10px 34px rgba(120, 88, 40, 0.35)); }

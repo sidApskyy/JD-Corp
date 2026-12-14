@@ -251,7 +251,7 @@ function setupHeroExpand() {
     .timeline({ scrollTrigger: { trigger: ".hx", start: "top top", end: "bottom bottom", scrub: true } })
     // the doorway opens
     .fromTo(".hx-frame", { clipPath: `inset(${iy}% ${ix}% ${iy}% ${ix}% round 26px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power1.inOut" }, 0)
-    .fromTo(".hx-frame img", { scale: 1.35 }, { scale: 1, duration: 1, ease: "power1.inOut" }, 0)
+    .fromTo(".hx-media, .hx-finale", { scale: 1.35 }, { scale: 1, duration: 1, ease: "power1.inOut" }, 0)
     // the brand plate gives way to the walnut wall
     .to(".hx-plate-logo", { opacity: 0, scale: 0.92, duration: 0.2, ease: "power1.in" }, 0.08)
     .to(".hx-plate", { opacity: 0, duration: 0.32, ease: "none" }, 0.26)
@@ -265,7 +265,7 @@ function setupHeroExpand() {
     .to(".hx-scrim", { opacity: 0.96, duration: 0.3, ease: "none" }, 1.14)
     // the wall gives way to the house itself for the manifesto
     .to(".hx-finale", { opacity: 1, duration: 0.42, ease: "none" }, 1.18)
-    .fromTo(".hx-frame img", { filter: "brightness(1)" }, { filter: "brightness(0.9)", duration: 0.3, ease: "none" }, 1.16)
+    .fromTo(".hx-media, .hx-finale", { filter: "brightness(1)" }, { filter: "brightness(0.9)", duration: 0.3, ease: "none" }, 1.16)
     .to(".hx-hint", { opacity: 0, y: 8, duration: 0.12, ease: "none" }, 0)
     .fromTo(".hx-overlay", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "none" }, 1.42)
     .fromTo(".hx-overlay .eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.16 }, 1.48)
