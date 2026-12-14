@@ -40,7 +40,7 @@ const render = () => `
         ${d.services
           .map(
             (s, k) => `
-          <article class="bsv-item ${k === 0 ? "is-open" : ""}" tabindex="0" data-cursor="open">
+          <article class="bsv-item ${k === 0 ? "is-open" : ""}" tabindex="0">
             <span class="bsv-n display">0${k + 1}</span>
             <div class="bsv-body">
               <h3>${s.t}</h3>
@@ -94,7 +94,7 @@ const render = () => `
     </div>
   </section>
 
-  <a class="bnext" href="${bizHref(next)}" data-cursor="open">
+  <a class="bnext" href="${bizHref(next)}">
     <div class="bnext-media">${picture(next.img, "", "", false)}</div>
     <div class="bnext-shade"></div>
     <div class="bnext-inner wrap">

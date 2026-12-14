@@ -29,7 +29,7 @@ const render = () => `
         ${gallery
           .map(
             (g) => `
-          <figure class="pslide" data-cursor="drag">
+          <figure class="pslide">
             <div class="pslide-media">${picture(g.img, g.alt, "", false, "(max-width: 900px) 100vw, 55vw")}</div>
             <figcaption><span class="mono">${g.n}</span>${g.t}</figcaption>
           </figure>`

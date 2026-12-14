@@ -54,7 +54,7 @@ const render = () => `
         <div class="table-info"><p class="mono kicker table-info-n">Hover a seat</p><p class="table-info-t">Every desk weighs in before we commit.</p></div>
         <a href="/contact.html" class="btn btn-solid" data-magnetic><span>Start a conversation</span></a>
       </div>
-      <div class="table-svg-wrap" data-cursor="view">
+      <div class="table-svg-wrap">
         <svg class="table-svg" viewBox="-20 0 740 360" role="img" aria-label="Seven businesses seated around one table">
           <defs>
             <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#3b2516"/><stop offset=".5" stop-color="#5a3a22"/><stop offset="1" stop-color="#3b2516"/></linearGradient>
@@ -89,7 +89,7 @@ const render = () => `
           .slice(0, 3)
           .map(
             (b) => `
-          <a class="scard" href="/businesses/${b.id}.html" data-cursor="open" data-reveal>
+          <a class="scard" href="/businesses/${b.id}.html" data-reveal>
             <div class="scard-media">${picture(b.img, b.alt, "", false, "(max-width: 900px) 100vw, 33vw")}</div>
             <div class="scard-body">
               <p class="mono kicker">JD / ${b.n} — ${b.group}</p>

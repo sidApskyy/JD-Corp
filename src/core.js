@@ -114,7 +114,7 @@ export function formMarkup() {
 
 export function planMarkup() {
   return `
-  <div class="plan" data-cursor="view">
+  <div class="plan">
     <svg class="plan-svg" viewBox="0 0 600 600" role="img" aria-label="Illustrative plot layout of a plotted development"></svg>
     <p class="plan-tip mono">Plot —</p>
     <p class="plan-note mono">Illustrative layout</p>
@@ -147,7 +147,6 @@ function shell(page, main) {
   </div>
   <a class="skip" href="#main">Skip to content</a>
   <div class="grain" aria-hidden="true"></div>
-  <div class="cursor" aria-hidden="true"><span class="cursor-dot"></span><span class="cursor-ring"><b class="cursor-label mono"></b></span></div>
   <div class="progress" aria-hidden="true"><i></i></div>
 
   <header class="nav">
@@ -469,33 +468,6 @@ export function setupPlan() {
 
 /* ---------- Interactions ---------- */
 
-function setupCursor() {
-  if (!finePointer || reduced) return;
-  document.body.classList.add("has-cursor");
-  const dot = $(".cursor-dot");
-  const ring = $(".cursor-ring");
-  const label = $(".cursor-label");
-  const dx = gsap.quickTo(dot, "x", { duration: 0.12 });
-  const dy = gsap.quickTo(dot, "y", { duration: 0.12 });
-  const rx = gsap.quickTo(ring, "x", { duration: 0.5, ease: "power3" });
-  const ry = gsap.quickTo(ring, "y", { duration: 0.5, ease: "power3" });
-  window.addEventListener("mousemove", (e) => {
-    dx(e.clientX);
-    dy(e.clientY);
-    rx(e.clientX);
-    ry(e.clientY);
-    $(".cursor").classList.add("is-on");
-  });
-  const labels = { open: "Open", view: "Hover", explore: "Explore", drag: "Scroll" };
-  document.addEventListener("mouseover", (e) => {
-    const t = e.target.closest("[data-cursor], a, button, input, textarea, label");
-    const kind = t?.dataset?.cursor;
-    $(".cursor").classList.toggle("is-hover", !!t && !kind);
-    $(".cursor").classList.toggle("is-label", !!kind);
-    label.textContent = kind ? labels[kind] || kind : "";
-  });
-}
-
 function setupMagnetic() {
   if (!finePointer || reduced) return;
   $$("[data-magnetic]").forEach((el) => {
@@ -609,7 +581,6 @@ export async function boot({ page, render, beforeReveal, intro, reveal, setup })
   window.scrollTo(0, 0);
   setupLenis();
   setupLinks();
-  setupCursor();
   setupAmbientVideos();
   const arrived = sessionStorage.getItem("jd-transition") === "1";
   sessionStorage.removeItem("jd-transition");

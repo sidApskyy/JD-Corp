@@ -66,7 +66,7 @@ const render = () => `
         ${businesses
           .map(
             (b) => `
-          <a class="hdoor" href="/businesses/${b.id}.html" data-cursor="open">
+          <a class="hdoor" href="/businesses/${b.id}.html">
             <div class="hdoor-media">${picture(b.homeImg, b.alt, "", false, "(max-width: 900px) 100vw, 32vw")}</div>
             <div class="hdoor-body">
               <p class="mono"><span>${b.n}</span>${b.group}</p>
@@ -78,7 +78,7 @@ const render = () => `
           </a>`
           )
           .join("")}
-        <a class="hdoor hdoor-all" href="/businesses.html" data-cursor="open">
+        <a class="hdoor hdoor-all" href="/businesses.html">
           <span class="mono">Every business, in detail</span>
           <span class="display">View all<br /><em>seven.</em></span>
         </a>
@@ -159,7 +159,7 @@ const render = () => `
         <p class="lede">A plotted development with internal roads, planted edges, and plots measured, numbered and made ready.</p>
         <a href="/projects.html" class="btn btn-line" data-magnetic><span>Open the project</span></a>
       </div>
-      <div class="hproject-stack" data-cursor="explore">
+      <div class="hproject-stack">
         ${[["ca-plots", "Marked plots, hill views"], ["ca-markers", "Numbered, measured plots"], ["ca-landscaped", "Planted road edges"]]
           .map(([im, cap], i) => `<figure class="pcard pcard-${i}">${picture(im, cap, "", false, "(max-width: 900px) 90vw, 45vw")}<figcaption class="mono">0${i + 1} — ${cap}</figcaption></figure>`)
           .join("")}

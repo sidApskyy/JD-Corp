@@ -63,7 +63,7 @@ const render = () => `
           .map(
             (b) => `
           <li data-reveal>
-            <a href="/businesses/${b.id}.html" class="dir-row" data-thumb="${img(b.thumb, 640)}" data-cursor="open">
+            <a href="/businesses/${b.id}.html" class="dir-row" data-thumb="${img(b.thumb, 640)}">
               <span class="mono">${b.n}</span>
               <span class="dir-name">${b.name}</span>
               <em>${b.line}</em>
