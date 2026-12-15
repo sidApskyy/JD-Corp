@@ -1,5 +1,5 @@
 import { boot, gsap, ScrollTrigger, lenis, $, $$, clamp, reduced, isMobile, finePointer, splitChars, splitWords, heading, eyebrow, picture, ctaBand } from "../core.js";
-import { home, businesses, img, vid } from "../content.js";
+import { home, businesses, img, srcset, avifset, vid } from "../content.js";
 
 const render = () => `
 
@@ -7,7 +7,16 @@ const render = () => `
     <div class="hx-stage">
       <div class="hero-bg" aria-hidden="true"></div>
       <div class="hx-frame">
-        ${picture("jd-wall", "The JD Corporation feature wall in walnut with polished stone floor", "hx-media", true)}
+        <picture>
+          <source media="(max-width: 760px)" type="image/avif" srcset="${avifset("jd-wall-sign")}" sizes="100vw" />
+          <source type="image/avif" srcset="${avifset("jd-wall")}" sizes="100vw" />
+          <source media="(max-width: 760px)" type="image/webp" srcset="${srcset("jd-wall-sign")}" sizes="100vw" />
+          <img class="hx-media" src="${img("jd-wall")}" srcset="${srcset("jd-wall")}" sizes="100vw" alt="The JD Corporation feature wall in walnut with polished stone floor" fetchpriority="high" decoding="async" />
+        </picture>
+        <div class="hx-plate" aria-hidden="true">
+          <img class="hx-plate-grain" src="${img("jd-wall-grain")}" srcset="${srcset("jd-wall-grain")}" sizes="100vw" alt="" loading="lazy" decoding="async" />
+          <img class="hx-plate-logo" src="/logo.png" alt="" />
+        </div>
         ${picture("exec-office", "The chairman's office at JD CORP, walnut shelves and a world map in brass", "hx-finale", false)}
         <div class="hx-scrim" aria-hidden="true"></div>
         <div class="hx-dim" aria-hidden="true"></div>
@@ -16,7 +25,6 @@ const render = () => `
           <p class="hx-statement display">${splitWords(home.threshold.statement)}</p>
           <p class="hx-body">${home.threshold.body}</p>
         </div>
-        <div class="hx-plate" aria-hidden="true"><img class="hx-plate-logo" src="/logo.png" alt="" /></div>
       </div>
       <div class="hx-ambience" aria-hidden="true">
         <i class="amb-glow amb-glow-a"></i>
@@ -238,24 +246,15 @@ function setupHeroExpand() {
       dust.appendChild(m);
     }
   }
-  document.body.classList.add("hx-light");
-  ScrollTrigger.create({
-    trigger: ".hx",
-    start: "top top",
-    end: "bottom bottom",
-    onUpdate: (self) => document.body.classList.toggle("hx-light", self.progress < 0.3),
-    onLeaveBack: () => document.body.classList.add("hx-light")
-  });
-
   gsap
     .timeline({ scrollTrigger: { trigger: ".hx", start: "top top", end: "bottom bottom", scrub: true } })
     // the doorway opens
     .fromTo(".hx-frame", { clipPath: `inset(${iy}% ${ix}% ${iy}% ${ix}% round 26px)` }, { clipPath: "inset(0% 0% 0% 0% round 0px)", duration: 1, ease: "power1.inOut" }, 0)
-    .fromTo(".hx-media, .hx-finale", { scale: 1.35 }, { scale: 1, duration: 1, ease: "power1.inOut" }, 0)
-    // the brand plate gives way to the walnut wall
+    .fromTo(".hx-media, .hx-finale", { scale: 1.2 }, { scale: 1, duration: 1, ease: "power1.inOut" }, 0)
+    // the walnut plaque gives way to the wall (mobile)
     .to(".hx-plate-logo", { opacity: 0, scale: 0.92, duration: 0.2, ease: "power1.in" }, 0.08)
     .to(".hx-plate", { opacity: 0, duration: 0.32, ease: "none" }, 0.26)
-    // the beige surround disappears as the frame reaches full bleed
+    // the dark surround disappears as the frame reaches full bleed
     .to(".hero-bg, .hx-ambience", { opacity: 0, duration: 0.4, ease: "none" }, 0.55)
     // the tagline arrives over the crisp wall
     .to(".hx-title", { opacity: 1, duration: 0.12, ease: "none" }, 0.46)
@@ -533,6 +532,7 @@ function hxIntro() {
   if (reduced) return;
   const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
   tl.from(".hx-frame", { opacity: 0, scale: 0.94, duration: 2 }, 0)
+    .from(".hero-bg", { opacity: 0, duration: 2.4 }, 0)
     .from(".hx-plate-logo", { opacity: 0, scale: 0.86, y: 18, duration: 1.6 }, 0.35)
     .from(".hx-hint", { opacity: 0, y: 10, duration: 1 }, 1.2)
     .from(".nav > *", { y: -20, opacity: 0, duration: 1, stagger: 0.06 }, 0.8);

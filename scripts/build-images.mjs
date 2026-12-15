@@ -26,6 +26,8 @@ const MAX_UPSCALE = 1.5; // never interpolate beyond 1.5x source width
 
 const map = {
   "jd-wall": "WhatsApp Image 2026-10-30 at 10.29.18 PM.jpeg",
+  "jd-wall-sign": "jd-wall-sign.jpg",
+  "jd-wall-grain": "jd-wall-grain.jpg",
   "exec-office": "WhatsApp Image 2026-10-30 at 10.29.18 PM (1).jpeg",
   "office-shelf": "office-shelf-detail.jpg",
   "office-map": "office-map-detail.jpg",
