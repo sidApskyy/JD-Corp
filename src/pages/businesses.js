@@ -49,7 +49,7 @@ const render = () => `
             <ul>${b.scope.map((s) => `<li>${s}</li>`).join("")}</ul>
           </div>
           <p class="biz-bring"><span class="mono">You bring</span>${b.bring}</p>
-          <div class="biz-actions"><a href="/businesses/${b.id}.html" class="btn btn-solid" data-magnetic><span>Open ${b.name}</span></a><a href="/contact.html" class="btn btn-line" data-magnetic><span>Enquire</span></a></div>
+          <div class="biz-actions"><a href="/businesses/${b.id}.html" class="btn btn-solid"><span>Open ${b.name}</span></a><a href="/contact.html" class="btn btn-line"><span>Enquire</span></a></div>
         </div>
       </section>`
       )

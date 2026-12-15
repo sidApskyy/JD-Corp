@@ -21,7 +21,7 @@ const render = () => `
           <div><dt class="mono">Door</dt><dd>${b.n} of 07</dd></div>
           <div><dt class="mono">You bring</dt><dd>${b.bring}</dd></div>
         </dl>
-        <a href="/contact.html" class="btn btn-solid" data-magnetic><span>Enquire about ${b.name}</span></a>
+        <a href="/contact.html" class="btn btn-solid"><span>Enquire about ${b.name}</span></a>
       </aside>
       <div class="bintro-copy">
         <p class="bintro-lead display" data-words>${d.intro[0].split(" ").map((w) => `<span class="sw"><span>${w}</span></span>`).join(" ")}</p>

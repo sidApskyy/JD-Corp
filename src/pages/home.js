@@ -1,4 +1,4 @@
-import { boot, gsap, ScrollTrigger, $, $$, clamp, reduced, isMobile, finePointer, splitChars, splitWords, heading, eyebrow, picture, ctaBand, setupTilt } from "../core.js";
+import { boot, gsap, ScrollTrigger, $, $$, clamp, reduced, isMobile, finePointer, splitChars, splitWords, heading, eyebrow, picture, ctaBand } from "../core.js";
 import { home, businesses, img, vid } from "../content.js";
 
 const render = () => `
@@ -159,7 +159,7 @@ const render = () => `
         ${eyebrow("From the site / Chintamani Ashray")}
         ${heading("Plots, roads, planting.", "Photographed on site.")}
         <p class="lede">A plotted development with internal roads, planted edges, and plots measured, numbered and made ready.</p>
-        <a href="/projects.html" class="btn btn-line" data-magnetic><span>Open the project</span></a>
+        <a href="/projects.html" class="btn btn-line"><span>Open the project</span></a>
       </div>
       <div class="hproject-stack">
         ${[["ca-plots", "Marked plots, hill views"], ["ca-markers", "Numbered, measured plots"], ["ca-landscaped", "Planted road edges"]]
@@ -348,7 +348,6 @@ function setupDoors() {
     );
     return () => tween.scrollTrigger?.kill();
   });
-  setupTilt(".hdoor", 4);
 }
 
 function setupInterior() {

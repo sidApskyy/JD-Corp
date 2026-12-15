@@ -60,8 +60,8 @@ export function ctaBand({ eyebrow: eb, title, accent, copy, image, href = "/cont
       ${heading(title, accent)}
       <p class="lede">${copy}</p>
       <div class="cta-actions">
-        <a href="${href}" class="btn btn-solid" data-magnetic><span>${label}</span></a>
-        <a href="mailto:${site.email}" class="btn btn-line" data-magnetic><span>${site.email}</span></a>
+        <a href="${href}" class="btn btn-solid"><span>${label}</span></a>
+        <a href="mailto:${site.email}" class="btn btn-line"><span>${site.email}</span></a>
       </div>
     </div>
   </section>`;
@@ -116,7 +116,7 @@ export function formMarkup() {
     <label class="field"><input name="org" autocomplete="organization" placeholder=" " /><span>Organisation (optional)</span></label>
     <label class="field"><textarea name="message" rows="4" required placeholder=" "></textarea><span>Your message *</span></label>
     <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button class="btn btn-solid" type="submit" data-magnetic><span>Send enquiry</span></button>
+    <button class="btn btn-solid" type="submit"><span>Send enquiry</span></button>
     <p class="form-status mono" role="status" aria-live="polite"></p>
   </form>`;
 }
@@ -165,7 +165,7 @@ function shell(page, main) {
     </a>
     <nav class="nav-links" aria-label="Primary">${links}</nav>
     <div class="nav-right">
-      <a href="/contact.html" class="nav-cta" data-magnetic>Let's connect</a>
+      <a href="/contact.html" class="nav-cta">Let's connect</a>
       <button class="nav-menu" aria-label="Open menu" aria-expanded="false"><span class="mono">Menu</span><i><b></b><b></b></i></button>
     </div>
   </header>
@@ -188,7 +188,7 @@ function shell(page, main) {
       <div class="footer-brand">
         <img src="/logo.png" alt="Joseph Dsouza Corp — Business beyond boundaries" loading="lazy" />
         <p>Seven businesses. One group.<br />A plot, a project or a partnership? Tell us about it.</p>
-        <a href="/contact.html" class="btn btn-line" data-magnetic><span>Get in touch</span></a>
+        <a href="/contact.html" class="btn btn-line"><span>Get in touch</span></a>
       </div>
       <div><p class="mono kicker">Discover</p><a href="/">Home</a>${site.pages.map((p) => `<a href="${p.href}">${p.label}</a>`).join("")}</div>
       <div><p class="mono kicker">Businesses</p>${footerBiz}</div>
@@ -517,34 +517,7 @@ export function setupPlan() {
 
 /* ---------- Interactions ---------- */
 
-function setupMagnetic() {
-  if (!finePointer || reduced) return;
-  $$("[data-magnetic]").forEach((el) => {
-    const xTo = gsap.quickTo(el, "x", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
-    const yTo = gsap.quickTo(el, "y", { duration: 0.6, ease: "elastic.out(1, 0.4)" });
-    el.addEventListener("mousemove", (e) => {
-      const r = el.getBoundingClientRect();
-      xTo((e.clientX - r.left - r.width / 2) * 0.3);
-      yTo((e.clientY - r.top - r.height / 2) * 0.35);
-    });
-    el.addEventListener("mouseleave", () => (xTo(0), yTo(0)));
-  });
-}
 
-export function setupTilt(selector, max = 6) {
-  if (!finePointer || reduced) return;
-  $$(selector).forEach((el) => {
-    const rx = gsap.quickTo(el, "rotationX", { duration: 0.8, ease: "power3" });
-    const ry = gsap.quickTo(el, "rotationY", { duration: 0.8, ease: "power3" });
-    gsap.set(el, { transformPerspective: 900 });
-    el.addEventListener("mousemove", (e) => {
-      const r = el.getBoundingClientRect();
-      ry(((e.clientX - r.left) / r.width - 0.5) * max * 2);
-      rx(-((e.clientY - r.top) / r.height - 0.5) * max * 2);
-    });
-    el.addEventListener("mouseleave", () => (rx(0), ry(0)));
-  });
-}
 
 export function setupFaq() {
   $$(".faq-q").forEach((q) =>
@@ -634,7 +607,6 @@ export async function boot({ page, render, beforeReveal, intro, reveal, setup })
   setup?.();
   setupPhotos();
   setupReveals();
-  setupMagnetic();
   setupFaq();
   setupForm();
   ScrollTrigger.refresh();

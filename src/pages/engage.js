@@ -1,4 +1,4 @@
-import { boot, gsap, ScrollTrigger, $, $$, clamp, reduced, finePointer, heading, eyebrow, picture, pageHero, ctaBand, setupTilt } from "../core.js";
+import { boot, gsap, ScrollTrigger, $, $$, clamp, reduced, finePointer, heading, eyebrow, picture, pageHero, ctaBand } from "../core.js";
 import { engagePage as P, stages, businesses } from "../content.js";
 
 const seats = businesses.map((b, i) => {
@@ -52,7 +52,7 @@ const render = () => `
         ${heading(P.table.title, P.table.accent)}
         <p class="lede">${P.table.copy}</p>
         <div class="table-info"><p class="mono kicker table-info-n">Hover a seat</p><p class="table-info-t">Every desk weighs in before we commit.</p></div>
-        <a href="/contact.html" class="btn btn-solid" data-magnetic><span>Start a conversation</span></a>
+        <a href="/contact.html" class="btn btn-solid"><span>Start a conversation</span></a>
       </div>
       <div class="table-svg-wrap">
         <svg class="table-svg" viewBox="-20 0 740 360" role="img" aria-label="Seven businesses seated around one table">
@@ -167,6 +167,5 @@ boot({
   setup: () => {
     setupSequence();
     setupTable();
-    setupTilt(".scard", 4);
   }
 });

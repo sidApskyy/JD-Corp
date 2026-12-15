@@ -58,48 +58,51 @@ const render = () => `
         <div>${eyebrow(about.directory.eyebrow)}${heading(about.directory.title, about.directory.accent)}</div>
         <p class="lede">${about.directory.copy}</p>
       </div>
-      <ul class="dir-list">
-        ${businesses
-          .map(
-            (b) => `
-          <li data-reveal>
-            <a href="/businesses/${b.id}.html" class="dir-row" data-thumb="${img(b.thumb, 640)}">
-              <span class="mono">${b.n}</span>
-              <span class="dir-name">${b.name}</span>
-              <em>${b.line}</em>
-              <span class="dir-group mono">${b.group}</span>
-            </a>
-          </li>`
-          )
-          .join("")}
-      </ul>
+      <div class="dir-layout">
+        <ul class="dir-list">
+          ${businesses
+            .map(
+              (b, i) => `
+            <li data-reveal>
+              <a href="/businesses/${b.id}.html" class="dir-row" data-dir="${i}">
+                <span class="mono">${b.n}</span>
+                <span class="dir-name">${b.name}</span>
+                <em>${b.line}</em>
+                <span class="dir-group mono">${b.group}</span>
+              </a>
+            </li>`
+            )
+            .join("")}
+        </ul>
+        <div class="dir-panel" aria-hidden="true">
+          <div class="dir-panel-pin">
+            ${businesses.map((b, i) => `<div class="dir-panel-img ${i === 0 ? "is-active" : ""}" data-dirimg="${i}">${picture(b.thumb, "", "", false, "(max-width: 1200px) 30vw, 340px")}</div>`).join("")}
+            <span class="dir-panel-num mono" data-dirnum>01</span>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="dir-preview" aria-hidden="true"><img alt="" /></div>
   </section>
 
   ${ctaBand({ eyebrow: "Before the first drawing", title: "Every landmark began as", accent: "a conversation.", copy: "A plot, a project or a partnership? Tell us about it.", image: "portal" })}
 `;
 
 function setupDirectory() {
-  const preview = $(".dir-preview");
-  const pimg = preview.querySelector("img");
-  if (!finePointer || reduced) return;
-  const px = gsap.quickTo(preview, "x", { duration: 0.6, ease: "power3" });
-  const py = gsap.quickTo(preview, "y", { duration: 0.6, ease: "power3" });
-  const rot = gsap.quickTo(preview, "rotate", { duration: 0.8, ease: "power3" });
-  let lastX = 0;
-  window.addEventListener("mousemove", (e) => {
-    px(e.clientX);
-    py(e.clientY);
-    rot(Math.max(-12, Math.min(12, (e.clientX - lastX) * 0.6)));
-    lastX = e.clientX;
-  });
+  const imgs = $$("[data-dirimg]");
+  const num = $("[data-dirnum]");
+  if (!imgs.length) return;
+  let active = 0;
+  const set = (i) => {
+    if (i === active) return;
+    active = i;
+    imgs.forEach((m, j) => m.classList.toggle("is-active", j === i));
+    if (num) num.textContent = businesses[i].n;
+    if (!reduced) gsap.fromTo(imgs[i].querySelector("img"), { scale: 1.14 }, { scale: 1.04, duration: 1.4, ease: "expo.out", overwrite: true });
+  };
   $$(".dir-row").forEach((row) => {
-    row.addEventListener("mouseenter", () => {
-      pimg.src = row.dataset.thumb;
-      preview.classList.add("is-on");
-    });
-    row.addEventListener("mouseleave", () => preview.classList.remove("is-on"));
+    const i = Number(row.dataset.dir);
+    row.addEventListener("mouseenter", () => set(i));
+    row.addEventListener("focus", () => set(i));
   });
 }
 
