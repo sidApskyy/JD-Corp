@@ -573,7 +573,9 @@ function setupProjectStack() {
   };
   const render = () => {
     order.forEach((c, i) => {
-      gsap.set(c.el, { ...pose(c.slot, deck.t), y: -lift[i], transformPerspective: 1100 });
+      const p = pose(c.slot, deck.t);
+      if (lift[i] > 1) p.zIndex = 8; // the traveling card flies above the deck mid-shuffle
+      gsap.set(c.el, { ...p, y: -lift[i], transformPerspective: 1100 });
       // the photograph settles from its own zoom as the card lands
       gsap.set(c.img, { scale: 1.32 - 0.32 * dealT(c.slot, deck.t) });
     });
@@ -585,8 +587,9 @@ function setupProjectStack() {
 
   // shuffle: clicked card rides an arc to the front, the others slide back one slot
   let busy = false;
-  const shuffleTo = (idx) => {
+  const shuffleTo = (idx, manual = false) => {
     if (busy || order[idx].slot === 2) return;
+    if (manual) lastManual = Date.now();
     busy = true;
     const target = [...order].sort((a, b) => a.slot - b.slot).filter((c) => c !== order[idx]).concat(order[idx]);
     target.forEach((c, slot) => {
@@ -597,11 +600,23 @@ function setupProjectStack() {
     });
   };
   cards.forEach((el, i) => {
-    el.addEventListener("click", () => shuffleTo(i));
+    el.addEventListener("click", () => shuffleTo(i, true));
     el.addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); shuffleTo(i); }
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); shuffleTo(i, true); }
     });
   });
+
+  // the deck rotates itself: the back card rides forward every few seconds — but only while the
+  // section is on screen, the deck is dealt, and the user hasn't taken control recently
+  let lastManual = 0;
+  let inView = false;
+  new IntersectionObserver((entries) => (inView = entries[0].isIntersecting), { threshold: 0.25 }).observe($(".hproject"));
+  setInterval(() => {
+    if (!inView || busy || document.hidden || deck.t < 0.9) return;
+    if (Date.now() - lastManual < 9000) return; // the user is playing dealer — let them
+    const back = order.find((c) => Math.round(c.slot) === 0);
+    if (back) shuffleTo(order.indexOf(back));
+  }, 4600);
 }
 
 function setupPerspective() {
