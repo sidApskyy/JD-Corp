@@ -20,9 +20,9 @@
 .hdoor { position: relative; display: block; width: clamp(300px, 30vw, 440px); height: clamp(420px, 58vh, 600px); border-radius: 22px; overflow: hidden; background: var(--ink-2); border: 1px solid var(--line); transform-style: preserve-3d; }
 .hdoor-media { position: absolute; inset: 0; overflow: hidden; transition: transform 1.2s var(--ease); }
 .hdoor:hover .hdoor-media { transform: scale(1.05); }
-.hdoor-media img { width: 120%; max-width: none; height: 100%; object-fit: cover; margin-left: -10%; transition: filter 0.8s var(--ease); filter: saturate(0.8) brightness(0.85); }
-.hdoor:hover .hdoor-media img { filter: saturate(1) brightness(0.95); }
-.hdoor::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 8, 6, 0.95) 0%, rgba(11, 8, 6, 0.4) 50%, rgba(11, 8, 6, 0.1)); transition: opacity 0.6s; }
+.hdoor-media img { width: 120%; max-width: none; height: 100%; object-fit: cover; margin-left: -10%; transition: filter 0.8s var(--ease); filter: saturate(1.02) brightness(1.02); }
+.hdoor:hover .hdoor-media img { filter: saturate(1.08) brightness(1.1); }
+.hdoor::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg, rgba(11, 8, 6, 0.92) 0%, rgba(11, 8, 6, 0.45) 26%, rgba(11, 8, 6, 0.08) 52%, transparent 72%); transition: opacity 0.6s; }
 .hdoor-body { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; padding: 1.8rem; display: grid; gap: 0.5rem; transform: translateZ(30px); }
 .hdoor-body .mono { color: var(--cream-3); display: flex; gap: 1rem; margin: 0; }
 .hdoor-body .mono span { color: var(--brass); }
