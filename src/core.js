@@ -517,6 +517,7 @@ export function setupPlan() {
       tip.classList.add("is-on");
     });
     p.addEventListener("mouseleave", () => tip.classList.remove("is-on"));
+    p.addEventListener("click", () => p.dispatchEvent(new MouseEvent("mouseenter")));
   });
   if (reduced) return;
   gsap

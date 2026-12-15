@@ -142,7 +142,7 @@ export const home = {
     eyebrow: "The shelf",
     title: "Three objects.",
     accent: "Three habits.",
-    copy: "The things on our office shelves say more about how we work than a mission statement would. Hover each one.",
+    copy: "The things on our office shelves say more about how we work than a mission statement would. Hover or tap each one.",
     items: [
       { n: "01", object: "The compass", title: "Know the direction first.", copy: "Every project starts with where it is going and why. The route comes after.", x: 29, y: 35 },
       { n: "02", object: "The globe", title: "Look past the fence.", copy: "The better answer is often in another market, another discipline or another country.", x: 60.3, y: 59 },
@@ -224,7 +224,7 @@ export const projectsPage = {
     { img: "ca-markers", n: "04", t: "Numbered, measured plots", alt: "Numbered plot signboards on prepared ground" },
     { img: "ca-sales", n: "05", t: "The sales office on site", alt: "Branded red sales-office hoarding for Chintamani Ashray" }
   ],
-  plan: { eyebrow: "The layout", title: "Roads first.", accent: "Then plots.", copy: "An illustrative reading of how a plotted layout comes together: the spine roads are laid, the plots are measured off them, planting softens the edges and the sales office anchors the centre. Hover a plot." },
+  plan: { eyebrow: "The layout", title: "Roads first.", accent: "Then plots.", copy: "An illustrative reading of how a plotted layout comes together: the spine roads are laid, the plots are measured off them, planting softens the edges and the sales office anchors the centre. Hover or tap a plot." },
   next: { eyebrow: "More to come", title: "Published as each one", accent: "is verified.", copy: "We add a project here only once its photographs, figures and our role in it have been checked." }
 };
 

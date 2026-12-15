@@ -52,7 +52,7 @@ const render = () => `
         ${eyebrow(P.table.eyebrow)}
         ${heading(P.table.title, P.table.accent)}
         <p class="lede">${P.table.copy}</p>
-        <div class="table-info"><p class="mono kicker table-info-n">Hover a seat</p><p class="table-info-t">Every desk weighs in before we commit.</p></div>
+        <div class="table-info"><p class="mono kicker table-info-n">Hover or tap a seat</p><p class="table-info-t">Every desk weighs in before we commit.</p></div>
         <a href="/contact.html" class="btn btn-solid"><span>Start a conversation</span></a>
       </div>
       <div class="table-svg-wrap">
@@ -68,7 +68,7 @@ const render = () => `
             .map(
               (s, i) => `
             <g class="seat" data-seat="${i}" transform="translate(${s.x} ${s.y})" tabindex="0" role="button" aria-label="${s.name}">
-              <circle r="30" class="seat-ring"/><circle r="22" class="seat-core"/>
+              <circle r="48" class="seat-hit"/><circle r="30" class="seat-ring"/><circle r="22" class="seat-core"/>
               <text y="5" text-anchor="middle" class="seat-n">${s.n}</text>
               <text y="${s.y < 180 ? -42 : 54}" text-anchor="middle" class="seat-name">${s.name}</text>
             </g>`
@@ -151,10 +151,18 @@ function setupTable() {
     $(".table-info-t").textContent = `${b.line} ${b.short}`;
     if (!reduced) gsap.fromTo(info.children, { y: 10, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, stagger: 0.05, ease: "expo.out", overwrite: true });
   };
+  // touch: the first tap arms a seat and reveals its business, a second tap opens it
+  let armed = -1;
   all.forEach((s, i) => {
     s.addEventListener("mouseenter", () => show(i));
     s.addEventListener("focus", () => show(i));
-    s.addEventListener("click", () => (location.href = `/businesses/${seats[i].id}.html`));
+    s.addEventListener("click", () => {
+      if (!finePointer && armed !== i) {
+        armed = i;
+        return show(i);
+      }
+      location.href = `/businesses/${seats[i].id}.html`;
+    });
   });
   ScrollTrigger.create({
     trigger: ".table-svg-wrap",
