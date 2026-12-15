@@ -173,17 +173,14 @@ img.ph.ph-in { opacity: 1; }
 .hero-bg { position: absolute; inset: 0; background: radial-gradient(46% 40% at 50% 47%, rgba(150, 96, 40, 0.22) 0%, rgba(150, 96, 40, 0.07) 55%, transparent 78%), radial-gradient(135% 100% at 50% 42%, #2a1a0c 0%, #1c1109 52%, #100905 100%); }
 .hx-frame { position: absolute; inset: 0; clip-path: inset(21% 29% 21% 29% round 26px); will-change: clip-path; }
 .hx-frame picture { display: block; position: absolute; inset: 0; }
-.hx-media, .hx-finale { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); will-change: transform; }
+.hx-media, .hx-finale, .hx-blur { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform: scale(1.2); will-change: transform; }
+.hx-blur { z-index: 1; }
 .hx-finale { opacity: 0; object-position: center 38%; }
 /* Hero ambience — drifting lamplight, sheen and dust in the dark room */
-/* walnut plaque with the gold logo — narrow screens only, where the etched
-   sign physically cannot fit the window; dissolves on scroll to reveal the wall */
-.hx-plate { display: none; }
-@media (max-width: 760px) {
-  .hx-plate { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; overflow: hidden; }
-  .hx-plate-grain { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(0.72) saturate(1.05); }
-  .hx-plate-logo { position: relative; width: min(72%, 340px); height: auto; filter: drop-shadow(0 6px 24px rgba(0, 0, 0, 0.55)); }
-}
+/* the gold logo over the out-of-focus wall — lifts away as scrolling pulls the room into focus */
+.hx-plate { position: absolute; inset: 0; z-index: 4; display: grid; place-items: center; background: radial-gradient(58% 46% at 50% 50%, rgba(16, 9, 4, 0.34) 0%, rgba(16, 9, 4, 0.12) 60%, transparent 100%); }
+.hx-plate-logo { width: clamp(190px, 30vw, 430px); height: auto; filter: drop-shadow(0 8px 28px rgba(0, 0, 0, 0.5)); }
+@media (max-width: 760px) { .hx-plate-logo { width: min(74%, 350px); } }
 .hx-ambience { position: absolute; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
 .amb-glow { position: absolute; width: 60vmax; height: 60vmax; border-radius: 50%; will-change: transform; }
 .amb-glow-a { left: -12%; top: -18%; background: radial-gradient(circle, rgba(222, 164, 92, 0.28) 0%, rgba(222, 164, 92, 0.12) 34%, rgba(222, 164, 92, 0) 68%); animation: ambDriftA 24s ease-in-out infinite alternate; }
@@ -218,7 +215,7 @@ img.ph.ph-in { opacity: 1; }
   .hx { height: auto; }
   .hx-stage { position: relative; height: 100vh; height: 100svh; }
   .hx-frame { clip-path: inset(0 0 0 0) !important; }
-  .hx-plate, .hx-title, .hx-hint { display: none !important; }
+  .hx-plate, .hx-blur, .hx-title, .hx-hint { display: none !important; }
   .hx-scrim { opacity: 0.96; }
   .hx-dim { opacity: 0.16; }
   .hx-overlay { opacity: 1 !important; }
