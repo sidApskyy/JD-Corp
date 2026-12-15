@@ -10,6 +10,7 @@ const render = () => `
         ${picture("jd-wall", "The JD Corporation feature wall in walnut with polished stone floor", "hx-media", true)}
         ${picture("exec-office", "The chairman's office at JD CORP, walnut shelves and a world map in brass", "hx-finale", false)}
         <div class="hx-scrim" aria-hidden="true"></div>
+        <div class="hx-dim" aria-hidden="true"></div>
         <div class="hx-overlay">
           ${eyebrow(home.threshold.eyebrow)}
           <p class="hx-statement display">${splitWords(home.threshold.statement)}</p>
@@ -191,9 +192,23 @@ async function loadWalkthrough() {
   fetch(src)
     .then((r) => (r.ok ? r.blob() : Promise.reject()))
     .then((blob) => {
-      const t = video.currentTime;
-      video.src = URL.createObjectURL(blob);
-      video.addEventListener("loadeddata", () => (video.currentTime = t), { once: true });
+      // swapping to the blob url rebuilds the media pipeline — a ~150ms hit — so only do it
+      // while the user is momentarily still and nowhere near the walkthrough; otherwise the
+      // byte-range stream already in progress scrubs fine and we leave it untouched.
+      const url = URL.createObjectURL(blob);
+      const swap = () => {
+        const walk = $(".walk");
+        const near = walk && window.scrollY > walk.offsetTop - innerHeight * 1.25;
+        if (near || !walk) return;
+        if (Math.abs(window.__lenisVelocity || 0) > 0.4) {
+          setTimeout(swap, 800);
+          return;
+        }
+        const t = video.currentTime;
+        video.src = url;
+        video.addEventListener("loadeddata", () => (video.currentTime = t), { once: true });
+      };
+      swap();
     })
     .catch(() => {});
   return { video, meta };
@@ -245,7 +260,7 @@ function setupHeroExpand() {
     .to(".hx-scrim", { opacity: 0.96, duration: 0.3, ease: "none" }, 1.14)
     // the wall gives way to the house itself for the manifesto
     .to(".hx-finale", { opacity: 1, duration: 0.42, ease: "none" }, 1.18)
-    .fromTo(".hx-media, .hx-finale", { filter: "brightness(1)" }, { filter: "brightness(0.9)", duration: 0.3, ease: "none" }, 1.16)
+    .fromTo(".hx-dim", { opacity: 0 }, { opacity: 0.16, duration: 0.3, ease: "none" }, 1.16)
     .to(".hx-hint", { opacity: 0, y: 8, duration: 0.12, ease: "none" }, 0)
     .fromTo(".hx-overlay", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "none" }, 1.42)
     .fromTo(".hx-overlay .eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.16 }, 1.48)

@@ -13,3 +13,15 @@
 - Animation gotcha: never put a CSS `transition` on `transform`/`opacity` for elements GSAP also animates — the transition fights per-tick writes and elements freeze at their start state.
 - `npm run start` serves `dist/` in production (Node static server with byte-range support for video — needed because Render Web Services run a server; Static Sites do not).
 - `npm run dev` / `npm run build`. Verify with `npm run build` plus a browser pass over all pages (desktop + ~390px mobile). Headless capture scripts live in `.verification/` (`pages.mjs`, env: `W`, `H`, `TAG`, `ONLY`).
+
+## Performance rules (measured in Phase 2 — do not regress)
+
+- Never scrub or transition a CSS `filter` on large images — it repaints the full layer every frame. Dim via a black overlay's opacity instead (see `.hx-dim`), blur via a scaled-down LQIP that is inherently soft.
+- The blur-up reveal is opacity-only for this reason: `setupPhotos` copies the LQIP onto the image's host container (`.lqip-host`) and the sharp photo crossfades over it.
+- No `filter: blur()` on oversized decorative layers — use multi-stop radial-gradients instead (`.amb-glow`).
+- `.grain` must stay small (inset -10%) — it was once inset -100%, a 9x-viewport composited layer.
+- `ScrollTrigger.config({ ignoreMobileResize: true })` is load-bearing — removing it makes mobile pinned sections jump when the address bar shows/hides.
+- The walkthrough blob swap (memory-resident video for butter-smooth scrubbing) only happens while the user is still and far from the walk section — a pipeline reset mid-scroll costs a ~150ms frame. Don't revert to unconditional swapping.
+- Frame-time harness: `.verification/perf.mjs` (env `W`, `H`, `TAG`, `ONLY`) — scrolls with real wheel input under uncapped frame rate and reports per-800px-band p95. Budget: no band over 20ms, p95 under 12ms.
+- WINDOWS GOTCHA: always kill the dev/preview server (port 3000) before `npm run build` — in-flight video streams hold `dist/media/*.mp4` open and vite's rimraf dies with EPERM (delete-pending). Sequence: kill server, build, restart server.
+- Easing grammar (keep consistent): `none` for scrubbed tweens, `expo.out` for entrances, `powerN.in` for exits, `expo.inOut` for large moves, `sine.inOut` only for infinite yoyo loops.

@@ -7,6 +7,9 @@ import { site, businesses, rules as rulesData, contactPage, img, srcset, avifset
 import { LQIP } from "./imgmanifest.js";
 
 gsap.registerPlugin(ScrollTrigger);
+// mobile browsers fire resize when the address bar shows/hides — without this every
+// ScrollTrigger re-measures mid-scroll and pinned sections visibly jump.
+ScrollTrigger.config({ ignoreMobileResize: true });
 
 export { gsap, ScrollTrigger };
 export const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -201,7 +204,10 @@ function setupLenis() {
   if (reduced) return;
   lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, touchMultiplier: 1.2 });
   lenis.on("scroll", ScrollTrigger.update);
-  gsap.ticker.add((t) => lenis.raf(t * 1000));
+  gsap.ticker.add((t) => {
+    lenis.raf(t * 1000);
+    window.__lenisVelocity = lenis.velocity;
+  });
   gsap.ticker.lagSmoothing(0);
 }
 
@@ -392,13 +398,23 @@ function setupReveals() {
   if (fw) gsap.from(fw.querySelectorAll(".c"), { yPercent: 100, stagger: 0.05, ease: "expo.out", duration: 1.4, scrollTrigger: { trigger: fw, start: "top 95%", once: true } });
 }
 
-// developing-photograph reveal: images start blurred over their tiny placeholder and
-// sharpen into full colour once loaded AND entering the viewport.
+// developing-photograph reveal: the host container carries the blurred LQIP as its
+// background and the sharp photo crossfades over it once loaded AND entering the
+// viewport — opacity-only, so scrolling never pays for a blurred repaint.
 function setupPhotos(root = document) {
   if (reduced) {
     $$("img.ph", root).forEach((im) => im.classList.add("ph-in"));
     return;
   }
+  const hostLqip = (im) => {
+    const lq = im.style.getPropertyValue("--lqip");
+    if (!lq) return;
+    const host = (im.closest("picture") || im).parentElement;
+    if (!host || host.classList.contains("lqip-host")) return;
+    if (getComputedStyle(host).backgroundImage !== "none") return;
+    host.classList.add("lqip-host");
+    host.style.backgroundImage = lq;
+  };
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
@@ -412,7 +428,10 @@ function setupPhotos(root = document) {
     },
     { rootMargin: "160px 0px" }
   );
-  $$("img.ph", root).forEach((im) => io.observe(im));
+  $$("img.ph", root).forEach((im) => {
+    hostLqip(im);
+    io.observe(im);
+  });
 }
 
 export function setupChain() {
