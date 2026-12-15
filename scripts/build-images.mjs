@@ -24,7 +24,7 @@ const TIER_XL = 2560;
 const FULLBLEED = new Set(["jd-wall", "exec-office", "skyline-gold", "golden-path", "city-walnut", "bronze-wave", "office-map", "office-shelf", "sketch-journey", "sketch-port", "portal", "walnut-ribbed", "ca-roads", "ca-landscaped", "office-light"]);
 // images the site camera-zooms into (shelf zooms 2.1x) need a 3840 tier so the zoomed view still has real pixels
 const TIER_ZOOM = 3840;
-const ZOOMED = new Set(["office-shelf"]);
+const ZOOMED = new Set(["office-shelf", "office-map"]);
 const MAX_UPSCALE = 1.5; // never interpolate beyond 1.5x source width
 
 const map = {

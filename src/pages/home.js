@@ -156,10 +156,11 @@ const render = () => `
   </section>
 
   <section class="maproom">
-    <div class="maproom-media"><div class="maproom-cam">${picture("office-map", "Illuminated brass world map on the office wall", "", false)}
+    <div class="maproom-media"><div class="maproom-cam">${picture("office-map", "Illuminated brass world map on the office wall", "", false, "(max-width: 760px) 322vh, 215vw")}
       <span class="pin" data-pin="0" style="left:63%;top:47%"></span><span class="pin" data-pin="1" style="left:49%;top:30%"></span><span class="pin" style="left:57%;top:42%"></span><span class="pin" style="left:76%;top:55%"></span>
     </div></div>
     <div class="maproom-shade"></div>
+    <div class="maproom-dim" aria-hidden="true"></div>
     <div class="maproom-inner wrap">
       ${eyebrow(home.map.eyebrow)}
       ${heading(home.map.title, home.map.accent)}
@@ -491,6 +492,10 @@ function setupMaproom() {
   gsap.fromTo(".maproom-media", { scale: 1.25 }, { scale: 1.02, ease: "none", scrollTrigger: { trigger: ".maproom", start: "top bottom", end: "bottom top", scrub: true } });
   const cam = $(".maproom-cam");
   if (!cam) return;
+  // the wall breathes: a slow ken-burns drift inside the camera, with scale headroom so edges never show
+  const mapImg = cam.querySelector("img");
+  gsap.set(mapImg, { scale: 1.05 });
+  gsap.to(mapImg, { x: 16, y: -12, duration: 17, ease: "sine.inOut", yoyo: true, repeat: -1 });
   const regions = [
     { x: 62, y: 47, s: 2.15, pins: [0] },
     { x: 49, y: 29, s: 2.0, pins: [1] },
@@ -498,14 +503,29 @@ function setupMaproom() {
   ];
   const pins = $$(".maproom-cam .pin");
   const rows = $$("[data-mapcam]");
+  // aim from the photograph's real cover-fit box so phones frame regions too
+  const aim = (x, y, s) => {
+    const iw = Math.max(cam.offsetWidth, cam.offsetHeight * 1.5);
+    return { x: -(x / 100 - 0.5) * iw * s, y: -(y / 100 - 0.5) * (iw / 1.5) * s };
+  };
   const fly = (i) => {
     const r = regions[i];
-    gsap.to(cam, { scale: r.s, xPercent: (50 - r.x) * r.s * 0.72, yPercent: (50 - r.y) * r.s * 0.72, duration: 1.7, ease: "expo.inOut", overwrite: true });
+    const cur = Number(gsap.getProperty(cam, "scale")) || 1;
+    const pull = Math.max(1, Math.min(cur, r.s) * 0.82); // the crane widens before it pushes in
+    const near = aim(r.x, r.y, r.s);
+    const mid = aim(r.x, r.y, pull);
+    gsap.timeline({ overwrite: true })
+      .to(cam, { scale: pull, x: mid.x * 0.6, y: mid.y * 0.6, duration: 0.65, ease: "power2.inOut" })
+      .to(cam, { scale: r.s, x: near.x, y: near.y, duration: 1.6, ease: "expo.inOut" }, "-=0.05");
+    gsap.to(pins, { scale: 1 / r.s, duration: 1.6, ease: "expo.inOut", overwrite: true });
+    gsap.to(".maproom-dim", { opacity: 0.3, duration: 1.2, ease: "power2.out", overwrite: true });
     pins.forEach((p, j) => p.classList.toggle("is-lit", r.pins.includes(j)));
     rows.forEach((li, j) => li.classList.toggle("is-focus", j === i));
   };
   const rest = () => {
-    gsap.to(cam, { scale: 1, xPercent: 0, yPercent: 0, duration: 1.5, ease: "expo.inOut", overwrite: true });
+    gsap.to(cam, { scale: 1, x: 0, y: 0, duration: 1.6, ease: "expo.inOut", overwrite: true });
+    gsap.to(pins, { scale: 1, duration: 1.4, ease: "expo.inOut", overwrite: true });
+    gsap.to(".maproom-dim", { opacity: 0, duration: 1.1, ease: "power2.out", overwrite: true });
     pins.forEach((p) => p.classList.remove("is-lit"));
     rows.forEach((li) => li.classList.remove("is-focus"));
   };
