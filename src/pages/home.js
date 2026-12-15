@@ -127,7 +127,7 @@ const render = () => `
   <section class="shelf">
     <div class="shelf-stage">
       <div class="shelf-frame">
-        <div class="shelf-cam">${picture("office-shelf", "Lit walnut shelving with a brass compass, a globe and an hourglass")}
+        <div class="shelf-cam">${picture("office-shelf", "Lit walnut shelving with a brass compass, a globe and an hourglass", "", false, "(max-width: 760px) 285vh, 210vw")}
           ${home.shelf.items.map((s, i) => `<button class="hotspot" style="left:${s.x}%;top:${s.y}%" data-hot="${i}" aria-label="${s.object}"><i></i></button>`).join("")}
         </div>
       </div>
@@ -455,10 +455,15 @@ function setupShelf() {
     habits.forEach((h, j) => h.classList.toggle("is-active", j === i));
     dots.forEach((d, j) => d.classList.toggle("is-active", j === i));
     hots.forEach((h, j) => h.classList.toggle("is-active", j === i));
-    if (i < 0) return gsap.to(cam, { scale: 1, xPercent: 0, yPercent: 0, duration: 1.6, ease: "expo.inOut" });
+    if (i < 0) return gsap.to(cam, { scale: 1, x: 0, y: 0, duration: 1.6, ease: "expo.inOut" });
     const { x, y } = items[i];
     const s = isMobile ? 1.9 : 2.1;
-    gsap.to(cam, { scale: s, xPercent: (50 - x) * s * 0.9, yPercent: (50 - y) * s * 0.9, duration: 1.6, ease: "expo.inOut", overwrite: true });
+    // aim from the photo's real rendered box (cover-fit), so phones frame the object too
+    const iw = Math.max(cam.offsetWidth, cam.offsetHeight * 1.5);
+    const dx = (x / 100 - 0.5) * iw * s;
+    const dy = (y / 100 - 0.5) * (iw / 1.5) * s;
+    const to = isMobile ? { x: -dx, y: -dy - innerHeight * 0.2 } : { x: -dx * 0.9, y: -dy * 0.9 };
+    gsap.to(cam, { scale: s, ...to, duration: 1.6, ease: "expo.inOut", overwrite: true });
     if (!reduced) gsap.fromTo(habits[i].querySelectorAll("h3, p"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, stagger: 0.06, ease: "expo.out", overwrite: true });
   };
   ScrollTrigger.create({

@@ -61,8 +61,10 @@
 .shelf { position: relative; height: 420vh; background: var(--ink-3); }
 .shelf-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .shelf-frame { position: absolute; inset: 0; overflow: hidden; }
-.shelf-cam { position: absolute; inset: 0; transform-origin: 50% 50%; will-change: transform; }
+.shelf-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
 .shelf-cam img { width: 100%; height: 100%; object-fit: cover; }
+/* phones: the camera layer is the photo's full 3:2 box so zooming never runs out of image */
+@media (max-width: 760px) { .shelf-cam { right: auto; width: 150vh; width: 150svh; left: calc(50% - 75vh); left: calc(50% - 75svh); } }
 .hotspot { position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; border-radius: 50%; z-index: 3; }
 .hotspot i { position: absolute; inset: 14px; border-radius: 50%; background: var(--brass-2); box-shadow: 0 0 0 0 rgba(227, 197, 143, 0.6); animation: ping 2.2s infinite; }
 .hotspot::before { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1px solid rgba(239, 230, 216, 0.7); transform: scale(0.6); opacity: 0; transition: transform 0.6s var(--ease), opacity 0.4s; }

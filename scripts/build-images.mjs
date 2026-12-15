@@ -22,6 +22,9 @@ const GRADED_HALF = new Set(["ca-roads", "ca-landscaped", "ca-markers", "ca-plot
 const WIDTHS = [640, 1280, 1920];
 const TIER_XL = 2560;
 const FULLBLEED = new Set(["jd-wall", "exec-office", "skyline-gold", "golden-path", "city-walnut", "bronze-wave", "office-map", "office-shelf", "sketch-journey", "sketch-port", "portal", "walnut-ribbed", "ca-roads", "ca-landscaped", "office-light"]);
+// images the site camera-zooms into (shelf zooms 2.1x) need a 3840 tier so the zoomed view still has real pixels
+const TIER_ZOOM = 3840;
+const ZOOMED = new Set(["office-shelf"]);
 const MAX_UPSCALE = 1.5; // never interpolate beyond 1.5x source width
 
 const map = {
@@ -125,6 +128,7 @@ for (const [name, file] of Object.entries(map)) {
 
   const widths = WIDTHS.filter((w) => w <= srcW * MAX_UPSCALE);
   if (FULLBLEED.has(name) && srcW * MAX_UPSCALE >= TIER_XL * 0.9 && !widths.includes(TIER_XL)) widths.push(TIER_XL);
+  if (ZOOMED.has(name) && srcW >= TIER_ZOOM && !widths.includes(TIER_ZOOM)) widths.push(TIER_ZOOM);
   manifest[name] = widths;
   for (const w of widths) {
     const upscaled = w > srcW;
@@ -137,7 +141,7 @@ for (const [name, file] of Object.entries(map)) {
     const ra = run(["-i", input, "-vf", vf, "-c:v", "libaom-av1", "-still-picture", "1", "-crf", "28", "-cpu-used", "8", avif]);
     if (ra.status !== 0) console.error("failed avif " + name + "-" + w, String(ra.stderr));
     // stale larger renditions from older pipeline runs must not survive
-    for (const stale of [...WIDTHS, TIER_XL]) {
+    for (const stale of [...WIDTHS, TIER_XL, TIER_ZOOM]) {
       if (!widths.includes(stale)) {
         for (const ext of [".webp", ".avif"]) {
           const p = path.join(OUT, name + "-" + stale + ext);
