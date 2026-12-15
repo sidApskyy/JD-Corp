@@ -3,7 +3,8 @@ import "./pages.css";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { site, businesses, rules as rulesData, contactPage, img, srcset } from "./content.js";
+import { site, businesses, rules as rulesData, contactPage, img, srcset, avifset } from "./content.js";
+import { LQIP } from "./imgmanifest.js";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -24,8 +25,13 @@ export const splitWords = (text) => text.split(" ").map((w) => `<span class="sw"
 export const heading = (title, accent, tag = "h2", cls = "") =>
   `<${tag} class="display ${cls}"><span class="ln"><span>${title}</span></span><span class="ln"><em>${accent}</em></span></${tag}>`;
 export const eyebrow = (text) => `<p class="eyebrow mono">${text}</p>`;
-export const picture = (name, alt = "", cls = "", eager = false, sizes = "100vw") =>
-  `<img class="${cls}" src="${img(name)}" srcset="${srcset(name)}" sizes="${sizes}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async" />`;
+// avif-first picture element; the webp img remains the fallback. photos get the blur-up
+// treatment (.ph) unless they carry a class gsap animates filter/opacity on (hx-*).
+export const picture = (name, alt = "", cls = "", eager = false, sizes = "100vw") => {
+  const ph = /(^|\s)hx-/.test(cls) ? "" : "ph ";
+  const lq = LQIP[name] ? ` style="--lqip:url('${LQIP[name]}')"` : "";
+  return `<picture><source type="image/avif" srcset="${avifset(name)}" sizes="${sizes}" /><img class="${ph}${cls}" src="${img(name)}" srcset="${srcset(name)}" sizes="${sizes}" alt="${alt}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"${lq} /></picture>`;
+};
 
 export function pageHero({ eyebrow: eb, title, accent, lede, media, index }) {
   return `
@@ -141,6 +147,7 @@ function shell(page, main) {
   const footerBiz = businesses.map((b) => `<a href="/businesses/${b.id}.html">${b.name}</a>`).join("");
 
   return `
+  <div class="vignette-veil" aria-hidden="true"></div>
   <div class="curtain" aria-hidden="true">
     <div class="curtain-panel"></div>
     <img class="curtain-logo" src="/logo.png" alt="" />
@@ -385,6 +392,29 @@ function setupReveals() {
   if (fw) gsap.from(fw.querySelectorAll(".c"), { yPercent: 100, stagger: 0.05, ease: "expo.out", duration: 1.4, scrollTrigger: { trigger: fw, start: "top 95%", once: true } });
 }
 
+// developing-photograph reveal: images start blurred over their tiny placeholder and
+// sharpen into full colour once loaded AND entering the viewport.
+function setupPhotos(root = document) {
+  if (reduced) {
+    $$("img.ph", root).forEach((im) => im.classList.add("ph-in"));
+    return;
+  }
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (!e.isIntersecting) continue;
+        const im = e.target;
+        const develop = () => im.classList.add("ph-in");
+        if (im.complete && im.naturalWidth) develop();
+        else im.addEventListener("load", develop, { once: true });
+        io.unobserve(im);
+      }
+    },
+    { rootMargin: "160px 0px" }
+  );
+  $$("img.ph", root).forEach((im) => io.observe(im));
+}
+
 export function setupChain() {
   const nodes = $$(".chain-node");
   if (!nodes.length) return;
@@ -583,6 +613,7 @@ export async function boot({ page, render, beforeReveal, intro, reveal, setup })
   lenis?.start();
 
   setup?.();
+  setupPhotos();
   setupReveals();
   setupMagnetic();
   setupFaq();

@@ -1,6 +1,7 @@
 import { IMG_WIDTHS } from "./imgmanifest.js";
 export const img = (name, w = 1280) => `/media/img/${name}-${w}.webp`;
 export const srcset = (name) => (IMG_WIDTHS[name] || [640, 1280, 1920]).map((w) => `${img(name, w)} ${w}w`).join(", ");
+export const avifset = (name) => (IMG_WIDTHS[name] || [640, 1280, 1920]).map((w) => `/media/img/${name}-${w}.avif ${w}w`).join(", ");
 export const vid = (name, ext = "mp4") => `/media/${name}.${ext}`;
 
 export const site = {

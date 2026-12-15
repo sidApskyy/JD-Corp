@@ -3,22 +3,26 @@ export const IMG_WIDTHS = {
  "jd-wall": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "exec-office": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "office-shelf": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "office-map": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "office-desk": [
   640,
@@ -37,7 +41,8 @@ export const IMG_WIDTHS = {
  ],
  "office-lamp": [
   640,
-  1280
+  1280,
+  1920
  ],
  "office-chair": [
   640,
@@ -47,32 +52,38 @@ export const IMG_WIDTHS = {
  "office-light": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "skyline-gold": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "city-walnut": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "golden-path": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "bronze-wave": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "sketch-journey": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "sketch-construction": [
   640,
@@ -87,12 +98,14 @@ export const IMG_WIDTHS = {
  "sketch-port": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "portal": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "brass-inlay": [
   640,
@@ -107,27 +120,35 @@ export const IMG_WIDTHS = {
  "walnut-ribbed": [
   640,
   1280,
-  1920
+  1920,
+  2560
  ],
  "ca-roads": [
   640,
-  1280
+  1280,
+  1920,
+  2560
  ],
  "ca-landscaped": [
   640,
-  1280
+  1280,
+  1920,
+  2560
  ],
  "ca-markers": [
   640,
-  1280
+  1280,
+  1920
  ],
  "ca-plots": [
   640,
-  1280
+  1280,
+  1920
  ],
  "ca-sales": [
   640,
-  1280
+  1280,
+  1920
  ],
  "land-home": [
   640,
@@ -224,4 +245,52 @@ export const IMG_WIDTHS = {
   1280,
   1920
  ]
+};
+export const LQIP = {
+ "jd-wall": "data:image/webp;base64,UklGRpoAAABXRUJQVlA4II4AAADwBACdASoYABIAPu1gq1AppSOisBgIATAdiWMAsR8JwaoJwTAR4IA1zm5PJialSeAA+6W/Mi3BFaDq3osPdEqc48sE5xY5rjYb/DDDvdt8wwGTWN62mJ3c+xcGOL8ExZFm3khpuqv28BLmm4YLst3RdABguyiVpjDJDKj+2U96KN8exnbcSHZnQBJTRwAA",
+ "exec-office": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAAAwBQCdASoYABIAPu1ur1IppiQiqAgBMB2JZgCdMuN1QBTlYnlY3WhCDs+EfrOqtsSy7AD+6VwY2ZzZYj3Vi3WASpui2a0MDjl6l4AFoBnamwn0L7VFKPTno1j3jfJey3MQgROX+4ypykM8wQG5oKkUUUdC2zs9JlDXx83pxe0M0njW4RbayWC0g1IFFIfK2fVpRGu5AImmSI7PtXdpu0fjMxwyN2EK1T1KTwqsXvlMmMdtBt9dDrJQn1ImYAAA",
+ "office-shelf": "data:image/webp;base64,UklGRrYAAABXRUJQVlA4IKoAAADQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoGv/t0BBIiW5TczED1ya+E+AAD+6f6SX425gbauARsS+tZAOHFGPljKXb967pdS+Y78D+xpKZBMGB6dmK4z+Dn/9s1zx5CVU9+xDahICYEtehOMxT4C9VIFPYbB6ONWHNUxATTGCY9c1eGzsa5msTXKzOknSv8xtMel//O7DcZUhY/eQ1gx5O4wqQkAAA==",
+ "office-map": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAADQAwCdASoYABAAPu1iqU2ppaOiMAgBMB2JbACdABuKp3rbrvMLwwAAyxshaJx8zGGnYU4IuHFXfnYVU5uB6qjNrHbtvFVdDofrmi0zXN0Gk+lf2pR7fHr1SzurerLT+aIb4pvUi9JoQRfsKBS97cahn61QfU2JIgnVYpX9tXYg1Mf1GG4tKzf+SwCiBKqMm9LPtvJrEChFAAAA",
+ "office-desk": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAAAwBACdASoYABAAPu1iqk4ppaQiMAgBMB2JbACdMoACsEbLg94DGqiew+AA/sKVh0eGfL4M1t7he+uZvN0QYpspZNBYSl4/SMzol5bISsxlhF7KdUqxoRKj38/FUL11g5fLnlhHndgZlCB7TEDlS4u1urrXPnDO8sx9tPrZ2/YoZaGxm+OHOQr4mbcndUiDZIkrgAAA",
+ "office-chess": "data:image/webp;base64,UklGRmwAAABXRUJQVlA4IGAAAAAQBACdASoYAA4APu1iqk4ppaQiMAgBMB2JZwDCgfwAkl5PKqnUI+ZiAADOPsUI1fH6CEOj9157xyBxVswfzuk9M2avdDC0zPLmn/++5qWFp8L5s5QTDkE6uprp0toAAAA=",
+ "office-bull": "data:image/webp;base64,UklGRqYAAABXRUJQVlA4IJoAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JaACdMoR3ACnK145R1Uf/aGwQ2AD+zfx2oqm5TzuNxgqmGqlRTOj0XfAgNj6FsHYwma1VQwo1JeBAGuVbmhCJlh/6gu1JGmY7eMTVW2UEDi6Z+GsnweqR1bwdF+xchPdr2l41tDOdbavGpSWewN4ZA4PVH8IdXMZrQuNTx16c4AAA",
+ "office-lamp": "data:image/webp;base64,UklGRoABAABXRUJQVlA4IHQBAACQBwCdASoYACoAPu1uq1GppiOipWzJMB2JZACB/HmVt9aJIna5QR1IGAvjDTPPNM30GnXGotW7Wh7iYhWxn+5kIMhb1OwA/tlAZxWDLphXRrCp6w3NB90Hx2M0zSd/EexuHJJ3OCr5Zu2SftusPSWwQ+W8mmh+uVN+DVq7Rg5jnRya+gTTqczx13Zixu+FhcgJutVpGDYsk3i5sjtxftCeR3oifFpn9Elb9edkfWEcuI99Hp8yczQwfWWo2PAF9Q7FYolCQSOxY6fsfCUjMHg1kYAXMn4Yp8fRT6yejndTY1Z0+ROEedSOveCqX/HroceoAODUksuR1vdc9PTiCdmjEGSEIcf00SMKW4dgGOpWx6/+8D8HPnACR9HQrnm5jUBsCE3tIgDAgZgo4OikQt/eZYffoSCJ6My8s4nO7be5j+1cYlr2QbWVhtkSQTwWL21k9++d1i0Q0Wn46COcfJHwrfxsfCDSeilAw8KctyZK8fOAAAA=",
+ "office-chair": "data:image/webp;base64,UklGRqIAAABXRUJQVlA4IJYAAABwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYwCw7YwS+AnZM7iPL3525/CAAAD+744WuP16yzPBaXSkYE7YJjrafOvtcQAAnRFBfAGQEcfwCLS58nH3sgVXsXxzbRWh1PN3B4bSdwNWfjK9ZL9hvoOWdVR/QD5GbUCy+YdfTo7R6w/OXSYTQ/2wpcDLqeFB4Fnmu7FoAAA=",
+ "office-light": "data:image/webp;base64,UklGRrwAAABXRUJQVlA4ILAAAAAwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdMoADTmgFXEEoC5QUAoAA/uzQ1nhJ/NsX3QV+t9smF+wvWid4ASPcLd+1McMcJxKP/g9kykS/Eu1d7ng4p3zR+TgJoPzcWsnyYJgKhmTKdhig1wDw3h6868SVByETzVwbbt+Zh5vrKG7fXdYtJ8vdxYHVm6m6x3GOGdj07nthdntDRgnDU0BjgI7R48DSYNU6xBgAAA==",
+ "skyline-gold": "data:image/webp;base64,UklGRmgAAABXRUJQVlA4IFwAAABQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZACsACHfcWAGmH6QIvNaa2QAAP7ymEdQGidzTnmISK51Q70wz2kEFKpPVvszupdu1Xa/YMVrMRyEkCjvGCrpssDAAA==",
+ "city-walnut": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACQAwCdASoYAAoAPu1iqk2ppaQiMAgBMB2JQBYdhDvdxprNOtIAAP7wzxQVoXOsN7HcsGyNY9qGuMgprc9LM3WqRgTT77aJnVNGWAAA",
+ "golden-path": "data:image/webp;base64,UklGRlgAAABXRUJQVlA4IEwAAACwAwCdASoYAAwAPu1iqk2ppaQiMAgBMB2JZwDG9GlfwHp/8HYOAAD+/btsQTtEPN6O7vJ8S8Uc9vdoldwAoZKknoYO1xm1vwZEAAAA",
+ "bronze-wave": "data:image/webp;base64,UklGRlAAAABXRUJQVlA4IEQAAAAQAwCdASoYAA4APu1iqU2ppaQiMAgBMB2JaQAAidoEaDgA/vCNLuOBVDU07pmiekT1i0s2Z7qRQczQ6eONJvMXxLwAAA==",
+ "sketch-journey": "data:image/webp;base64,UklGRkAAAABXRUJQVlA4IDQAAAAQAwCdASoYAAoAPu1orU6ppiSiMAgBMB2JaQABNMDfw8AA/vpQ0b0AGpOzdLhcJ6W7IAAA",
+ "sketch-construction": "data:image/webp;base64,UklGRlQAAABXRUJQVlA4IEgAAABwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JaQAAUqr1pN2K/AAA/vI0W79jFseyTu0ZTgd3z9pmjVqONRtaWpiRkFxc8fouHAA=",
+ "sketch-blueprint": "data:image/webp;base64,UklGRlYAAABXRUJQVlA4IEoAAACQAwCdASoYAA4APu1mq04ppaQiMAgBMB2JaQABHus59hyk4mwAAP7+LqLkbrOzYKK4m0qjMSTciceXNPAYB0CnAxlt5oWIuAAAAA==",
+ "sketch-port": "data:image/webp;base64,UklGRl4AAABXRUJQVlA4IFIAAACwAwCdASoYAA4APu1iqU2ppaOiMAgBMB2JaQABHus7g/p/t4N48AD+/i6i83UlktlHqMq/aHyMBmFhCTTAtNZ0h4OStj0QoK4FrlvO1rshAAAA",
+ "portal": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAADwAgCdASoYABAAPu1iqk2ppaQiMAgBMB2JZQC7ADDWAAD+8Id5WI3B6+0IcjdfwSgAAA==",
+ "brass-inlay": "data:image/webp;base64,UklGRnQAAABXRUJQVlA4IGgAAACQAwCdASoYABAAPu1orU6ppiSiMAgBMB2JYwABHoLpFUFKhWqQAP79nMDf9JH/4cvRGqpO/FyGwCfxPVGJ4kMj9NzBCuyN0KNGv7Z8xAGGO5mtNKmg1rHtEd0MaQ4xgWq832kQ400AAA==",
+ "ivory-joinery": "data:image/webp;base64,UklGRj4AAABXRUJQVlA4IDIAAAAQAwCdASoYABAAPu1iqU2ppaOjMAgBMB2JZQC7ABtb3PgA1vv2XpjrCYWqyIVf6VEAAA==",
+ "walnut-ribbed": "data:image/webp;base64,UklGRkoAAABXRUJQVlA4ID4AAABwAwCdASoYABAAPu1iqU2ppaQiMAgBMB2JZQCdDiAANzWDNgAA/vBWDqAH/LO73HPhswjBIE/ici5EeSAAAA==",
+ "ca-roads": "data:image/webp;base64,UklGRroAAABXRUJQVlA4IK4AAABQBQCdASoYABIAPu1sq1EppiOiqAqpMB2JYwDChaglAAbIvwV7TPNX8hRmef18YvEp74AA6yRay/hRH0A6/mz5795cQhlccS4aIPzkLQ4hsH8WgijzfFLK30/38zOwnSXlOwJCZihOJeU1aDRkVsKoHEsO6RlXUjFAyuL4UMx3zXlrz0mrs9rVpGP0R9BdgQ9BBCdl4aeqYGfbncTykz/HrGHQGdG2xNzFrqAAAAA=",
+ "ca-landscaped": "data:image/webp;base64,UklGRoQAAABXRUJQVlA4IHgAAACwBACdASoYABIAPu1cqk6ppKOiMBgMATAdiWUAAC5eI7An19uBRdz80KQKK3AAAP6wnb6rQ/ywxYAuMZ487sKH4Q/amf9n9GItg9s0EouBI9gxdjPzpKkWVoHs+CNxS//HJVNjSJvrD6oUMbPqBzpxmMj80cwNNAA=",
+ "ca-markers": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAABwBACdASoYABIAPu1or1AppaSiqAqpMB2JZwC+SywA3p3kXuHtTaeHwESyKAD68/ABi6Jo039uuy6EU9yU1C3oPWZFGiDQaCZjY73wNeaQRxVP7MjKeBcqsR5lECaheI2PJ6mS1Ox9/y6Vi//yqSqN8wV7qShpjSS7YyajPgsHQ/EakEdV4+N/jqPHOO/gAAA=",
+ "ca-plots": "data:image/webp;base64,UklGRo4AAABXRUJQVlA4IIIAAAAQBQCdASoYABIAPu1qrVCppaQiqAqpMB2JYwCzgBEcMIC026d7K5x8iXWPKeua0rmAAP7UG7SbHCIaRwOkAfqGKLY+qc26bcnSpq8ZcrU2SVFJdWNAzsDkMFyvce7uny3X1aPKtg0BpUOJ6W5P3zOT4UwNJpPb37MaBxlXvTvGmQAA",
+ "ca-sales": "data:image/webp;base64,UklGRu4AAABXRUJQVlA4IOIAAACQBQCdASoYABIAPu1srFEppaQiqAqpMB2JbAC7Ay6o2g4QW+XEQCbUHK2rC+XaKns4KPzpAAD+mxFxpiOCFtDZLMP4BaYf7Gl8RtVRIHKBQgAinrJe/VYpGD1HrnJFwuy8K1QZeIcVqkNkPh23fH+E5OH/IjdhkmXF+ELmBOymMs6IzETzfrbZ2rqvqD7Xb3d9MZ/Byln9ry5wVtCH3Zf4KX56DtK/uS7ISDkgHLkw+wne++Y7D+8z+ANYMd7sRJyjqIxioIcLKUNW16yl77hpoaCZ5t1MqN4acwAROUB5VIAA",
+ "land-home": "data:image/webp;base64,UklGRvoAAABXRUJQVlA4IO4AAADQBQCdASoYABgAPulcp02pJSOiN/VYASAdCWQAtSG/jhzCHwoeoxCYYODJb+rt2HmW6lTlDlMGAPx8jkNoXr3LIov41x5XuyusnOUJ19/3A09qGS/Yty2EN3vJOx0ZACyC9hiNeT507VEmoWaiBH4W0QDrJ9GXBkZK84AGi/Ypc9z4Ds5tX6RMYeD8gZX148d/vFuSdgxfzpwUh48nm2q6hdSYwWX4Gml+XUfqik2fbOoA65AItlyLHxbBqk4VeQCsgGODp7/uugJ0B0C+1dDkLqpSYQoQV0x+sXz7/RYk9koe/oIrCCzNZ1eG/AAA",
+ "realestate-home": "data:image/webp;base64,UklGRsoAAABXRUJQVlA4IL4AAADwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JagCdLwAVgI38/QYsObA8Ko2clP1icAAA/lm+jYhe7s6AhNzE5FUWxeN7e28Gs+SYDH+26Ecrj34daMiWBF9OtsQxzMe1EjK8u8DxbGto3V3ptCV0yzrkcm9OZrRKCDsletg0nTb/Zpeo9DOHIuBGV2LwMOVVpgN+44oPsLuvdLYmfdxHW4/RfEP+0s6durL8yVeyY3h38HG3AQ4/mWqBq4bT8AAA",
+ "construction-home": "data:image/webp;base64,UklGRpwAAABXRUJQVlA4IJAAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZwC/OYxEyZwAJwxWQ1Fb2f6bJAAA/r+58AD3dah09cJQwiLr1o8QcoKiD/8FDJXEDuNTm+1DYe9lwnW3+wRmukti9BNVQU5c7pWY3neHPqp2tzRuHGRt1geKY/jkB1d0qmlM74Jags6orYNYLZ1TBaW+o6WAAAA=",
+ "investment-home": "data:image/webp;base64,UklGRrAAAABXRUJQVlA4IKQAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCdAB9x2cPHjglMokueO/QAAPlh0g4SoWpCGvKY6W45XzS2GBxjXFrIjgjHtmVQAICG3wZsm+wZMw5JZTuQYuTVK0WvEH85X2UhZYdqipU35MDUk4xhF3nsML6zixAumNIVbcPul2Ptz3adyE8IARStl8di5qaVHJbuvKJ3qbMOD8aYINqJA7gAAA==",
+ "trade-home": "data:image/webp;base64,UklGRp4AAABXRUJQVlA4IJIAAABwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQCsIDZDCRknq6/tlpOctwQOAAD+1P8KHF877rzQgAkH/iQp7pWUiD6BLL3JpGlaqgUI5jOACy5uBWQX9veazUYMg73wq3O/S1C2BCR66dEEURmQ1r8s5rJPsQSf5WVhX0hsQbWM1r36AikOBFRblat1zIn+xMXAAA==",
+ "resort-home": "data:image/webp;base64,UklGRsQAAABXRUJQVlA4ILgAAADQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JbACdH8J8Ci/wHwUu0lG34tyhgGJQgAD+37jbOZ5vZGAz8WVpvaX1Gh7A9Cmw9dltb/GRzfVDFcGEv0skpg9SNI3ES4zGO6xGIlECizOF/DJIleQXTkHjTK0xXC/uR9L39MHoNmmTWXGbR7CgiEKQ+9CKnr9ejs9d3r8aDruYpd2PzNNpyXdaJ7FF99UVBK8VcXUazQnTuQnDR/1QSAAA",
+ "marketing-home": "data:image/webp;base64,UklGRnYBAABXRUJQVlA4IGoBAADwBwCdASoYAB4APu1gqE2ppaOiMAgBMB2JZAC387+3qaNc//ZMr5ZMRLJWwLeL9LDMTHz3pdjoHbcaaO2AR5emwdVqQXEbUKQA+6K+UKHMV57+wCFia02hu8py1RLvDG5Zu/rqktKPqdoVvSvSoUqIFIfZ7Ppm359IZ1sQMXpqREKQJT9nVRnUwpZf9/SbBxD3TB5z4ITkGuc7NcAG662mqM65yKsIRiXfDCq/Y32iRDr32TUhYe4qKcNOmQqlqi20mSufWIkG+YOLJe/vW/eMgB0ax3Qf8TVlyw7BzFWIU+Cjp+ltfEQVKJeM7d4x8t2xwyJifrCrMfTFDoXiPAyLAsCe5gecxW42giTliufRPKRM7rmjcMXX+zGqh2dK6QNNmohiWovkHL31v2m0EPXwjlnwCTqNVaQvGsgNL6IRa2KOKz7YWadaXp/7hJpCd9YFTxlpYTGVMw8os8W6l4sazeMGN2ichMAAAA==",
+ "realestate": "data:image/webp;base64,UklGRr4AAABXRUJQVlA4ILIAAAAQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQDG9Yvq363VF2NnaKSaQAD80SZseO+dFLTbd+7zutBZ0wiVDUEOsYuHc54OMGNk8JRje5Wc+8hGTMIMDGyLncUMFSw54kjip78ciDa2BKcfnngsQv3XTgjJQkMWfbPPzda5sUh7o9DEdX0r05QFmuT+Y2wocCeHO8ZF9n6nNfqr8Li/t4ZnrCQNPQQRACPjgRusYDd1FgAA",
+ "construction": "data:image/webp;base64,UklGRsAAAABXRUJQVlA4ILQAAAAwBACdASoYAA4APu1iqU2ppaOiMAgBMB2JYgC7AYv+mp7fgckUMx2z7zAA/uzDtqtHI8A+1RHqqFXzobiddzL3xAY6fGV/tY9VzHg1yTfNhfOcBAksX/bMlos3PKj/1+LhJox6xntn2CXGG71LzQf6vvJFHYeC9r9IzTlJyxoP+V+SUr6kD/Y74djF9IbqLjcF1cSz8M6PvUNdc0GVb8rp7YfYHI1OOJvTE1lM5uMzA8TrPAA=",
+ "investment": "data:image/webp;base64,UklGRpQAAABXRUJQVlA4IIgAAAAQBACdASoYABAAPu1iqU2ppaQiMAgBMB2JZwC06BMvNdOI9VF8ZZUpAAD40XWdAmMHf6FasuV+POkArhxi04StqD9Y/G/cp2zHukleYXJGni/fE90uAc/bVJyIjrwrztQETL6plWt1uMaa2t12/tD5cGTm84WT1yXMhBpthj9OSYaOlRDjG9AA",
+ "trade": "data:image/webp;base64,UklGRqAAAABXRUJQVlA4IJQAAABQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZQAGaAHKujbVTou6BaebZaYAAP7q7GrilVreTuChwalSbBOuy2+AHFhLOQ8l3FOBS46PiNEh2o3hg++qYZ6g0mPLaRFMNnlcyFlGF52QQKvHdVHxrYaGY2a6Zpi7KxVrlSyndVs0gZxUV6WvpwoIpXZ4TfTBq42/YQAA",
+ "resort": "data:image/webp;base64,UklGRrQAAABXRUJQVlA4IKgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JQBOmUGYwaO44BRUmz+MBLx1g1agA/ueJxFACI2xbZT9vm4R0Rg1zYhiymqlpPmMofCrikgJRDl35yY5IKrR6L9d1aBU6WYilFJOAomIcDKl08zIa/r03kdhtjcFolQSsgH2+YkYuYIY2Nlr91lZLKJcC1f3ytPYaBbUWj+9WUmdDgBXCJ67fPndHJQAAAAA=",
+ "land-w": "data:image/webp;base64,UklGRq4AAABXRUJQVlA4IKIAAADwBACdASoYABIAPu1or1CppaQiqAqpMB2JQBOmWhghNBI1pLjJWo6zqCaqTq9e4fwAyx9QW7PyyMflHzG50ZBwqVp6d1cuK+DJrFzXkRfVpx8GK7HBsdUs6qPFaizBjDkdW6UJBU7BQ+n3AiZrOP1fbc1heFkgtQPUaGJOYj/tN5XUjPutF6trzZOCXcwqIDTVB0Rq1NOYVGV30qsk8a8AAAA=",
+ "realestate-w": "data:image/webp;base64,UklGRqQAAABXRUJQVlA4IJgAAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JYgCw7y6pzzlGf+qf2kb33GEvTgAA/fs/f/ZKdN4Dv6HHwugoNSjKwVABM/+MJ2byOaLi5B+rjaWo7vLQiuyGuaiIVeF5Z6qp5sSqr9yrrP1w2S229fA55mHPs/O8yEwwlwdgyZbk2UDitm4IRIU6HhcIbLmIz5NqYHnezvKwAA==",
+ "construction-w": "data:image/webp;base64,UklGRvgAAABXRUJQVlA4IOwAAADQBQCdASoYAB4APu1ur1KppiQiqAgBMB2JQAB8vHoB+BGd6cmdUUyeSj21j0D9IbDJ7164nKgAAPvqgrJjDu/JBEeOyEAbM0bdL+F7zhKorLiyj6KwdIEwsqSRzyoM/fXTXF3metioIHNuNzJAw8pggAaIqKZ4HKzO3sFP0w182/6OxM9/IdP4WCUfVtTe0SibseKIrG7VGLBYuWPuhqpgG+jXV38kKCNcy76ygS1EBKGsunqO0LW2Vlbh3/jYr3pT8raoWUlQ2ngzsbpuAmtEqWaFpvK4FMpcE27VmdQJr4uNBZF3tGv9u+AAAA==",
+ "investment-w": "data:image/webp;base64,UklGRrIAAABXRUJQVlA4IKYAAAAwBACdASoYABAAPu1iqU2ppaQiMAgBMB2JaACdMoACE1MS26Lr9rRvgGAA/rXQ75BSszrwhujPoCBssjXCbAYAzoDHmz1KnbAct59gPwh/k3tNFwB7euJFKBSnR7BhzOVq/PtFKBSjj90BN8IfAe9jgBnKeej9oOC+UwtMWViszMC2Lz98M8KLEqifptup57q68IC51ZRFwK4v4Bt2l1KQaAAYj4AA",
+ "trade-w": "data:image/webp;base64,UklGRqoAAABXRUJQVlA4IJ4AAACQBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZACdMoA6gKpUb1hfxrJzFniRDQAA/t+CoMFiy2GuV/FAhbZrajAKTt/NRXMnqYIulcja5Au3Qd6P5E6eBYJoRn2XnZmWZ3YOHqn7fgB2wVVcNpnM4ZJ0Gbd2nqVrTaQJh722OIrT4AorpPetmZG6QV2lRm41UmpYEf/rGOiexlX0z2BAAA==",
+ "resort-w": "data:image/webp;base64,UklGRsIAAABXRUJQVlA4ILYAAACwBACdASoYABAAPu1iqU2ppaOiMAgBMB2JZgCdMoMYA+gaxNB8RDnWk9h3mx0gAP7XDEarntBFEt0XamtCsHZ6R92jzGWBry76Ujwnk1C/CkkTXmBL4busHYfSx5i2LUaAYA8oTWy5fYpT+VzGs6x4rmBWhDpWRCAOAlYDOnSbOjni2jxh9VcoppfUUY1WvZOMYxl4gXZ3b1zY0gmvH1giUX97ypJqvGiUEPP7qAf9uMH7gCqAAA==",
+ "marketing-w": "data:image/webp;base64,UklGRoABAABXRUJQVlA4IHQBAACwBwCdASoYAB4APu1iqU2ppaOiMAgBMB2JbACdMtPyhQzbf54TygYYKaH41k0AfHxt0J6RdYsirREhq9evwqgJ9UfKGAAAAP5A3zs3amuL5ZhrDUsrq1V3jIk3/1TUemHqupTD+otb8ICXFu5mJkTPXr/JD6aSGn8FTespHj1C43yKERDHdI2RrQht3Wx4vCFxT8ufz4rMngsYsq2llO5Pwj81x6C2JECjFWd1rg1KVTPOPfpxCk6TaVFgwaSW7bo/prASwLzIU1f8FpQF3+ZJ8XKXTPz6aD8WZyDgbxkaaJi9oEiRprwXFFzPIeFQ6q7y8WR/A4eNWpjJi7AqhaBXN7mmSZnNjIkuw39rAGyGmTW63SPXrjogvdSGMBysfSa0M68247XDsHIhhNzJ9VRLeu2O+YVzO5UC/6ip7lBVUX8QgE/oq1nfFSJfnap05y2SoPMTaW15EymfTq1oVcOzlNjfAFlTk9V8IsGvgyQgp5MAAAA="
 };

@@ -32,7 +32,7 @@ const clips = [
   { name: "contact-corridor", in: 0.6, len: 5.4, fx: DN },
   { name: "night-city", in: 4.0, len: 2.7, speed: 1.7, fx: `crop=iw:ih*0.7:0:ih*0.3,scale=1920:1080:flags=lanczos,${DN},eq=brightness=0.02:saturation=1.1` }
 ].map((c) => ({ ...c, out: c.len * (c.speed || 1) }));
-const ambient = ["hero-boardroom", "about-wall", "contact-corridor"];
+const ambient = ["about-wall", "contact-corridor"];
 
 function run(args, cwd = WORK) {
   return new Promise((resolve, reject) => {
@@ -90,7 +90,11 @@ async function buildWalkthrough() {
   parts.push(`[vx]${LIFT},fade=t=in:st=0:d=0.6,fade=t=out:st=${(total - 0.8).toFixed(3)}:d=0.8[final]`);
   const filter = parts.join(";");
   const master = path.join(WORK, "walkthrough.master.mp4");
-  await run([...inputs, "-filter_complex", filter, "-map", "[final]", "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", "-an", master]);
+  if (!fs.existsSync(master)) {
+    await run([...inputs, "-filter_complex", filter, "-map", "[final]", "-c:v", "libx264", "-preset", "slow", "-crf", "14", "-pix_fmt", "yuv420p", "-an", master]);
+  } else {
+    console.log("[master] cached");
+  }
 
   const scrubArgs = (w, h, crf, file) => [
     "-i", master,
@@ -99,8 +103,8 @@ async function buildWalkthrough() {
     "-g", "5", "-keyint_min", "5", "-bf", "0", "-sc_threshold", "0",
     "-pix_fmt", "yuv420p", "-movflags", "+faststart", "-an", path.join(OUT, file)
   ];
-  await run(scrubArgs(1280, 720, 25, "walkthrough.mp4"));
-  await run(scrubArgs(854, 480, 26, "walkthrough-mobile.mp4"));
+  await run(scrubArgs(1600, 900, 23, "walkthrough.mp4"));
+  await run(scrubArgs(960, 540, 25, "walkthrough-mobile.mp4"));
   await run(["-ss", "0.8", "-i", master, "-frames:v", "1", "-vf", "scale=1600:900", "-q:v", "4", path.join(OUT, "walkthrough.jpg")]);
 
   fs.writeFileSync(path.join(OUT, "walkthrough.json"), JSON.stringify({ duration: Number(total.toFixed(3)), chapters, clips: clips.map((c) => c.name) }, null, 2));
