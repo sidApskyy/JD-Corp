@@ -176,10 +176,11 @@ const render = () => `
         ${heading("Plots, roads, planting.", "Photographed on site.")}
         <p class="lede">A plotted development with internal roads, planted edges, and plots measured, numbered and made ready.</p>
         <a href="/projects.html" class="btn btn-line"><span>Open the project</span></a>
+        <p class="hproject-hint mono" aria-hidden="true">Tap a photograph to shuffle the deck</p>
       </div>
       <div class="hproject-stack">
         ${[["ca-plots", "Marked plots, hill views"], ["ca-markers", "Numbered, measured plots"], ["ca-landscaped", "Planted road edges"]]
-          .map(([im, cap], i) => `<figure class="pcard pcard-${i}">${picture(im, cap, "", false, "(max-width: 900px) 90vw, 45vw")}<figcaption class="mono">0${i + 1} — ${cap}</figcaption></figure>`)
+          .map(([im, cap], i) => `<figure class="pcard pcard-${i}" data-pcard="${i}" tabindex="0" role="button" aria-label="Bring ${cap} to the front">${picture(im, cap, "", false, "(max-width: 900px) 90vw, 45vw")}<figcaption class="mono">0${i + 1} — ${cap}</figcaption></figure>`)
           .join("")}
       </div>
     </div>
@@ -525,10 +526,62 @@ function setupMaproom() {
 
 function setupProjectStack() {
   if (reduced) return;
-  const tl = gsap.timeline({ scrollTrigger: { trigger: ".hproject", start: "top 75%", end: "center 40%", scrub: 1 } });
-  tl.fromTo(".pcard-0", { rotate: 0, x: 0, y: 0 }, { rotate: -8, xPercent: -18, yPercent: 6 }, 0)
-    .fromTo(".pcard-1", { rotate: 0 }, { rotate: 3, xPercent: 4, yPercent: -4 }, 0)
-    .fromTo(".pcard-2", { rotate: 0, x: 0 }, { rotate: 10, xPercent: 22, yPercent: 10 }, 0);
+  const cards = $$(".pcard");
+  const imgs = cards.map((c) => c.querySelector("img"));
+  // slot i = position in the deck, 0 back .. 2 front; cards carry a continuous slot so shuffles tween smoothly
+  const order = cards.map((c, i) => ({ el: c, img: imgs[i], slot: i }));
+  const fan = [
+    { rot: -11, x: -21, y: 7, sc: 0.95 },
+    { rot: 3, x: 0, y: -4, sc: 0.985 },
+    { rot: 11, x: 22, y: 9, sc: 1 }
+  ];
+  const deck = { t: 0 }; // 0 = stacked face-down below, 1 = fully dealt fan
+  const lift = [0, 0, 0]; // arced lift while a card travels during a shuffle
+
+  const dealT = (slot, t) => clamp(t * 1.35 - slot * 0.12, 0, 1); // back card lands first, front card last
+  const pose = (slot, t) => {
+    const f = fan[Math.max(0, Math.min(2, Math.round(slot)))];
+    const tc = dealT(slot, t);
+    return {
+      rotation: f.rot * tc,
+      xPercent: f.x * (isMobile ? 0.52 : 1) * tc,
+      yPercent: f.y * tc + (1 - tc) * 92,
+      rotationX: (1 - tc) * 34,
+      scale: (f.sc - 1) * tc + 1,
+      zIndex: Math.round(slot) + 1
+    };
+  };
+  const render = () => {
+    order.forEach((c, i) => {
+      gsap.set(c.el, { ...pose(c.slot, deck.t), y: -lift[i], transformPerspective: 1100 });
+      // the photograph settles from its own zoom as the card lands
+      gsap.set(c.img, { scale: 1.32 - 0.32 * dealT(c.slot, deck.t) });
+    });
+  };
+  render();
+
+  gsap.timeline({ scrollTrigger: { trigger: ".hproject", start: "top 78%", end: "center 42%", scrub: 1 } })
+    .to(deck, { t: 1, duration: 1, ease: "none", onUpdate: render }, 0);
+
+  // shuffle: clicked card rides an arc to the front, the others slide back one slot
+  let busy = false;
+  const shuffleTo = (idx) => {
+    if (busy || order[idx].slot === 2) return;
+    busy = true;
+    const target = [...order].sort((a, b) => a.slot - b.slot).filter((c) => c !== order[idx]).concat(order[idx]);
+    target.forEach((c, slot) => {
+      const li = order.indexOf(c);
+      lift[li] = 0;
+      gsap.to(c, { slot, duration: 1.15, ease: "expo.inOut", onUpdate: render });
+      gsap.to(lift, { [li]: c === order[idx] ? 90 : 34, duration: 0.55, ease: "power2.out", yoyo: true, repeat: 1, onUpdate: render, onComplete: () => { if (c === order[idx]) busy = false; } });
+    });
+  };
+  cards.forEach((el, i) => {
+    el.addEventListener("click", () => shuffleTo(i));
+    el.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") { e.preventDefault(); shuffleTo(i); }
+    });
+  });
 }
 
 function setupPerspective() {
