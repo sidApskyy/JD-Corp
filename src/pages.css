@@ -59,7 +59,7 @@
 
 /* Shelf: camera moves across a still */
 .shelf { position: relative; height: 330vh; background: var(--ink-3); }
-.shelf-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.shelf-stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .shelf-frame { position: absolute; inset: 0; overflow: hidden; }
 .shelf-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }
 .shelf-cam img { width: 100%; height: 100%; object-fit: cover; }
@@ -220,7 +220,7 @@
 .ivory .phero-eyebrow span { color: rgba(28, 20, 14, 0.5); }
 .ivory .phero-scroll i { background: rgba(28, 20, 14, 0.15); }
 .seq { position: relative; height: 480vh; }
-.seq-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.seq-stage { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; }
 .seq-art { position: absolute; inset: 0 0 0 30%; }
 .seq-base, .seq-build, .seq-real { position: absolute; inset: 0; }
 .seq-base img, .seq-build img, .seq-real img { width: 100%; height: 100%; object-fit: cover; object-position: right center; }
@@ -452,7 +452,7 @@ li.is-on .rc-check path { stroke-dashoffset: 0; }
   .ifig { position: relative; aspect-ratio: 3 / 4; grid-column: auto !important; grid-row: auto !important; transform: none !important; }
   .ifig-0 { grid-column: 1 / -1 !important; aspect-ratio: 4 / 3; }
   .shelf-shade { background: linear-gradient(0deg, rgba(11, 8, 6, 0.95) 0%, rgba(11, 8, 6, 0.6) 50%, rgba(11, 8, 6, 0.2) 100%); }
-  .shelf-ui { justify-content: flex-end; padding-bottom: 4rem; }
+  .shelf-ui { justify-content: flex-end; padding-bottom: calc(4rem + var(--tb)); }
   .shelf-head .lede { display: none; }
   .maproom-points li { grid-template-columns: 1fr; gap: 0.2rem; }
   .biz-flip .biz-media { order: 0; }

@@ -127,7 +127,7 @@ const render = () => `
   <section class="shelf">
     <div class="shelf-stage">
       <div class="shelf-frame">
-        <div class="shelf-cam">${picture("office-shelf", "Lit walnut shelving with a brass compass, a globe and an hourglass", "", false, "(max-width: 760px) 285vh, 210vw")}
+        <div class="shelf-cam">${picture("office-shelf", "Lit walnut shelving with a brass compass, a globe and an hourglass", "", false, "(max-width: 760px) 853px, 210vw")}
           ${home.shelf.items.map((s, i) => `<button class="hotspot" style="left:${s.x}%;top:${s.y}%" data-hot="${i}" aria-label="${s.object}"><i></i></button>`).join("")}
         </div>
       </div>
@@ -156,7 +156,7 @@ const render = () => `
   </section>
 
   <section class="maproom">
-    <div class="maproom-media"><div class="maproom-cam">${picture("office-map", "Illuminated brass world map on the office wall", "", false, "(max-width: 760px) 322vh, 215vw")}
+    <div class="maproom-media"><div class="maproom-cam">${picture("office-map", "Illuminated brass world map on the office wall", "", false, "(max-width: 760px) 853px, 215vw")}
       <span class="pin" data-pin="0" style="left:63%;top:47%"></span><span class="pin" data-pin="1" style="left:49%;top:30%"></span><span class="pin" style="left:57%;top:42%"></span><span class="pin" style="left:76%;top:55%"></span>
     </div></div>
     <div class="maproom-shade"></div>
@@ -206,6 +206,9 @@ async function loadWalkthrough() {
   const meta = await fetch(vid("walkthrough", "json")).then((r) => r.json()).catch(() => ({ duration: 0, chapters: [] }));
   video.src = src;
   video.load();
+  const prime = () => video.play().then(() => video.pause()).catch(() => {});
+  prime();
+  addEventListener("touchstart", prime, { once: true, passive: true });
 
   fetch(src)
     .then((r) => (r.ok ? r.blob() : Promise.reject()))
@@ -223,8 +226,18 @@ async function loadWalkthrough() {
           return;
         }
         const t = video.currentTime;
+        // Safari/WebKit rejects blob: video (MEDIA_ERR_SRC_NOT_SUPPORTED) — fall straight back to the
+        // streamed file so the walkthrough never dies there; the swap only runs far from the walk
+        video.addEventListener("error", () => {
+          URL.revokeObjectURL(url);
+          video.src = src;
+          video.load();
+          video.addEventListener("loadeddata", () => (video.currentTime = t), { once: true });
+          video.play().then(() => video.pause()).catch(() => {});
+        }, { once: true });
         video.src = url;
         video.addEventListener("loadeddata", () => (video.currentTime = t), { once: true });
+        video.play().then(() => video.pause()).catch(() => {});
       };
       swap();
     })
