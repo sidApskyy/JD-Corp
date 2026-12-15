@@ -1,4 +1,4 @@
-import { boot, gsap, ScrollTrigger, $, $$, clamp, reduced, isMobile, finePointer, splitChars, splitWords, heading, eyebrow, picture, ctaBand } from "../core.js";
+import { boot, gsap, ScrollTrigger, lenis, $, $$, clamp, reduced, isMobile, finePointer, splitChars, splitWords, heading, eyebrow, picture, ctaBand } from "../core.js";
 import { home, businesses, img, vid } from "../content.js";
 
 const render = () => `
@@ -85,6 +85,11 @@ const render = () => `
           <span class="display">View all<br /><em>seven.</em></span>
         </a>
       </div>
+      <div class="hdoors-progress" aria-hidden="true">
+        <span class="hdoors-drag mono">Drag</span>
+        <div class="hdoors-rail"><i></i></div>
+        <span class="hdoors-count mono"><b data-hdnow>01</b> / ${String(businesses.length + 1).padStart(2, "0")}</span>
+      </div>
     </div>
   </section>
 
@@ -140,15 +145,15 @@ const render = () => `
   </section>
 
   <section class="maproom">
-    <div class="maproom-media">${picture("office-map", "Illuminated brass world map on the office wall", "", false)}
-      <span class="pin" style="left:63%;top:47%"></span><span class="pin" style="left:49%;top:30%"></span><span class="pin" style="left:57%;top:42%"></span><span class="pin" style="left:76%;top:55%"></span>
-    </div>
+    <div class="maproom-media"><div class="maproom-cam">${picture("office-map", "Illuminated brass world map on the office wall", "", false)}
+      <span class="pin" data-pin="0" style="left:63%;top:47%"></span><span class="pin" data-pin="1" style="left:49%;top:30%"></span><span class="pin" style="left:57%;top:42%"></span><span class="pin" style="left:76%;top:55%"></span>
+    </div></div>
     <div class="maproom-shade"></div>
     <div class="maproom-inner wrap">
       ${eyebrow(home.map.eyebrow)}
       ${heading(home.map.title, home.map.accent)}
       <p class="lede">${home.map.copy}</p>
-      <ul class="maproom-points">${home.map.points.map((p) => `<li data-reveal><span class="mono">${p.k}</span>${p.v}</li>`).join("")}</ul>
+      <ul class="maproom-points">${home.map.points.map((p, i) => `<li data-reveal data-mapcam="${i}" tabindex="0" role="button" aria-label="Fly the map camera to ${p.k}"><span class="mono">${p.k}</span>${p.v}</li>`).join("")}</ul>
       <a href="/businesses/import-export.html" class="link-arrow mono">Explore Import & Export →</a>
     </div>
   </section>
@@ -337,15 +342,88 @@ function setupDoors() {
   const mm = gsap.matchMedia();
   mm.add("(min-width: 901px)", () => {
     const track = $(".hdoors-track");
+    const pin = $(".hdoors-pin");
     const dist = () => track.scrollWidth - innerWidth + 64;
+    let pinLive = false;
     const tween = gsap.to(track, {
       x: () => -dist(),
       ease: "none",
-      scrollTrigger: { trigger: ".hdoors", start: "top top", end: () => `+=${dist()}`, scrub: 1, pin: ".hdoors-pin", invalidateOnRefresh: true, anticipatePin: 1 }
+      scrollTrigger: {
+        trigger: ".hdoors", start: "top top", end: () => `+=${dist()}`, scrub: 1, pin: ".hdoors-pin", invalidateOnRefresh: true, anticipatePin: 1,
+        onToggle: (self) => (pinLive = self.isActive),
+        onUpdate: (self) => {
+          const rail = $(".hdoors-rail i");
+          if (rail) rail.style.transform = `scaleX(${self.progress})`;
+          const now = $("[data-hdnow]");
+          if (now) now.textContent = String(clamp(Math.floor(self.progress * (businesses.length + 1)) + 1, 1, businesses.length + 1)).padStart(2, "0");
+        }
+      }
     });
     $$(".hdoor-media img").forEach((im) =>
       gsap.fromTo(im, { xPercent: -8 }, { xPercent: 8, ease: "none", scrollTrigger: { trigger: im.closest(".hdoor"), containerAnimation: tween, start: "left right", end: "right left", scrub: true } })
     );
+
+    // drag-to-scroll: while the pin is live, horizontal dragging drives the page scroll
+    // powering the scrub. momentum carries the flick, and clicks are suppressed after drags.
+    let down = false, engaged = false, sx = 0, sy = 0, startScroll = 0, lastX = 0, lastT = 0, vel = 0, justDragged = false;
+    const GAIN = 1.7;
+    pin.addEventListener("dragstart", (e) => e.preventDefault());
+    pin.addEventListener("pointerdown", (e) => {
+      if (e.pointerType === "touch" || !pinLive) return;
+      down = true; engaged = false; sx = e.clientX; sy = e.clientY; startScroll = window.scrollY; vel = 0; lastX = e.clientX; lastT = performance.now();
+    });
+    pin.addEventListener("pointermove", (e) => {
+      if (!down) return;
+      const dx = sx - e.clientX, dy = sy - e.clientY;
+      if (!engaged) {
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+          engaged = true;
+          try { pin.setPointerCapture(e.pointerId); } catch {}
+          pin.classList.add("is-dragging");
+        } else if (Math.abs(dy) > 10) {
+          down = false;
+          return;
+        }
+      }
+      if (!engaged) return;
+      e.preventDefault();
+      const now = performance.now();
+      const dt = now - lastT;
+      if (dt > 4) {
+        vel = vel * 0.6 + ((lastX - e.clientX) / dt) * 0.4;
+        lastX = e.clientX;
+        lastT = now;
+      }
+      const y = startScroll + (sx - e.clientX) * GAIN;
+      if (lenis) lenis.scrollTo(y, { immediate: true });
+      else window.scrollTo(0, y);
+    });
+    const release = (e, momentum) => {
+      if (!down) return;
+      down = false;
+      pin.classList.remove("is-dragging");
+      if (!engaged) return;
+      engaged = false;
+      justDragged = true;
+      setTimeout(() => (justDragged = false), 350);
+      if (!momentum) return;
+      const extra = clamp(vel * 420 * GAIN, -1400, 1400);
+      if (Math.abs(extra) > 70) {
+        const target = window.scrollY + extra;
+        if (lenis) lenis.scrollTo(target, { duration: 1.15, easing: (t) => 1 - Math.pow(1 - t, 3) });
+        else window.scrollTo({ top: target, behavior: "smooth" });
+      }
+    };
+    pin.addEventListener("pointerup", (e) => release(e, true));
+    pin.addEventListener("pointercancel", (e) => release(e, false));
+    pin.addEventListener("click", (e) => {
+      if (justDragged) {
+        e.preventDefault();
+        e.stopPropagation();
+        justDragged = false;
+      }
+    }, true);
+
     return () => tween.scrollTrigger?.kill();
   });
 }
@@ -402,6 +480,39 @@ function setupShelf() {
 function setupMaproom() {
   if (reduced) return;
   gsap.fromTo(".maproom-media", { scale: 1.25 }, { scale: 1.02, ease: "none", scrollTrigger: { trigger: ".maproom", start: "top bottom", end: "bottom top", scrub: true } });
+  const cam = $(".maproom-cam");
+  if (!cam) return;
+  const regions = [
+    { x: 62, y: 47, s: 2.15, pins: [0] },
+    { x: 49, y: 29, s: 2.0, pins: [1] },
+    { x: 50, y: 46, s: 1.06, pins: [0, 1, 2, 3] }
+  ];
+  const pins = $$(".maproom-cam .pin");
+  const rows = $$("[data-mapcam]");
+  const fly = (i) => {
+    const r = regions[i];
+    gsap.to(cam, { scale: r.s, xPercent: (50 - r.x) * r.s * 0.72, yPercent: (50 - r.y) * r.s * 0.72, duration: 1.7, ease: "expo.inOut", overwrite: true });
+    pins.forEach((p, j) => p.classList.toggle("is-lit", r.pins.includes(j)));
+    rows.forEach((li, j) => li.classList.toggle("is-focus", j === i));
+  };
+  const rest = () => {
+    gsap.to(cam, { scale: 1, xPercent: 0, yPercent: 0, duration: 1.5, ease: "expo.inOut", overwrite: true });
+    pins.forEach((p) => p.classList.remove("is-lit"));
+    rows.forEach((li) => li.classList.remove("is-focus"));
+  };
+  rows.forEach((li) => {
+    const i = Number(li.dataset.mapcam);
+    li.addEventListener("mouseenter", () => finePointer && fly(i));
+    li.addEventListener("focus", () => fly(i));
+    li.addEventListener("click", () => fly(i));
+    li.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        fly(i);
+      }
+    });
+  });
+  $(".maproom-points")?.addEventListener("mouseleave", rest);
 }
 
 function setupProjectStack() {

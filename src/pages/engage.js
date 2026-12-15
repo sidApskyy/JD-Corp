@@ -16,6 +16,7 @@ const render = () => `
         <div class="seq-art" aria-hidden="true">
           <div class="seq-base">${picture("sketch-blueprint", "")}</div>
           <div class="seq-build">${picture("sketch-construction", "")}</div>
+          <div class="seq-real">${picture("ca-roads", "")}</div>
           <span class="seq-scan"></span>
         </div>
         <div class="seq-ui wrap">
@@ -128,8 +129,12 @@ function setupSequence() {
       const n = stages.length;
       set(clamp(Math.floor(p * n), 0, n - 1));
       bars.forEach((b, i) => b.style.setProperty("--fill", clamp(p * n - i, 0, 1)));
-      $(".seq-build").style.clipPath = `inset(0 ${100 - p * 100}% 0 0)`;
+      const bp = clamp(p / 0.55, 0, 1);
+      const rp = clamp((p - 0.55) / 0.4, 0, 1);
+      $(".seq-build").style.clipPath = `inset(0 ${100 - bp * 100}% 0 0)`;
+      $(".seq-real").style.clipPath = `inset(0 ${100 - rp * 100}% 0 0)`;
       $(".seq-scan").style.left = `${p * 100}%`;
+      $(".seq-scan").style.opacity = String(p > 0.97 ? 0 : 1);
       $(".seq-base").style.opacity = String(0.55 - p * 0.35);
     }
   });

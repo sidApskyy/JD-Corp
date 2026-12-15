@@ -63,10 +63,27 @@ function setupFinder() {
   const opts = $$(".finder-opt");
   const imgs = $$(".finder-img");
   const card = $(".finder-body");
+  let cur = 0;
+  if (!reduced) imgs.forEach((m, j) => gsap.set(m, { opacity: j === 0 ? 1 : 0, zIndex: j === 0 ? 2 : 1 }));
+  const wipe = (i) => {
+    if (reduced) {
+      imgs.forEach((m, j) => m.classList.toggle("is-active", j === i));
+      return;
+    }
+    const dir = i > cur ? 1 : -1;
+    const inc = imgs[i], out = imgs[cur];
+    gsap.set(inc, { zIndex: 3, opacity: 1, clipPath: dir > 0 ? "inset(100% 0% 0% 0%)" : "inset(0% 0% 100% 0%)", scale: 1.12 });
+    gsap.to(inc, { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.05, ease: "expo.inOut" });
+    gsap.to(out, { yPercent: 5 * dir, scale: 1.05, duration: 1.05, ease: "expo.inOut" });
+    gsap.set(out, { opacity: 0, yPercent: 0, zIndex: 1, delay: 1.06 });
+    gsap.set(inc, { zIndex: 2, delay: 1.06 });
+  };
   const set = (i) => {
+    if (i === cur) return;
+    wipe(i);
+    cur = i;
     const b = businesses[i];
     opts.forEach((o, j) => o.classList.toggle("is-active", j === i));
-    imgs.forEach((m, j) => m.classList.toggle("is-active", j === i));
     const swap = () => {
       $(".finder-n").textContent = b.n;
       $(".finder-name").textContent = b.name;

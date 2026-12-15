@@ -91,13 +91,19 @@ const server = http.createServer((req, res) => {
     const len = end - start + 1;
     res.writeHead(206, { ...baseHeaders, "Content-Range": `bytes ${start}-${end}/${target.size}`, "Content-Length": len });
     if (head) return res.end();
-    fs.createReadStream(target.file, { start, end }).pipe(res);
+    const stream = fs.createReadStream(target.file, { start, end });
+    res.on("close", () => stream.destroy());
+    stream.on("error", () => res.destroy());
+    stream.pipe(res);
     return;
   }
 
   res.writeHead(target.missing ? 404 : 200, { ...baseHeaders, "Content-Length": target.size });
   if (head) return res.end();
-  fs.createReadStream(target.file).pipe(res);
+  const stream = fs.createReadStream(target.file);
+  res.on("close", () => stream.destroy());
+  stream.on("error", () => res.destroy());
+  stream.pipe(res);
 });
 
 server.listen(PORT, "0.0.0.0", () => console.log(`JD CORP — serving dist on port ${PORT}`));

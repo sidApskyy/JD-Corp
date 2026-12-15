@@ -1,4 +1,4 @@
-import { boot, gsap, $, $$, reduced, heading, eyebrow, picture, pageHero, ctaBand, planMarkup, setupPlan } from "../core.js";
+import { boot, gsap, lenis, $, $$, reduced, heading, eyebrow, picture, pageHero, ctaBand, planMarkup, setupPlan } from "../core.js";
 import { projectsPage as P } from "../content.js";
 
 const gallery = P.gallery.slice(1);
@@ -29,7 +29,7 @@ const render = () => `
         ${gallery
           .map(
             (g) => `
-          <figure class="pslide">
+          <figure class="pslide" data-pslide="${g.n}" tabindex="0" role="button" aria-label="Expand photograph: ${g.t}">
             <div class="pslide-media">${picture(g.img, g.alt, "", false, "(max-width: 900px) 100vw, 55vw")}</div>
             <figcaption><span class="mono">${g.n}</span>${g.t}</figcaption>
           </figure>`
@@ -56,6 +56,18 @@ const render = () => `
       ${planMarkup()}
     </div>
   </section>
+
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Site photographs" hidden>
+    <div class="lb-backdrop"></div>
+    <figure class="lb-figure">
+      <div class="lb-media"></div>
+      <figcaption class="lb-cap"><span class="mono lb-n"></span><span class="lb-t"></span></figcaption>
+    </figure>
+    <p class="lb-count mono"></p>
+    <button class="lb-btn lb-prev" aria-label="Previous photograph"><span>←</span></button>
+    <button class="lb-btn lb-next" aria-label="Next photograph"><span>→</span></button>
+    <button class="lb-close" aria-label="Close"><span></span><span></span></button>
+  </div>
 
   ${ctaBand({ ...P.next, image: "ivory-joinery", label: "Tell us about your site" })}
 `;
@@ -92,11 +104,88 @@ function setupGallery() {
   });
 }
 
+function setupLightbox() {
+  const lb = $(".lightbox");
+  if (!lb) return;
+  const media = $(".lb-media", lb);
+  const items = gallery;
+  let idx = 0, open = false, lastFocus = null;
+  const fill = (i, dir = 0) => {
+    const g = items[i];
+    $(".lb-n", lb).textContent = g.n;
+    $(".lb-t", lb).textContent = g.t;
+    $(".lb-count", lb).textContent = `${i + 1} / ${items.length}`;
+    media.innerHTML = picture(g.img, g.alt, "", true, "92vw");
+    const im = media.querySelector("img");
+    im.classList.remove("ph");
+    im.style.opacity = 1;
+    if (!reduced) {
+      gsap.fromTo(media, { opacity: 0, x: dir * 46, scale: 0.985 }, { opacity: 1, x: 0, scale: 1, duration: 0.65, ease: "expo.out" });
+    }
+  };
+  const show = (i, dir = 1) => {
+    idx = (i + items.length) % items.length;
+    fill(idx, dir);
+  };
+  const openLb = (i) => {
+    idx = i;
+    open = true;
+    lastFocus = document.activeElement;
+    lb.hidden = false;
+    document.body.classList.add("lb-open");
+    lenis?.stop();
+    fill(idx);
+    if (!reduced) gsap.fromTo(lb, { opacity: 0 }, { opacity: 1, duration: 0.45, ease: "power2.out" });
+    $(".lb-close", lb).focus();
+  };
+  const closeLb = () => {
+    if (!open) return;
+    open = false;
+    const done = () => {
+      lb.hidden = true;
+      document.body.classList.remove("lb-open");
+      lenis?.start();
+      lastFocus?.focus?.();
+    };
+    if (reduced) done();
+    else gsap.to(lb, { opacity: 0, duration: 0.3, ease: "power1.in", onComplete: done });
+  };
+  $$(".pslide").forEach((f, i) => {
+    f.addEventListener("click", () => openLb(i));
+    f.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        openLb(i);
+      }
+    });
+  });
+  $(".lb-close", lb).addEventListener("click", closeLb);
+  $(".lb-backdrop", lb).addEventListener("click", closeLb);
+  $(".lb-prev", lb).addEventListener("click", () => show(idx - 1, -1));
+  $(".lb-next", lb).addEventListener("click", () => show(idx + 1, 1));
+  document.addEventListener("keydown", (e) => {
+    if (!open) return;
+    if (e.key === "Escape") closeLb();
+    if (e.key === "ArrowLeft") show(idx - 1, -1);
+    if (e.key === "ArrowRight") show(idx + 1, 1);
+  });
+  // swipe to navigate
+  let sx = null;
+  lb.addEventListener("pointerdown", (e) => (sx = e.clientX));
+  lb.addEventListener("pointerup", (e) => {
+    if (sx === null) return;
+    const dx = e.clientX - sx;
+    sx = null;
+    if (Math.abs(dx) > 56) show(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
+  });
+}
+
 boot({
   page: "projects",
   render,
   setup: () => {
     setupGallery();
     setupPlan();
+    setupLightbox();
   }
 });
