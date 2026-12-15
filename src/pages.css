@@ -58,7 +58,7 @@
 .ifig-4 { grid-column: 2 / 7; grid-row: 7 / 11; }
 
 /* Shelf: camera moves across a still */
-.shelf { position: relative; height: 420vh; background: var(--ink-3); }
+.shelf { position: relative; height: 330vh; background: var(--ink-3); }
 .shelf-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .shelf-frame { position: absolute; inset: 0; overflow: hidden; }
 .shelf-cam { position: absolute; inset: 0; transform-origin: 50% 50%; }

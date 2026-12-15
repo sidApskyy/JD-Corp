@@ -276,7 +276,9 @@ function setupHeroExpand() {
     .fromTo(".hx-overlay .eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.16 }, 1.48)
     .fromTo(".hx-statement .sw > span", { opacity: 0, yPercent: 50 }, { opacity: 1, yPercent: 0, stagger: 0.018, duration: 0.24 }, 1.54)
     .fromTo(".hx-body", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.22 }, 1.68)
-    .to({}, { duration: 0.3 });
+    .to({}, { duration: 0.2 })
+    .to(".hx-overlay", { opacity: 0, y: -34, duration: 0.16, ease: "power1.in" })
+    .to(".hx-dim", { opacity: 0.55, duration: 0.16, ease: "none" }, "<");
 }
 
 function setupWalk({ video, meta }) {
@@ -311,7 +313,12 @@ function setupWalk({ video, meta }) {
     .fromTo(".walk-media", { scale: 1.18 }, { scale: 1, ease: "power2.out", duration: 1 }, 0)
     .fromTo(".letterbox", { scaleY: 0 }, { scaleY: 1, ease: "power2.out", duration: 0.8 }, 0.2)
     .fromTo(".chapters", { opacity: 0, y: 40 }, { opacity: 1, y: 0, ease: "power2.out", duration: 0.4 }, 0.6);
-  const outro = gsap.timeline({ paused: true }).to(".letterbox", { scaleY: 0, duration: 1 }, 0).to(".walk-shade", { opacity: 1, duration: 1 }, 0);
+  const outro = gsap
+    .timeline({ paused: true })
+    .to(".chapter", { opacity: 0, y: -24, duration: 0.45, ease: "power1.in" }, 0)
+    .to(".letterbox", { scaleY: 0, duration: 1 }, 0)
+    .to(".walk-shade", { opacity: 1, duration: 1 }, 0)
+    .to(".walk-media", { opacity: 0, duration: 0.7, ease: "none" }, 0.3);
   const DOOR = 0.05;
   ScrollTrigger.create({
     trigger: ".walk",
@@ -321,10 +328,11 @@ function setupWalk({ video, meta }) {
     onUpdate: (self) => {
       const p = self.progress;
       intro.progress(clamp(p / DOOR, 0, 1));
-      outro.progress(clamp((p - 0.95) / 0.05, 0, 1));
-      target = clamp((p - DOOR) / (0.97 - DOOR), 0, 1) * Math.max(0, duration - 0.05);
+      outro.progress(clamp((p - 0.945) / 0.055, 0, 1));
+      // the film ends at 90%: the final frame and its chapter hold before the outro takes the stage
+      target = clamp((p - DOOR) / (0.9 - DOOR), 0, 1) * Math.max(0, duration - 0.05);
       $(".hud-pct").textContent = `${Math.round(p * 100)}%`;
-      $(".walk-hud").classList.toggle("is-live", p > DOOR * 0.6);
+      $(".walk-hud").classList.toggle("is-live", p > DOOR * 0.6 && p < 0.95);
     }
   });
   walkState = { live: false };
@@ -495,7 +503,8 @@ function setupMaproom() {
   // the wall breathes: a slow ken-burns drift inside the camera, with scale headroom so edges never show
   const mapImg = cam.querySelector("img");
   gsap.set(mapImg, { scale: 1.05 });
-  gsap.to(mapImg, { x: 16, y: -12, duration: 17, ease: "sine.inOut", yoyo: true, repeat: -1 });
+  const drift = gsap.to(mapImg, { x: 16, y: -12, duration: 17, ease: "sine.inOut", yoyo: true, repeat: -1, paused: true });
+  ScrollTrigger.create({ trigger: ".maproom", start: "top bottom", end: "bottom top", onToggle: (self) => (self.isActive ? drift.play() : drift.pause()) });
   const regions = [
     { x: 62, y: 47, s: 2.15, pins: [0] },
     { x: 49, y: 29, s: 2.0, pins: [1] },
@@ -577,7 +586,8 @@ function setupProjectStack() {
       if (lift[i] > 1) p.zIndex = 8; // the traveling card flies above the deck mid-shuffle
       gsap.set(c.el, { ...p, y: -lift[i], transformPerspective: 1100 });
       // the photograph settles from its own zoom as the card lands
-      gsap.set(c.img, { scale: 1.32 - 0.32 * dealT(c.slot, deck.t) });
+      const sc = 1.32 - 0.32 * dealT(c.slot, deck.t);
+      if (Math.abs(sc - (c.sc ?? -1)) > 0.0005) gsap.set(c.img, { scale: (c.sc = sc), force3D: true });
     });
   };
   render();

@@ -169,7 +169,7 @@ img.ph.ph-in { opacity: 1; }
 .btn-line:hover span { color: var(--ink); }
 
 /* Home hero — scroll-expand doorway */
-.hx { position: relative; height: 380vh; }
+.hx { position: relative; height: 330vh; }
 .hx-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .hero-bg { position: absolute; inset: 0; background: radial-gradient(46% 40% at 50% 47%, rgba(150, 96, 40, 0.22) 0%, rgba(150, 96, 40, 0.07) 55%, transparent 78%), radial-gradient(135% 100% at 50% 42%, #2a1a0c 0%, #1c1109 52%, #100905 100%); }
 .hx-frame { position: absolute; inset: 0; clip-path: inset(21% 29% 21% 29% round 26px); will-change: clip-path; }
@@ -251,7 +251,7 @@ img.ph.ph-in { opacity: 1; }
 .cta-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem; margin-top: 2.4rem; }
 
 /* Walk */
-.walk { position: relative; height: 1100vh; background: #000; }
+.walk { position: relative; height: 720vh; background: var(--ink); }
 .walk-stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .walk-media { position: absolute; inset: 0; transform-origin: center; }
 .walk-video { width: 100%; height: 100%; object-fit: cover; background: #000; }
@@ -405,7 +405,7 @@ img.ph.ph-in { opacity: 1; }
   .logo-img { height: 44px; }
   .hero-title .hl:last-child, .phero-title .hl:last-child { padding-left: 0; }
   .hero-actions, .hero-actions .btn { width: 100%; }
-  .walk { height: 900vh; }
+  .walk { height: 620vh; }
   .hud-tl { display: none; }
   .chapters { left: var(--pad); width: calc(100% - var(--pad) * 2); bottom: calc(7vh + 88px); }
   .hud-ticks { left: var(--pad); }
