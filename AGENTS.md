@@ -25,3 +25,12 @@
 - Frame-time harness: `.verification/perf.mjs` (env `W`, `H`, `TAG`, `ONLY`) — scrolls with real wheel input under uncapped frame rate and reports per-800px-band p95. Budget: no band over 20ms, p95 under 12ms.
 - WINDOWS GOTCHA: always kill the dev/preview server (port 3000) before `npm run build` — in-flight video streams hold `dist/media/*.mp4` open and vite's rimraf dies with EPERM (delete-pending). Sequence: kill server, build, restart server.
 - Easing grammar (keep consistent): `none` for scrubbed tweens, `expo.out` for entrances, `powerN.in` for exits, `expo.inOut` for large moves, `sine.inOut` only for infinite yoyo loops.
+
+## Interaction rules (Phase 3 — do not regress)
+
+- NO cursor-following effects — the client removed them repeatedly (custom cursor, magnetic buttons, tilt, mouse-follow previews are all deleted; do not reintroduce). Interactions respond to scroll, drag, click, hover-in-place.
+- CSS press/hover feedback on elements GSAP also animates must use the independent `scale`/`translate` properties, never `transform` transitions.
+- The doors strip and any pinned horizontal scroller: horizontal drags map to page scroll (see setupDoors) with click suppression after drags. Only active while pinned.
+- Cross-document view transitions: `@view-transition` in styles.css + "onpagereveal" detection in core.js. Supported browsers morph clicked cards into destination heroes (view-transition-name "jdhero" handoff via sessionStorage) and SKIP the curtain; unsupported browsers keep the curtain. Both paths must stay in sync when navigation markup changes.
+- Lightbox/finder overlays stop lenis while open; always restart on close including the Escape path.
+- serve.mjs destroys file streams on client disconnect — removing that reintroduces the Windows build lock + production memory leak.

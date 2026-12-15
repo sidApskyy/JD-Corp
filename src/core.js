@@ -251,12 +251,25 @@ function setupLinks() {
       return;
     }
     e.preventDefault();
-    leave(url.href);
+    const menuTile = a.classList.contains("menu-link") ? $(".menu-img.is-active") : null;
+    const src = menuTile || a.querySelector(".hdoor-media, .scard-media, .biz-img, .pfig-media, .cta-media");
+    leave(url.href, src);
   });
 }
 
-function leave(href) {
+// cross-document view transitions exist only where the pagereveal event does
+// (Chrome/Edge 126+); everywhere else the curtain carries the transition instead.
+export const vtSupported = "onpagereveal" in window;
+
+function leave(href, sourceEl = null) {
   if (reduced) return (location.href = href);
+  if (vtSupported) {
+    if (sourceEl) sourceEl.style.viewTransitionName = "jdhero";
+    sessionStorage.setItem("jd-vt", sourceEl ? "hero" : "root");
+    lenis?.stop();
+    location.href = href;
+    return;
+  }
   sessionStorage.setItem("jd-transition", "1");
   lenis?.stop();
   gsap
@@ -597,11 +610,28 @@ export async function boot({ page, render, beforeReveal, intro, reveal, setup })
   const arrived = sessionStorage.getItem("jd-transition") === "1";
   sessionStorage.removeItem("jd-transition");
 
+  // view-transition arrival: the outgoing page tagged its clicked media as "jdhero" —
+  // tag this page's hero with the same name before first paint so the browser morphs
+  // the card into the hero, and skip the curtain since the transition already carried it.
+  const vtMode = vtSupported ? sessionStorage.getItem("jd-vt") : null;
+  sessionStorage.removeItem("jd-vt");
+  if (vtMode === "hero") {
+    const heroMedia = $(".phero-media") || $(".hx-frame");
+    if (heroMedia) {
+      heroMedia.style.viewTransitionName = "jdhero";
+      setTimeout(() => (heroMedia.style.viewTransitionName = ""), 2100);
+    }
+  }
+
   lenis?.stop();
   if (beforeReveal) await beforeReveal({ arrived });
   setupNav();
   intro ? intro() : heroIntro();
-  await (reveal ? reveal() : revealCurtain());
+  if (vtMode) {
+    gsap.set(".curtain", { visibility: "hidden" });
+  } else {
+    await (reveal ? reveal() : revealCurtain());
+  }
   lenis?.start();
 
   setup?.();

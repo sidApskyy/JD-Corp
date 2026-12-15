@@ -85,6 +85,13 @@ img.ph.ph-in { opacity: 1; }
 @keyframes grainShift { 0% { transform: translate3d(0, 0, 0); } 25% { transform: translate3d(-2.2%, 1.6%, 0); } 50% { transform: translate3d(1.8%, -2.4%, 0); } 75% { transform: translate3d(-1.2%, -1.4%, 0); } 100% { transform: translate3d(0, 0, 0); } }
 .vignette-veil { position: fixed; inset: 0; z-index: 399; pointer-events: none; background: radial-gradient(118% 96% at 50% 46%, transparent 64%, rgba(8, 5, 3, 0.22) 100%); }
 
+/* Cross-document view transitions — unsupported browsers ignore the rule entirely
+   and keep the JS curtain instead */
+@view-transition { navigation: auto; }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 0.85s; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+::view-transition-old(jdhero), ::view-transition-new(jdhero) { animation-duration: 1.05s; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+::view-transition-group(jdhero) { animation-duration: 1.05s; animation-timing-function: cubic-bezier(0.7, 0, 0.2, 1); }
+
 /* Curtain */
 .curtain { position: fixed; inset: 0; z-index: 500; pointer-events: none; display: grid; place-items: center; }
 .curtain-panel { position: absolute; inset: 0; background: radial-gradient(circle at 50% 45%, #2a1a10, var(--ink) 70%); }
