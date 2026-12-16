@@ -33,7 +33,7 @@ const map = {
   "jd-wall-blur": "jd-wall-blur.jpg",
   "jd-wall-sign-blur": "jd-wall-sign-blur.jpg",
   "exec-office": "WhatsApp Image 2026-10-30 at 10.29.18 PM (1).jpeg",
-  "office-shelf": "office-shelf-detail.jpg",
+  "office-shelf": "office-shelf-detail.png",
   "office-map": "office-map-detail.jpg",
   "office-desk": "office-desk-detail.jpg",
   "office-chess": "office-bronze-detail.jpg",
