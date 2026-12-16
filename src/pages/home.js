@@ -154,7 +154,7 @@ const render = () => `
 
   <section class="maproom">
     <div class="maproom-media"><div class="maproom-cam">${picture("office-map", "Illuminated brass world map on the office wall", "", false, "(max-width: 760px) 853px, 215vw")}
-      <span class="pin" data-pin="0" style="left:63%;top:47%"></span><span class="pin" data-pin="1" style="left:49%;top:30%"></span><span class="pin" style="left:57%;top:42%"></span><span class="pin" style="left:76%;top:55%"></span>
+      <span class="pin" data-pin="0" style="left:63%;top:47%"></span><span class="pin" data-pin="1" style="left:51%;top:31%"></span><span class="pin" style="left:58%;top:40%"></span><span class="pin" style="left:75%;top:49%"></span>
     </div></div>
     <div class="maproom-shade"></div>
     <div class="maproom-dim" aria-hidden="true"></div>
@@ -511,7 +511,7 @@ function setupMaproom() {
   ScrollTrigger.create({ trigger: ".maproom", start: "top bottom", end: "bottom top", onToggle: (self) => (self.isActive ? drift.play() : drift.pause()) });
   const regions = [
     { x: 62, y: 47, s: 2.15, pins: [0] },
-    { x: 49, y: 29, s: 2.0, pins: [1] },
+    { x: 51, y: 31, s: 2.0, pins: [1] },
     { x: 50, y: 46, s: 1.06, pins: [0, 1, 2, 3] }
   ];
   const pins = $$(".maproom-cam .pin");
