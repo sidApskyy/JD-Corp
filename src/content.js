@@ -105,8 +105,6 @@ export const rules = [
 export const home = {
   hero: {
     eyebrow: "Joseph Dsouza Corp — Business beyond boundaries",
-    lineA: "Business beyond",
-    lineB: "boundaries.",
     lede: "Land, real estate, construction, investment, trade, hospitality and marketing, all run from one house. The ground we secure becomes the place people arrive at.",
     meta: [{ k: "Businesses", v: "07" }, { k: "Groups", v: "02" }, { k: "Table", v: "01" }]
   },

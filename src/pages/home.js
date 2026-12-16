@@ -1,4 +1,4 @@
-import { boot, gsap, ScrollTrigger, lenis, $, $$, clamp, reduced, isMobile, finePointer, splitChars, splitWords, heading, eyebrow, picture, ctaBand } from "../core.js";
+import { boot, gsap, ScrollTrigger, lenis, $, $$, clamp, reduced, isMobile, finePointer, splitWords, heading, eyebrow, picture, ctaBand } from "../core.js";
 import { home, businesses, img, srcset, avifset, vid } from "../content.js";
 
 const render = () => `
@@ -35,10 +35,7 @@ const render = () => `
         <i class="amb-sheen"></i>
         <span class="amb-dust"></span>
       </div>
-      <h1 class="hx-title display">
-        <span class="hl">${splitChars(home.hero.lineA)}</span>
-        <span class="hl"><em>${splitChars(home.hero.lineB)}</em></span>
-      </h1>
+      <h1 class="sr-only">${home.hero.eyebrow}</h1>
       <p class="hx-hint mono" aria-hidden="true"><span>Scroll to enter</span><i></i></p>
     </div>
   </section>
@@ -252,8 +249,6 @@ function setupHeroExpand() {
   const ix = isMobile ? 14 : 29;
   const iy = isMobile ? 24 : 21;
 
-  gsap.set(".hx-title", { opacity: 0 });
-  gsap.set(".hx-title .c", { yPercent: 112 });
   const dust = $(".amb-dust");
   if (dust) {
     const n = isMobile ? 12 : 20;
@@ -275,11 +270,7 @@ function setupHeroExpand() {
     .to(".hx-blur", { opacity: 0, duration: 0.5, ease: "none" }, 0.14)
     // the dark surround disappears as the frame reaches full bleed
     .to(".hero-bg, .hx-ambience", { opacity: 0, duration: 0.4, ease: "none" }, 0.55)
-    // the tagline arrives over the crisp wall
-    .to(".hx-title", { opacity: 1, duration: 0.12, ease: "none" }, 0.46)
-    .fromTo(".hx-title .c", { yPercent: 112 }, { yPercent: 0, duration: 0.3, ease: "expo.out", stagger: 0.014 }, 0.58)
-    // hold crisp, then the tagline lifts away for the manifesto
-    .to(".hx-title", { opacity: 0, y: -40, scale: 1.04, duration: 0.24, ease: "power1.in" }, 1.14)
+    // hold crisp on the wall — the etched sign carries the tagline itself
     .to(".hx-scrim", { opacity: 0.96, duration: 0.3, ease: "none" }, 1.14)
     // the wall gives way to the house itself for the manifesto
     .to(".hx-finale", { opacity: 1, duration: 0.42, ease: "none" }, 1.18)

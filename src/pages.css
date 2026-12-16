@@ -492,7 +492,7 @@ li.is-on .rc-check path { stroke-dashoffset: 0; }
   .hx-scrim { opacity: 0.55; }
   .hx-overlay, .hx-overlay .eyebrow, .hx-body { opacity: 1 !important; transform: none !important; }
   .hx-statement .sw > span { opacity: 1 !important; transform: none !important; }
-  .hx-title, .hx-hint { display: none; }
+  .hx-hint { display: none; }
   .habit, .sstage { position: relative; opacity: 1; visibility: visible; margin-bottom: 1rem; }
   .seq-build { clip-path: none; }
 }
