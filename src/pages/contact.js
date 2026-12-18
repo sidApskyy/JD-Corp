@@ -19,11 +19,18 @@ const render = () => `
           <span class="emblem-shine"></span>
         </div>
         <dl class="cdetails">
+          <div><dt class="mono">Visit us</dt><dd>${site.address}</dd></div>
+          <div><dt class="mono">Office hours</dt><dd>${site.hours}</dd></div>
           <div><dt class="mono">Write to the group</dt><dd><a href="mailto:${site.email}">${site.email}</a></dd></div>
-          <div><dt class="mono">Enquiries welcome</dt><dd>Plots · Projects · Partnerships · Careers · Media</dd></div>
         </dl>
       </div>
       ${formMarkup()}
+    </div>
+  </section>
+
+  <section class="cmap">
+    <div class="wrap">
+      <iframe class="cmap-frame" src="https://www.google.com/maps?q=Solitaire%20Business%20Hub%2C%20Kalyani%20Nagar%2C%20Pune%2C%20Maharashtra%20411006&output=embed" title="Map — JD CORP, Solitaire Business Hub, Kalyani Nagar, Pune" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
     </div>
   </section>
 

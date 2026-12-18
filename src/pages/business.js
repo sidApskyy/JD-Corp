@@ -10,7 +10,7 @@ const prev = businesses[i - 1];
 const next = businesses[(i + 1) % businesses.length];
 
 const render = () => `
-  ${pageHero({ eyebrow: `${b.group} / The ${["first", "second", "third", "fourth", "fifth", "sixth", "seventh"][i]} door`, index: `JD / ${b.n} — `, title: b.name, accent: b.line, lede: b.copy, media: picture(b.img, b.alt, "", true) })}
+  ${pageHero({ eyebrow: `${b.group} / A JD CORP business`, title: b.name, accent: b.line, lede: b.copy, media: picture(b.img, b.alt, "", true) })}
 
   <section class="bintro">
     <div class="wrap bintro-grid">
@@ -18,7 +18,7 @@ const render = () => `
         <p class="mono kicker">At a glance</p>
         <dl>
           <div><dt class="mono">Group</dt><dd>${b.group}</dd></div>
-          <div><dt class="mono">Door</dt><dd>${b.n} of 07</dd></div>
+          <div><dt class="mono">Door</dt><dd>${b.n}</dd></div>
           <div><dt class="mono">You bring</dt><dd>${b.bring}</dd></div>
         </dl>
         <a href="/contact.html" class="btn btn-solid"><span>Enquire about ${b.name}</span></a>

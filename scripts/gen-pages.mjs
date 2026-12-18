@@ -14,7 +14,7 @@ const org = {
   slogan: "Business beyond boundaries",
   url: SITE_URL,
   logo: `${SITE_URL}/logo.png`,
-  description: "One group of seven businesses: Land Development, Real Estate, Construction, Investment, Import & Export, Hotels & Resorts and Marketing Services."
+  description: "A Pune-based business group with interests in land development, real estate, construction, investment, import & export, hospitality and marketing."
 };
 
 for (const p of pages) {

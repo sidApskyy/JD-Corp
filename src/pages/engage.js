@@ -56,7 +56,7 @@ const render = () => `
         <a href="/contact.html" class="btn btn-solid"><span>Start a conversation</span></a>
       </div>
       <div class="table-svg-wrap">
-        <svg class="table-svg" viewBox="-20 0 740 360" role="img" aria-label="Seven businesses seated around one table">
+        <svg class="table-svg" viewBox="-20 0 740 360" role="img" aria-label="The group's businesses seated around one table">
           <defs>
             <linearGradient id="wood" x1="0" x2="1"><stop offset="0" stop-color="#3b2516"/><stop offset=".5" stop-color="#5a3a22"/><stop offset="1" stop-color="#3b2516"/></linearGradient>
             <radialGradient id="glow"><stop offset="0" stop-color="#e3c58f" stop-opacity=".55"/><stop offset="1" stop-color="#e3c58f" stop-opacity="0"/></radialGradient>
@@ -103,7 +103,7 @@ const render = () => `
           )
           .join("")}
       </div>
-      <a href="/businesses.html" class="link-arrow mono start-all">All seven businesses →</a>
+      <a href="/businesses.html" class="link-arrow mono start-all">All businesses →</a>
     </div>
   </section>
 

@@ -69,7 +69,7 @@ const render = () => `
   <section class="hdoors">
     <div class="hdoors-pin">
       <div class="hdoors-head wrap">
-        <div>${eyebrow("The seven doors")}${heading("What we do.", "All of it, under one roof.")}</div>
+        <div>${eyebrow("The doors")}${heading("What we do.", "All of it, under one roof.")}</div>
         <p class="lede">Each door is a complete business. Open any one of them.</p>
       </div>
       <div class="hdoors-track">
@@ -90,7 +90,7 @@ const render = () => `
           .join("")}
         <a class="hdoor hdoor-all" href="/businesses.html">
           <span class="mono">Every business, in detail</span>
-          <span class="display">View all<br /><em>seven.</em></span>
+          <span class="display">View all<br /><em>of them.</em></span>
         </a>
       </div>
       <div class="hdoors-progress" aria-hidden="true">
@@ -118,6 +118,12 @@ const render = () => `
           )
           .join("")}
       </div>
+    </div>
+  </section>
+
+  <section class="strip3">
+    <div class="wrap strip3-grid">
+      ${home.strip.map((s) => `<div class="strip3-item" data-reveal><span class="mono">${s.k}</span><p>${s.v}</p></div>`).join("")}
     </div>
   </section>
 

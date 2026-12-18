@@ -11,13 +11,13 @@ const render = () => `
         ${heading(P.finder.title, P.finder.accent)}
         <p class="lede">${P.finder.copy}</p>
         <ol class="finder-list">
-          ${businesses.map((b, i) => `<li><button class="finder-opt ${i === 0 ? "is-active" : ""}" data-opt="${i}"><span class="mono">${b.n}</span>${b.bring}</button></li>`).join("")}
+          ${businesses.map((b, i) => `<li><button class="finder-opt ${i === 0 ? "is-active" : ""}" data-opt="${i}">${b.bring}</button></li>`).join("")}
         </ol>
       </div>
       <div class="finder-card">
         <div class="finder-media">${businesses.map((b, i) => `<div class="finder-img ${i === 0 ? "is-active" : ""}" data-fimg="${i}">${picture(b.thumb, b.alt, "", false, "(max-width: 900px) 100vw, 45vw")}</div>`).join("")}</div>
         <div class="finder-body">
-          <p class="mono kicker">Start with <span class="finder-n">01</span> / <span class="finder-name">${businesses[0].name}</span></p>
+          <p class="mono kicker">Start with <span class="finder-name">${businesses[0].name}</span></p>
           <h3 class="finder-line">${businesses[0].line}</h3>
           <p class="finder-copy">${businesses[0].copy}</p>
           <a href="#${businesses[0].id}" class="link-arrow mono finder-go">Open ${businesses[0].name} →</a>
@@ -27,7 +27,7 @@ const render = () => `
   </section>
 
   <nav class="biz-rail" aria-label="Businesses">
-    ${businesses.map((b) => `<a href="#${b.id}" data-rail="${b.id}"><span class="mono">${b.n}</span><b>${b.name}</b></a>`).join("")}
+    ${businesses.map((b) => `<a href="#${b.id}" data-rail="${b.id}"><b>${b.name}</b></a>`).join("")}
   </nav>
 
   <div class="biz-chapters">
@@ -37,10 +37,9 @@ const render = () => `
       <section class="biz ${i % 2 ? "biz-flip" : ""}" id="${b.id}">
         <div class="biz-media">
           <div class="biz-img">${picture(b.img, b.alt, "", false, "(max-width: 900px) 100vw, 55vw")}</div>
-          <span class="biz-num display" aria-hidden="true">${b.n}</span>
         </div>
         <div class="biz-body">
-          <p class="mono kicker">JD / ${b.n} — ${b.group}</p>
+          <p class="mono kicker">JD CORP — ${b.group}</p>
           <h2 class="display biz-name"><span class="ln"><span>${b.name}</span></span></h2>
           <p class="biz-line"><em>${b.line}</em></p>
           <p class="biz-copy">${b.copy}</p>
@@ -56,7 +55,16 @@ const render = () => `
       .join("")}
   </div>
 
-  ${ctaBand({ ...P.close, image: "brass-inlay" })}
+  <section class="biz-more">
+    <div class="wrap biz-more-inner">
+      ${eyebrow("The group")}
+      ${heading("More ventures.", "Always growing.")}
+      <p class="lede">Our group continues to grow. Get in touch to hear about our newest ventures and partnership opportunities.</p>
+      <a href="/contact.html" class="btn btn-line"><span>Get in touch</span></a>
+    </div>
+  </section>
+
+  ${ctaBand({ ...P.close, label: "Contact Us", image: "brass-inlay" })}
 `;
 
 function setupFinder() {
@@ -85,7 +93,6 @@ function setupFinder() {
     const b = businesses[i];
     opts.forEach((o, j) => o.classList.toggle("is-active", j === i));
     const swap = () => {
-      $(".finder-n").textContent = b.n;
       $(".finder-name").textContent = b.name;
       $(".finder-line").textContent = b.line;
       $(".finder-copy").textContent = b.copy;
@@ -115,7 +122,6 @@ function setupChapters() {
     const im = sec.querySelector(".biz-img");
     gsap.fromTo(im, { clipPath: sec.classList.contains("biz-flip") ? "inset(0 0 0 100%)" : "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0%)", ease: "none", scrollTrigger: { trigger: sec, start: "top 85%", end: "top 25%", scrub: true } });
     gsap.fromTo(im.querySelector("img"), { scale: 1.35 }, { scale: 1, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
-    gsap.fromTo(sec.querySelector(".biz-num"), { yPercent: 40 }, { yPercent: -40, ease: "none", scrollTrigger: { trigger: sec, start: "top bottom", end: "bottom top", scrub: true } });
     gsap.from(sec.querySelectorAll(".biz-line, .biz-copy, .biz-scope li, .biz-bring, .biz-body .btn, .biz-body .kicker"), { y: 40, opacity: 0, stagger: 0.06, duration: 1.1, ease: "expo.out", scrollTrigger: { trigger: sec.querySelector(".biz-body"), start: "top 75%", once: true } });
   });
   ScrollTrigger.create({

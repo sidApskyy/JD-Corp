@@ -108,15 +108,15 @@ export function formMarkup() {
   <form class="form" novalidate>
     <p class="mono kicker">Enquiry form / 01</p>
     <fieldset class="topics">
-      <legend>I'm getting in touch about</legend>
-      ${contactPage.topics.map((t, i) => `<label><input type="radio" name="topic" value="${t}" ${i === 0 ? "checked" : ""}/><span>${t}</span></label>`).join("")}
+      <legend>I'm interested in</legend>
+      ${contactPage.interests.map((t, i) => `<label><input type="radio" name="interest" value="${t}" ${i === 0 ? "checked" : ""}/><span>${t}</span></label>`).join("")}
     </fieldset>
     <label class="field"><input name="name" required autocomplete="name" placeholder=" " /><span>Your name *</span></label>
+    <label class="field"><input name="phone" type="tel" autocomplete="tel" placeholder=" " /><span>Phone</span></label>
     <label class="field"><input name="email" type="email" required autocomplete="email" placeholder=" " /><span>Email address *</span></label>
-    <label class="field"><input name="org" autocomplete="organization" placeholder=" " /><span>Organisation (optional)</span></label>
     <label class="field"><textarea name="message" rows="4" required placeholder=" "></textarea><span>Your message *</span></label>
     <input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
-    <button class="btn btn-solid" type="submit"><span>Send enquiry</span></button>
+    <button class="btn btn-solid" type="submit"><span>Send Enquiry</span></button>
     <p class="form-status mono" role="status" aria-live="polite"></p>
   </form>`;
 }
@@ -175,7 +175,7 @@ function shell(page, main) {
     <div class="menu-body">
       <nav class="menu-nav" aria-label="Site">${`<a href="/" class="menu-link ${page === "home" ? "is-current" : ""}" data-menu-img="${homeMenuIdx}"><span class="mono">00</span><span class="menu-label">Home</span><em>Land to landmark</em></a>`}${menuLinks}</nav>
       <div class="menu-foot">
-        <div><p class="mono kicker">The seven businesses</p><div class="menu-biz">${footerBiz}</div></div>
+        <div><p class="mono kicker">Our businesses</p><div class="menu-biz">${footerBiz}</div></div>
         <div><p class="mono kicker">Connect</p><a href="mailto:${site.email}">${site.email}</a></div>
       </div>
     </div>
@@ -187,7 +187,7 @@ function shell(page, main) {
     <div class="wrap footer-top">
       <div class="footer-brand">
         <img src="/logo.png" alt="Joseph Dsouza Corp — Business beyond boundaries" loading="lazy" />
-        <p>Seven businesses. One group.<br />A plot, a project or a partnership? Tell us about it.</p>
+        <p>${site.address}<br />Open ${site.hours}</p>
         <a href="/contact.html" class="btn btn-line"><span>Get in touch</span></a>
       </div>
       <div><p class="mono kicker">Discover</p><a href="/">Home</a>${site.pages.map((p) => `<a href="${p.href}">${p.label}</a>`).join("")}</div>
@@ -581,7 +581,7 @@ export function setupForm() {
         .then((r) => {
           if (!r.ok) throw new Error();
           form.reset();
-          status.textContent = "Received. We reply personally within two working days.";
+          status.textContent = "Thank you. We've received your message and will be in touch shortly.";
           status.className = "form-status mono is-ok";
         })
         .catch(() => {
@@ -591,8 +591,8 @@ export function setupForm() {
         .finally(() => { btn.disabled = false; btn.classList.remove("is-sending"); });
       return;
     }
-    const subject = `${data.get("topic")} — ${data.get("name")}${data.get("org") ? ` (${data.get("org")})` : ""}`;
-    const body = `${data.get("message")}\n\n— ${data.get("name")}\n${data.get("email")}${data.get("org") ? `\n${data.get("org")}` : ""}`;
+    const subject = `${data.get("interest")} — ${data.get("name")}`;
+    const body = `${data.get("message")}\n\n— ${data.get("name")}\n${data.get("phone") ? `${data.get("phone")}\n` : ""}${data.get("email")}`;
     window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     status.textContent = "Your email app should open with the enquiry ready to send.";
     status.className = "form-status mono is-ok";

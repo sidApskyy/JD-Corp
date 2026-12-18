@@ -132,9 +132,9 @@ export const responsibility = {
 };
 
 export const careers = {
-  hero: { eyebrow: "Careers", title: "Seven trades.", accent: "One standard.", lede: "JD CORP brings land, building, capital, trade, hospitality and marketing to one table. If you like work that connects to other work, you will feel at home here." },
+  hero: { eyebrow: "Careers", title: "Many trades.", accent: "One standard.", lede: "JD CORP brings land, building, capital, trade, hospitality and marketing to one table. If you like work that connects to other work, you will feel at home here." },
   why: [
-    { t: "See the whole picture", d: "Work alongside six other businesses. A surveyor, a site engineer, an analyst and a marketer can all sit on the same project." },
+    { t: "See the whole picture", d: "Work alongside the group's other businesses. A surveyor, a site engineer, an analyst and a marketer can all sit on the same project." },
     { t: "Plain terms", d: "Clear expectations, clear ownership and decisions written down. Nobody has to guess what good looks like." },
     { t: "Build what lasts", d: "We plan in years. That means time to learn properly and work you can point to long after it is finished." }
   ],

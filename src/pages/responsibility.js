@@ -8,7 +8,7 @@ const render = () => `
     <div class="wrap">
       <div class="split-head">
         <div>${eyebrow("Four things we look after")}${heading("The ground, the build,", "the people, the long hold.")}</div>
-        <p class="lede">Responsibility is not a separate department. It is how each of the seven businesses is expected to work.</p>
+        <p class="lede">Responsibility is not a separate department. It is how each business in the group is expected to work.</p>
       </div>
       <div class="rp-list">
         ${R.pillars
