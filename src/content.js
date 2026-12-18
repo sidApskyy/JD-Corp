@@ -186,6 +186,7 @@ export const about = {
     title: "Built to",
     accent: "join things up.",
     paras: [
+      "JD CORP was founded in Pune in 2026 with a clear idea: business should not stop at boundaries.",
       "Too often, a single project means dealing with many separate parties: one for the land, another for the approvals, another for construction, another for financing, and yet another for marketing. Each handover adds delay, cost and confusion. We set out to change that.",
       "From our base in Pune, we launched JD CORP in 2026 as a group of businesses working together: land development, real estate, construction, investment, import and export, hotels and resorts, and marketing services. Each business has its own expertise, but all of them work as one team with one standard.",
       "Our first project, Chintamani Ashray, a residential and commercial plotting project on Kesnand Road, Lonikand, shows how we work: careful appraisal, clear planning, disciplined delivery and long-term thinking.",

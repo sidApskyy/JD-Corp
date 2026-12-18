@@ -69,7 +69,7 @@ const render = () => `
     <button class="lb-close" aria-label="Close"><span></span><span></span></button>
   </div>
 
-  ${ctaBand({ ...P.next, image: "ivory-joinery", label: "Tell us about your site" })}
+  ${ctaBand({ ...P.next, image: "ivory-joinery", label: "Discuss Your Next Project" })}
 `;
 
 function setupGallery() {

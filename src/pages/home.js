@@ -26,6 +26,7 @@ const render = () => `
         <div class="hx-overlay">
           ${eyebrow(home.threshold.eyebrow)}
           <p class="hx-statement display">${splitWords(home.threshold.statement)}</p>
+          <p class="hx-body">${home.hero.lede}</p>
           <p class="hx-body">${home.threshold.body}</p>
         </div>
       </div>
@@ -285,7 +286,7 @@ function setupHeroExpand() {
     .fromTo(".hx-overlay", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.22, ease: "none" }, 1.42)
     .fromTo(".hx-overlay .eyebrow", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.16 }, 1.48)
     .fromTo(".hx-statement .sw > span", { opacity: 0, yPercent: 50 }, { opacity: 1, yPercent: 0, stagger: 0.018, duration: 0.24 }, 1.54)
-    .fromTo(".hx-body", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.22 }, 1.68)
+    .fromTo(".hx-body", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.22, stagger: 0.12 }, 1.68)
     .to({}, { duration: 0.2 })
     .to(".hx-overlay", { opacity: 0, y: -34, duration: 0.16, ease: "power1.in" })
     .to(".hx-dim", { opacity: 0.55, duration: 0.16, ease: "none" }, "<");
